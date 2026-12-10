@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07851f">
+  <title>Ama Krushi — Animation</title>
+  <style>
+    :root { --green: #07851f; --deep: #05651a; --gold: #f6bd00; }
+    * { box-sizing: border-box; }
+    html, body { width:100%; height:100%; margin:0; overflow:hidden; }
+    body {
+      background: var(--green);
+      display:grid;
+      place-items:center;
+    }
+    .animation-screen {
+      position:fixed;
+      inset:0;
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 50% 50%, #159b2b 0%, var(--green) 50%, var(--deep) 100%);
+      animation: screen-exit .65s ease-in 4.35s forwards;
+    }
+    /* The badge itself is circular; no rectangular logo frame is shown. */
+    .logo-circle {
+      position:relative;
+      z-index:2;
+      width:min(35vmin, 310px);
+      aspect-ratio:1;
+      border-radius:50%;
+      overflow:hidden;
+      background:#fff;
+      box-shadow: 0 0 0 1px rgba(255,255,255,.65), 0 0 42px rgba(255,255,255,.28);
+      transform:scale(0);
+      opacity:0;
+      animation: badge-arrive 1.05s cubic-bezier(.16,.82,.2,1) 1.05s forwards,
+                badge-exit .75s cubic-bezier(.7,0,.84,0) 3.92s forwards;
+    }
+    .logo-circle img {
+      display:block;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:50%;
+    }
+    /* Small centre point expands into the white logo circle. */
+    .seed {
+      position:absolute;
+      z-index:1;
+      width:12px;
+      height:12px;
+      border-radius:50%;
+      background:#fff;
+      box-shadow:0 0 22px 8px rgba(255,255,255,.3);
+      animation: seed-out .9s cubic-bezier(.16,.82,.2,1) .28s forwards;
+    }
+    /* Fine orbit lines echo the circular motion in the reference clip. */
+    .orbit, .orbit-inner {
+      position:absolute;
+      z-index:1;
+      width:min(43vmin, 390px);
+      aspect-ratio:1;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,.32);
+      opacity:0;
+      transform:scale(.45) rotate(-35deg);
+      animation: orbit-appear .8s ease-out .55s forwards, orbit-turn 3.2s linear 1.35s infinite;
+      pointer-events:none;
+    }
+    .orbit-inner {
+      width:min(38vmin, 340px);
+      border-color:rgba(246,189,0,.65);
+      animation: orbit-appear .8s ease-out .72s forwards, orbit-turn-reverse 4.2s linear 1.35s infinite;
+    }
+    .orbit::before, .orbit-inner::after {
+      content:"";
+      position:absolute;
+      top:8%;
+      left:23%;
+      width:7px;
+      height:7px;
+      border-radius:50%;
+      background:var(--gold);
+      box-shadow:0 0 12px rgba(246,189,0,.9);
+    }
+    .orbit-inner::after { top:auto; left:auto; right:10%; bottom:25%; background:#fff; }
+    @keyframes seed-out {
+      0% { transform:scale(.2); opacity:0; }
+      35% { opacity:1; }
+      100% { transform:scale(17); opacity:0; }
+    }
+    @keyframes orbit-appear {
+      to { opacity:1; transform:scale(1) rotate(0); }
+    }
+    @keyframes orbit-turn { to { rotate:360deg; } }
+    @keyframes orbit-turn-reverse { to { rotate:-360deg; } }
+    @keyframes badge-arrive {
+      0% { opacity:0; transform:scale(.08) rotate(-18deg); }
+      65% { opacity:1; transform:scale(1.08) rotate(4deg); }
+      100% { opacity:1; transform:scale(1) rotate(0); }
+    }
+    /* Circular badge pulls forward, then the screen clears to index.html. */
+    @keyframes badge-exit {
+      to { transform:scale(1.22); opacity:0; }
+    }
+    @keyframes screen-exit {
+      to { opacity:0; visibility:hidden; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animation-screen { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="animation-screen" aria-label="Ama Krushi logo animation">
+    <div class="seed"></div>
+    <div class="orbit"></div>
+    <div class="orbit-inner"></div>
+    <div class="logo-circle">
+      <img src="./ama-krushi-circle.png" alt="Ama Krushi">
+    </div>
+  </main>
+  <script>
+    // Run the intro once, then continue to the site's index page.
+    window.setTimeout(() => {
+      window.location.replace("./index.html");
+    }, 5000);
+  </script>
+</body>
+</html>
