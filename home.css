@@ -59,7 +59,7 @@ a {
 /* ========== TOP INFORMATION BAR ========== */
 .top-bar {
     background: var(--cream);
-    border-bottom: 1px solid rgba(26, 36, 24, 0.12);
+    border-bottom: 1px solid rgba(26, 36, 24, 0.10);
     font-size: 0.9rem;
     color: var(--ink);
 }
@@ -135,12 +135,40 @@ a.top-meta-item:hover {
     color: var(--cream);
 }
 
+.top-social {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.top-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    color: var(--ink);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.top-social a:hover {
+    background: var(--green-primary);
+    color: var(--cream);
+}
+
+.top-social svg {
+    width: 14px;
+    height: 14px;
+}
+
 /* ========== HEADER & CARVED TABS (AGRON HOME 3) ========== */
 .site-header {
     position: sticky;
     top: 0;
-    z-index: 1000;
-    padding: 0 47px;
+    z-index: 20;
+    margin: 0 47px;
+    padding: 0;
     background: transparent;
     transition: background-color 0.25s ease;
 }
@@ -149,51 +177,79 @@ a.top-meta-item:hover {
     background: rgba(243, 237, 224, 0.94);
     backdrop-filter: blur(10px);
     box-shadow: 0 8px 24px rgba(26, 36, 24, 0.08);
+    border-radius: 0 0 28px 28px;
 }
 
 .header-inner {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 20px;
-    min-height: 82px;
 }
 
-.brand-tab {
+/* Left Carved Cream Brand Tab */
+.header-brand-tab {
     background: var(--cream);
-    padding: 8px 24px 10px 8px;
-    border-radius: 0 0 28px 0;
+    padding: 14px 32px 18px 24px;
+    border-bottom-right-radius: 34px;
+    position: relative;
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
+}
+
+.header-brand-tab::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -28px;
+    width: 28px;
+    height: 28px;
+    background: radial-gradient(circle at 100% 100%, transparent 28px, var(--cream) 28.5px);
+    pointer-events: none;
+}
+
+.header-brand-tab::after {
+    content: "";
+    position: absolute;
+    bottom: -28px;
+    left: 0;
+    width: 28px;
+    height: 28px;
+    background: radial-gradient(circle at 100% 100%, transparent 28px, var(--cream) 28.5px);
+    pointer-events: none;
 }
 
 .brand-logo {
     height: 62px;
     width: auto;
     object-fit: contain;
+    background: transparent;
 }
 
+/* Center Floating Pill Navbar */
 .nav-pill {
-    background: rgba(41, 125, 25, 0.12);
-    border: 1px solid rgba(41, 125, 25, 0.26);
+    margin-top: 16px;
+    background: var(--wheat-gold);
     border-radius: 999px;
-    padding: 6px 10px;
-    box-shadow: 0 8px 24px rgba(26, 36, 24, 0.10);
+    padding: 10px 26px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
 
 .nav-list {
     list-style: none;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 24px;
 }
 
 .nav-link {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
-    padding: 0 18px;
+    min-height: 38px;
+    padding: 0 14px;
     border-radius: 999px;
     color: var(--ink);
     font-weight: 700;
@@ -204,37 +260,59 @@ a.top-meta-item:hover {
 
 .nav-link:hover,
 .nav-link.active {
-    background: var(--wheat-gold);
-    color: var(--ink);
+    background: var(--green-primary);
+    color: var(--cream);
 }
 
-.header-right-tab {
+/* Right Carved Cream CTA Tab */
+.header-cta-tab {
     background: var(--cream);
-    padding: 8px 8px 10px 20px;
-    border-radius: 0 0 0 28px;
-    display: flex;
+    padding: 14px 24px 18px 32px;
+    border-bottom-left-radius: 34px;
+    position: relative;
+    display: inline-flex;
     align-items: center;
-    gap: 10px;
     flex-shrink: 0;
+}
+
+.header-cta-tab::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -28px;
+    width: 28px;
+    height: 28px;
+    background: radial-gradient(circle at 0 100%, transparent 28px, var(--cream) 28.5px);
+    pointer-events: none;
+}
+
+.header-cta-tab::after {
+    content: "";
+    position: absolute;
+    bottom: -28px;
+    right: 0;
+    width: 28px;
+    height: 28px;
+    background: radial-gradient(circle at 0 100%, transparent 28px, var(--cream) 28.5px);
+    pointer-events: none;
 }
 
 .btn-explore-header {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 48px;
-    padding: 0 24px;
+    padding: 12px 24px;
     border-radius: 999px;
-    background: var(--soil-brown);
+    background: var(--green-primary);
     color: var(--cream);
     font-weight: 700;
     font-size: 16px;
-    transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    transition: background-color 0.25s ease, transform 0.2s ease;
     white-space: nowrap;
 }
 
 .btn-explore-header:hover {
-    background: var(--soil-deep);
+    background: var(--green-deep);
     color: var(--cream);
     transform: translateY(-1px);
 }
@@ -243,13 +321,16 @@ a.top-meta-item:hover {
     display: none;
     width: 48px;
     height: 48px;
+    margin-top: 14px;
+    margin-right: 12px;
     border-radius: 50%;
     border: 1.5px solid rgba(41, 125, 25, 0.35);
-    background: rgba(41, 125, 25, 0.12);
+    background: var(--cream);
     color: var(--ink);
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    box-shadow: 0 6px 18px rgba(26, 36, 24, 0.16);
     transition: border-color 0.2s ease;
 }
 
@@ -324,12 +405,20 @@ a.top-meta-item:hover {
     background: var(--soil-deep);
 }
 
+.mobile-lang-row {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(26, 36, 24, 0.1);
+    display: flex;
+    justify-content: center;
+}
+
 /* ========== HERO SECTION (1914PX SCREENSHOT GEOMETRY) ========== */
 .hero {
     position: relative;
-    margin: -18px 47px 0;
+    margin: -94px 47px 0;
     min-height: 845px;
-    border-radius: 40px;
+    border-radius: 36px;
     overflow: hidden;
     display: flex;
     align-items: flex-end;
@@ -354,7 +443,7 @@ a.top-meta-item:hover {
 .hero-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(26, 36, 24, 0.72);
+    background: rgba(26, 36, 24, 0.68);
     z-index: 1;
 }
 
@@ -1039,21 +1128,41 @@ a.top-meta-item:hover {
 
 @media (max-width: 992px) {
     .top-bar-inner {
-        padding: 8px 18px;
+        padding: 8px 16px;
         justify-content: center;
     }
     .site-header {
-        padding: 0 18px;
+        margin: 0 16px;
+        padding: 0;
+    }
+    .header-brand-tab {
+        padding: 10px 22px 12px 14px;
+        border-bottom-right-radius: 24px;
+    }
+    .header-brand-tab::before {
+        right: -20px;
+        width: 20px;
+        height: 20px;
+        background: radial-gradient(circle at 100% 100%, transparent 20px, var(--cream) 20.5px);
+    }
+    .header-brand-tab::after {
+        bottom: -20px;
+        width: 20px;
+        height: 20px;
+        background: radial-gradient(circle at 100% 100%, transparent 20px, var(--cream) 20.5px);
+    }
+    .brand-logo {
+        height: 48px;
     }
     .nav-pill,
-    .btn-explore-header {
+    .header-cta-tab {
         display: none;
     }
     .hamburger-btn {
         display: inline-flex;
     }
     .hero {
-        margin: 0 18px;
+        margin: -70px 16px 0;
         min-height: 680px;
         border-radius: 28px;
     }
@@ -1081,7 +1190,7 @@ a.top-meta-item:hover {
         display: none;
     }
     .hero {
-        margin: 0 12px;
+        margin: -70px 16px 0;
         min-height: 580px;
         border-radius: 24px;
     }
