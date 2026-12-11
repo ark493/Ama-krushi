@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initNavSearch();
     initHeroSlider();
     initNewsFilters();
+    initFarmersCounter();
     initScrollReveal();
 });
 
@@ -98,6 +99,9 @@ function initLanguageSwitcher() {
         });
 
         localStorage.setItem('amaKrushiHomeLang', activeLang);
+        if (typeof window.updateFarmersCounterLang === 'function') {
+            window.updateFarmersCounterLang(activeLang);
+        }
     }
 
     langButtons.forEach(btn => {
@@ -294,4 +298,73 @@ function initScrollReveal() {
     }, { threshold: 0.12 });
 
     items.forEach(el => observer.observe(el));
+}
+
+
+function formatIndianNumber(num, lang) {
+    const formatted = Math.round(num).toLocaleString('en-IN');
+    if (lang !== 'or') return formatted;
+    const odiaDigits = ['୦', '୧', '୨', '୩', '୪', '୫', '୬', '୭', '୮', '୯'];
+    return formatted.replace(/\d/g, d => odiaDigits[Number(d)]);
+}
+
+function initFarmersCounter() {
+    const counterEl = document.getElementById('farmersCounter');
+    const sectionEl = document.getElementById('about');
+    if (!counterEl || !sectionEl) return;
+
+    const target = Number(counterEl.getAttribute('data-target')) || 9396603;
+    let currentValue = target;
+    let hasAnimated = false;
+
+    function getActiveLang() {
+        return document.documentElement.lang === 'en' ? 'en' : 'or';
+    }
+
+    window.updateFarmersCounterLang = function (lang) {
+        counterEl.textContent = formatIndianNumber(currentValue, lang === 'en' ? 'en' : 'or');
+    };
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+        currentValue = target;
+        counterEl.textContent = formatIndianNumber(target, getActiveLang());
+        hasAnimated = true;
+        return;
+    }
+
+    function runCountUp() {
+        if (hasAnimated) return;
+        hasAnimated = true;
+        const duration = 1800;
+        const start = performance.now();
+
+        function tick(now) {
+            const elapsed = now - start;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            currentValue = Math.round(target * eased);
+            counterEl.textContent = formatIndianNumber(currentValue, getActiveLang());
+
+            if (progress < 1) {
+                requestAnimationFrame(tick);
+            } else {
+                currentValue = target;
+                counterEl.textContent = formatIndianNumber(target, getActiveLang());
+            }
+        }
+
+        requestAnimationFrame(tick);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                runCountUp();
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.35 });
+
+    observer.observe(sectionEl);
 }

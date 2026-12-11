@@ -2751,3 +2751,234 @@ html[lang="or"] .hero h1 {
 @media (prefers-reduced-motion: reduce) {
     .agri-icon { animation: none !important; }
 }
+
+
+/* ========== SECTION: ABOUT OUR PLATFORM ========== */
+.about-platform-section {
+    background: transparent;
+    position: relative;
+    z-index: 1;
+    padding-block: clamp(56px, 6vw, 92px);
+}
+
+.about-platform-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(32px, 5vw, 64px);
+    align-items: center;
+}
+
+.about-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--green-primary);
+    font-weight: 700;
+    font-size: 0.96rem;
+    margin-bottom: 14px;
+}
+
+.about-platform-heading {
+    color: var(--ink);
+    font-size: clamp(1.9rem, 3.2vw, 2.9rem);
+    font-weight: 800;
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+}
+
+.about-platform-desc {
+    color: var(--ink);
+    opacity: 0.88;
+    font-size: 1.02rem;
+    line-height: 1.72;
+    margin-bottom: 28px;
+}
+
+.about-benefits-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 20px;
+    margin-bottom: 32px;
+}
+
+.about-benefit-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: var(--ink);
+}
+
+.benefit-check {
+    width: 20px;
+    height: 20px;
+    color: var(--green-primary);
+    flex-shrink: 0;
+}
+
+.about-action-row {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.btn-about-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 28px;
+    border-radius: 999px;
+    background: var(--green-primary);
+    color: var(--cream);
+    font-weight: 700;
+    font-size: 16px;
+    white-space: nowrap;
+    transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-about-cta:hover {
+    background: var(--green-deep);
+    transform: translateY(-2px);
+}
+
+.about-phone-block {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--ink);
+}
+
+.about-phone-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--wheat-gold);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 16px rgba(244, 169, 0, 0.28);
+}
+
+.about-phone-badge svg {
+    width: 20px;
+    height: 20px;
+}
+
+.about-phone-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.about-phone-label {
+    font-size: 0.84rem;
+    opacity: 0.78;
+    font-weight: 600;
+}
+
+.about-phone-number {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.about-visual-wrap {
+    position: relative;
+}
+
+.farmers-stat-card {
+    background: #E8DC58;
+    border-radius: 18px;
+    padding: 30px 32px;
+    box-shadow: 0 14px 32px rgba(26, 36, 24, 0.10);
+    position: relative;
+    z-index: 2;
+    width: 78%;
+    margin-left: auto;
+    color: var(--ink);
+}
+
+.farmers-stat-label {
+    display: block;
+    font-size: 0.94rem;
+    font-weight: 700;
+    opacity: 0.86;
+}
+
+.farmers-stat-number {
+    font-size: clamp(2.1rem, 3.2vw, 2.9rem);
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.1;
+    margin: 6px 0 16px;
+    font-variant-numeric: tabular-nums;
+}
+
+.farmers-stat-divider {
+    border-top: 1.5px dashed rgba(26, 36, 24, 0.35);
+    margin: 16px 0;
+}
+
+.farmers-mission-title {
+    font-size: 1.06rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 6px;
+}
+
+.farmers-mission-desc {
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--ink);
+    opacity: 0.88;
+}
+
+.about-photo-frame {
+    margin-top: -54px;
+    width: 88%;
+    aspect-ratio: 16 / 10;
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+    background: rgba(41, 125, 25, 0.08);
+    border: 1px dashed rgba(41, 125, 25, 0.25);
+}
+
+.about-photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 992px) {
+    .about-platform-grid {
+        grid-template-columns: 1fr;
+    }
+    .farmers-stat-card {
+        width: 100%;
+        margin-left: 0;
+    }
+    .about-photo-frame {
+        width: 100%;
+        margin-top: -24px;
+    }
+}
+
+@media (max-width: 600px) {
+    .about-benefits-grid {
+        grid-template-columns: 1fr;
+    }
+    .about-photo-frame {
+        margin-top: 16px;
+    }
+}
