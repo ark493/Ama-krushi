@@ -207,7 +207,7 @@ function initHeroSlider() {
 
     const slides = Array.from(slider.querySelectorAll('.hero-slide'));
     const dots = dotsContainer ? Array.from(dotsContainer.querySelectorAll('.hero-dot')) : [];
-    const farmerImgs = farmerWrap ? Array.from(farmerWrap.querySelectorAll('.hero-farmer-img')) : [];
+    const farmerSlides = farmerWrap ? Array.from(farmerWrap.querySelectorAll('.hero-farmer-slide')) : [];
     if (slides.length <= 1) return;
 
     let currentIndex = slides.findIndex(s => s.classList.contains('active'));
@@ -218,7 +218,7 @@ function initHeroSlider() {
     function goToSlide(index) {
         const nextIndex = (index + slides.length) % slides.length;
         slides.forEach((s, i) => s.classList.toggle('active', i === nextIndex));
-        farmerImgs.forEach((f, i) => f.classList.toggle('active', i === nextIndex));
+        farmerSlides.forEach((f, i) => f.classList.toggle('active', i === nextIndex));
         dots.forEach((d, i) => {
             const isActive = i === nextIndex;
             d.classList.toggle('active', isActive);

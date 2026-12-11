@@ -290,30 +290,50 @@
                 </div>
             </div>
 
-            <!-- Farmer Cutouts (Per-slide PNG cutouts; add hero-farmer-2.png .. hero-farmer-4.png in assets/images/) -->
+            <!-- Farmer Cutouts (Place PNG files in c:\Users\HI\Ama-krushi\assets\images\ )
+                 Slide 1: assets/images/hero-farmer.png
+                 Slide 2: assets/images/hero-farmer-2.png
+                 Slide 3: assets/images/hero-farmer-3.png
+                 Slide 4: assets/images/hero-farmer-4.png -->
             <div class="hero-farmer-wrap" id="heroFarmerWrap">
-                <img src="assets/images/hero-farmer.png"
-                     alt="Odisha Farmer"
-                     class="hero-farmer-img active"
-                     data-slide="0"
-                     onerror="this.style.display='none'; document.getElementById('heroFarmerPlaceholder').style.display='flex';">
-                <img src="assets/images/hero-farmer-2.png"
-                     alt="Odisha Farmer Slide 2"
-                     class="hero-farmer-img"
-                     data-slide="1"
-                     onerror="this.onerror=null; this.src='assets/images/hero-farmer.png';">
-                <img src="assets/images/hero-farmer-3.png"
-                     alt="Odisha Farmer Slide 3"
-                     class="hero-farmer-img"
-                     data-slide="2"
-                     onerror="this.onerror=null; this.src='assets/images/hero-farmer.png';">
-                <img src="assets/images/hero-farmer-4.png"
-                     alt="Odisha Farmer Slide 4"
-                     class="hero-farmer-img"
-                     data-slide="3"
-                     onerror="this.onerror=null; this.src='assets/images/hero-farmer.png';">
-                <div class="hero-farmer-placeholder" id="heroFarmerPlaceholder" style="display: none;">
-                    <span data-or="ଫଟୋ ଅନୁପସ୍ଥିତ: assets/images/hero-farmer.png" data-en="Image Placeholder: assets/images/hero-farmer.png">ଫଟୋ ଅନୁପସ୍ଥିତ: assets/images/hero-farmer.png</span>
+                <div class="hero-farmer-slide active" data-slide="0">
+                    <img src="assets/images/hero-farmer.png"
+                         alt="Odisha Farmer Slide 1"
+                         class="hero-farmer-img"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="hero-farmer-placeholder" style="display: none;">
+                        <span data-or="ଫଟୋ ସ୍ଥାନ: assets/images/hero-farmer.png" data-en="Place Slide 1 Farmer PNG at: assets/images/hero-farmer.png">ଫଟୋ ସ୍ଥାନ: assets/images/hero-farmer.png</span>
+                    </div>
+                </div>
+
+                <div class="hero-farmer-slide" data-slide="1">
+                    <img src="assets/images/hero-farmer-2.png"
+                         alt="Odisha Farmer Slide 2"
+                         class="hero-farmer-img"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="hero-farmer-placeholder" style="display: none;">
+                        <span data-or="ଫଟୋ ସ୍ଥାନ (ସ୍ଲାଇଡ୍ ୨): assets/images/hero-farmer-2.png" data-en="Place Slide 2 Farmer PNG at: assets/images/hero-farmer-2.png">ଫଟୋ ସ୍ଥାନ (ସ୍ଲାଇଡ୍ ୨): assets/images/hero-farmer-2.png</span>
+                    </div>
+                </div>
+
+                <div class="hero-farmer-slide" data-slide="2">
+                    <img src="assets/images/hero-farmer-3.png"
+                         alt="Odisha Farmer Slide 3"
+                         class="hero-farmer-img"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="hero-farmer-placeholder" style="display: none;">
+                        <span data-or="ଫଟୋ ସ୍ଥାନ (ସ୍ଲାଇଡ୍ ୩): assets/images/hero-farmer-3.png" data-en="Place Slide 3 Farmer PNG at: assets/images/hero-farmer-3.png">ଫଟୋ ସ୍ଥାନ (ସ୍ଲାଇଡ୍ ୩): assets/images/hero-farmer-3.png</span>
+                    </div>
+                </div>
+
+                <div class="hero-farmer-slide" data-slide="3">
+                    <img src="assets/images/hero-farmer-4.png"
+                         alt="Odisha Farmer Slide 4"
+                         class="hero-farmer-img"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="hero-farmer-placeholder" style="display: none;">
+                        <span data-or="ଫଟୋ ସ୍ଥାନ (ସ୍ଲାଇଡ୍ ୪): assets/images/hero-farmer-4.png" data-en="Place Slide 4 Farmer PNG at: assets/images/hero-farmer-4.png">ଫଟୋ ସ୍ଥାନ (ସ୍ଲାଇଡ୍ ୪): assets/images/hero-farmer-4.png</span>
+                    </div>
                 </div>
             </div>
 
