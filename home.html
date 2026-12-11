@@ -11,6 +11,15 @@
     <link rel="stylesheet" href="home.css">
 </head>
 <body>
+    <!-- Page Buffering & Navigation Overlay (Ama Krushi Animation) -->
+    <div id="pageBufferOverlay" class="page-buffer-overlay is-active" aria-hidden="true">
+        <div class="buffer-orbit"></div>
+        <div class="buffer-orbit-inner"></div>
+        <div class="buffer-logo-circle">
+            <img src="ama-krushi-animation/ama-krushi-circle.png" alt="Ama Krushi">
+        </div>
+    </div>
+
     <!-- Top Information Bar -->
     <div class="top-bar">
         <div class="top-bar-inner">
@@ -57,11 +66,6 @@
                 </div>
 
                 <div class="top-social" aria-label="Social links">
-                    <a href="#footer" aria-label="Facebook">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                        </svg>
-                    </a>
                     <a href="#footer" aria-label="YouTube">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path>
@@ -84,17 +88,10 @@
     <header class="site-header" id="siteHeader">
         <div class="header-inner">
             <div class="header-brand-tab">
-                <a href="home.html" class="brand-lockup" aria-label="Ama Krushi Home">
-                    <img
-                        id="headerLogo"
-                        src="logo_english.png"
-                        alt="Ama Krushi Logo"
-                    />
-                    <span class="brand-name" data-or="ଆମ କୃଷି" data-en="Ama Krushi">ଆମ କୃଷି</span>
-                </a>
+                <a href="home.html" class="brand-lockup" aria-label="Ama Krushi Home"><img id="headerLogo" src="assets/images/logo.png" alt="Ama Krushi Logo" /><span class="brand-name" data-or="ଆମ କୃଷି" data-en="Ama Krushi">ଆମ କୃଷି</span></a>
             </div>
 
-            <nav class="nav-pill" aria-label="Primary Navigation">
+            <div class="header-center"><nav class="nav-pill" aria-label="Primary Navigation">
                 <ul class="nav-list">
                     <li><a href="home.html" class="nav-link active" data-or="ହୋମ୍" data-en="Home">ହୋମ୍</a></li>
                     <li><a href="about.html" class="nav-link" data-or="ଆମ ବିଷୟରେ" data-en="About Us">ଆମ ବିଷୟରେ</a></li>
@@ -102,26 +99,10 @@
                     <li><a href="farming-data.html" class="nav-link" data-or="ଚାଷ ତଥ୍ୟ" data-en="Farming Data">ଚାଷ ତଥ୍ୟ</a></li>
                     <li><a href="contact.html" class="nav-link" data-or="ଯୋଗାଯୋଗ" data-en="Contact">ଯୋଗାଯୋଗ</a></li>
                 </ul>
-                <form class="nav-search" id="heroSearchForm" role="search">
-                    <input
-                        type="search"
-                        id="heroSearchInput"
-                        class="nav-search-input"
-                        placeholder="କିଛି ଖୋଜନ୍ତୁ..."
-                        data-or-placeholder="କିଛି ଖୋଜନ୍ତୁ..."
-                        data-en-placeholder="Search anything..."
-                        aria-label="Search Ama Krushi"
-                    />
-                    <button type="submit" class="nav-search-btn" aria-label="Search">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                        </svg>
-                    </button>
-                </form>
-            </nav>
+                
+            </nav>  </div>
 
-            <div class="header-cta-tab">
+            <form class="hero-search" id="heroSearchForm" role="search"><input type="search" id="heroSearchInput" class="hero-search-input" placeholder="Search" aria-label="Search" /><button type="submit" class="hero-search-btn" aria-label="Search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button></form> <div class="header-cta-tab">
                 <a href="features.html" class="btn-explore-header" data-or="ଆମ ସେବା ଦେଖନ୍ତୁ ↗" data-en="Explore Tools ↗">ଆମ ସେବା ଦେଖନ୍ତୁ ↗</a>
             </div>
 
@@ -145,9 +126,9 @@
                     type="search"
                     id="mobileSearchInput"
                     class="nav-search-input"
-                    placeholder="କିଛି ଖୋଜନ୍ତୁ..."
-                    data-or-placeholder="କିଛି ଖୋଜନ୍ତୁ..."
-                    data-en-placeholder="Search anything..."
+                    placeholder="Search"
+                    data-or-placeholder="Search"
+                    data-en-placeholder="Search"
                     aria-label="Search Ama Krushi"
                 />
                 <button type="submit" class="nav-search-btn" aria-label="Search">
@@ -174,10 +155,118 @@
         </div>
     </header>
 
+    <!-- Universal Floating Crop & Veggie Background (Visible Behind Non-Hero Sections) -->
+    <div class="agri-float-bg" aria-hidden="true">
+        <!-- Corn -->
+        <svg class="agri-icon agri-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 10c7 0 12 9 12 22s-5 20-12 20-12-7-12-20 5-22 12-22Z"></path>
+            <path d="M22 36c-6 4-10 12-8 18 8 0 14-4 18-10"></path>
+            <path d="M42 36c6 4 10 12 8 18-8 0-14-4-18-10"></path>
+            <path d="M26 20h12M24 28h16M25 36h14"></path>
+        </svg>
+        <!-- Paddy -->
+        <svg class="agri-icon agri-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 54c2-18 12-32 28-42"></path>
+            <ellipse cx="32" cy="24" rx="4" ry="7" transform="rotate(-35 32 24)"></ellipse>
+            <ellipse cx="40" cy="18" rx="4" ry="7" transform="rotate(-25 40 18)"></ellipse>
+            <ellipse cx="26" cy="34" rx="4" ry="7" transform="rotate(-40 26 34)"></ellipse>
+            <ellipse cx="38" cy="32" rx="4" ry="7" transform="rotate(20 38 32)"></ellipse>
+        </svg>
+        <!-- Wheat -->
+        <svg class="agri-icon agri-3" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 56V12"></path>
+            <path d="M32 22c-7-3-11-9-10-16 7 3 11 9 10 16Z"></path>
+            <path d="M32 22c7-3 11-9 10-16-7 3-11 9-10 16Z"></path>
+            <path d="M32 36c-8-3-12-10-11-17 8 3 12 10 11 17Z"></path>
+            <path d="M32 36c8-3 12-10 11-17-8 3-12 10-11 17Z"></path>
+        </svg>
+        <!-- Millet -->
+        <svg class="agri-icon agri-4" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 56V26"></path>
+            <circle cx="32" cy="16" r="4"></circle>
+            <circle cx="24" cy="22" r="3.5"></circle>
+            <circle cx="40" cy="22" r="3.5"></circle>
+            <circle cx="26" cy="31" r="3.5"></circle>
+            <circle cx="38" cy="31" r="3.5"></circle>
+        </svg>
+        <!-- Tomato -->
+        <svg class="agri-icon agri-5" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="32" cy="36" r="16"></circle>
+            <path d="M32 14v8M24 20l8 2 8-2"></path>
+        </svg>
+        <!-- Leafy Greens -->
+        <svg class="agri-icon agri-6" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 48C18 28 30 14 48 14c0 18-14 34-30 34Z"></path>
+            <path d="M16 50c8-10 18-20 30-30"></path>
+        </svg>
+        <!-- Brinjal -->
+        <svg class="agri-icon agri-7" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M36 16c8 4 12 16 8 28-4 10-16 12-22 6-6-6-2-18 6-26 3-3 5-6 8-8Z"></path>
+            <path d="M34 14l4-4M30 18l8-2"></path>
+        </svg>
+        <!-- Chili -->
+        <svg class="agri-icon agri-8" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M44 14c2 14-4 28-24 36 8-10 12-20 12-32"></path>
+            <path d="M38 14c2-4 5-6 8-6"></path>
+        </svg>
+        <!-- Corn 2 -->
+        <svg class="agri-icon agri-9" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 10c7 0 12 9 12 22s-5 20-12 20-12-7-12-20 5-22 12-22Z"></path>
+            <path d="M22 36c-6 4-10 12-8 18 8 0 14-4 18-10"></path>
+            <path d="M42 36c6 4 10 12 8 18-8 0-14-4-18-10"></path>
+        </svg>
+        <!-- Paddy 2 -->
+        <svg class="agri-icon agri-10" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 54c2-18 12-32 28-42"></path>
+            <ellipse cx="32" cy="24" rx="4" ry="7" transform="rotate(-35 32 24)"></ellipse>
+            <ellipse cx="40" cy="18" rx="4" ry="7" transform="rotate(-25 40 18)"></ellipse>
+            <ellipse cx="26" cy="34" rx="4" ry="7" transform="rotate(-40 26 34)"></ellipse>
+        </svg>
+        <!-- Wheat 2 -->
+        <svg class="agri-icon agri-11" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 56V12"></path>
+            <path d="M32 22c-7-3-11-9-10-16 7 3 11 9 10 16Z"></path>
+            <path d="M32 22c7-3 11-9 10-16-7 3-11 9-10 16Z"></path>
+            <path d="M32 36c-8-3-12-10-11-17 8 3 12 10 11 17Z"></path>
+        </svg>
+        <!-- Millet 2 -->
+        <svg class="agri-icon agri-12" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 56V26"></path>
+            <circle cx="32" cy="16" r="4"></circle>
+            <circle cx="24" cy="22" r="3.5"></circle>
+            <circle cx="40" cy="22" r="3.5"></circle>
+        </svg>
+        <!-- Tomato 2 -->
+        <svg class="agri-icon agri-13" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="32" cy="36" r="16"></circle>
+            <path d="M32 14v8M24 20l8 2 8-2"></path>
+        </svg>
+        <!-- Leafy Greens 2 -->
+        <svg class="agri-icon agri-14" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 48C18 28 30 14 48 14c0 18-14 34-30 34Z"></path>
+            <path d="M16 50c8-10 18-20 30-30"></path>
+        </svg>
+        <!-- Brinjal 2 -->
+        <svg class="agri-icon agri-15" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M36 16c8 4 12 16 8 28-4 10-16 12-22 6-6-6-2-18 6-26 3-3 5-6 8-8Z"></path>
+            <path d="M34 14l4-4"></path>
+        </svg>
+        <!-- Chili 2 -->
+        <svg class="agri-icon agri-16" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M44 14c2 14-4 28-24 36 8-10 12-20 12-32"></path>
+            <path d="M38 14c2-4 5-6 8-6"></path>
+        </svg>
+    </div>
+
     <main>
-        <!-- Hero Section (Matching Attached Screenshot Geometry) -->
+        <!-- Hero Section (Multi-Photo Auto-Sliding Background) -->
         <section class="hero" id="hero">
-            <div class="hero-bg" style="background-image: url('assets/images/hero-paddy.jpg');" aria-hidden="true"></div>
+            <div class="hero-slider" id="heroSlider" aria-hidden="true">
+                <div class="hero-slide active" style="background-image: url('assets/images/hero-paddy.jpg');"></div>
+                <div class="hero-slide" style="background-image: url('assets/images/odisha-focus.jpg');"></div>
+                <div class="hero-slide" style="background-image: url('assets/images/cat-crop-soil.jpg');"></div>
+                <div class="hero-slide" style="background-image: url('assets/images/cat-weather.jpg');"></div>
+            </div>
             <div class="hero-overlay" aria-hidden="true"></div>
 
             <!-- Subtle Decorative Floating Wheat SVG -->
@@ -212,6 +301,14 @@
                 </div>
             </div>
 
+            <!-- Hero Slide Indicator Dots -->
+            <div class="hero-dots" id="heroDots" role="tablist" aria-label="Hero slides">
+                <button type="button" class="hero-dot active" data-slide="0" aria-label="Slide 1" aria-selected="true"></button>
+                <button type="button" class="hero-dot" data-slide="1" aria-label="Slide 2" aria-selected="false"></button>
+                <button type="button" class="hero-dot" data-slide="2" aria-label="Slide 3" aria-selected="false"></button>
+                <button type="button" class="hero-dot" data-slide="3" aria-label="Slide 4" aria-selected="false"></button>
+            </div>
+
             <!-- Scalloped Cream Bottom Wave (~28px) -->
             <div class="hero-scallop" aria-hidden="true">
                 <svg viewBox="0 0 1200 28" preserveAspectRatio="none">
@@ -220,9 +317,9 @@
             </div>
         </section>
 
-        <!-- Section 1: Introduction to Ama Krushi -->
+        <!-- Section 1: Introduction to Ama Krushi (Stacked Editorial Layout) -->
         <section class="intro-section reveal" id="intro">
-            <div class="container intro-grid">
+            <div class="container intro-stack">
                 <div class="intro-media">
                     <img src="assets/images/intro-farmer.jpg" alt="Odisha farmer working in a green paddy field" loading="lazy">
                 </div>
@@ -235,7 +332,7 @@
             </div>
         </section>
 
-        <!-- Section 2: Our Vision -->
+        <!-- Section 2: Our Vision (Box-Free Layout & Hover Icon Rotation) -->
         <section class="vision-section reveal" id="vision">
             <div class="container">
                 <div class="section-header-center">
@@ -243,7 +340,7 @@
                     <h2 class="section-heading" data-or="ଆମର ଦୃଷ୍ଟିକୋଣ" data-en="Our Vision">ଆମର ଦୃଷ୍ଟିକୋଣ</h2>
                 </div>
                 <div class="vision-grid">
-                    <article class="vision-card">
+                    <article class="vision-item">
                         <div class="vision-icon" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M7 20h10"></path>
@@ -256,7 +353,7 @@
                         <p data-or="ବିଜ୍ଞାନସମ୍ମତ ଫସଲ ପରିଚାଳନା ଏବଂ ଆଧୁନିକ ଚାଷ ପଦ୍ଧତି ମାଧ୍ୟମରେ ଉତ୍ତମ ଉତ୍ପାଦନ।" data-en="Supporting sustainable yield through scientific crop management and modern farming practices.">ବିଜ୍ଞାନସମ୍ମତ ଫସଲ ପରିଚାଳନା ଏବଂ ଆଧୁନିକ ଚାଷ ପଦ୍ଧତି ମାଧ୍ୟମରେ ଉତ୍ତମ ଉତ୍ପାଦନ।</p>
                     </article>
 
-                    <article class="vision-card">
+                    <article class="vision-item">
                         <div class="vision-icon" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
@@ -267,7 +364,7 @@
                         <p data-or="ଓଡ଼ିଆ ଏବଂ ଇଂରାଜୀ ଭାଷାରେ ପ୍ରତ୍ୟେକ ଚାଷୀଙ୍କ ହାତପାଆନ୍ତାରେ ସହଜ କୃଷି ସୂଚନା।" data-en="Making essential agricultural information easily accessible in both Odia and English.">ଓଡ଼ିଆ ଏବଂ ଇଂରାଜୀ ଭାଷାରେ ପ୍ରତ୍ୟେକ ଚାଷୀଙ୍କ ହାତପାଆନ୍ତାରେ ସହଜ କୃଷି ସୂଚନା।</p>
                     </article>
 
-                    <article class="vision-card">
+                    <article class="vision-item">
                         <div class="vision-icon" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -429,7 +526,7 @@
     <footer class="site-footer" id="footer">
         <div class="container footer-grid">
             <div class="footer-col">
-                <img src="logo_english.png"
+                <img src="assets/images/logo.png"
                      alt="ଆମ କୃଷି | Ama Krushi"
                      class="footer-logo"
                      id="footerLogo">
@@ -455,11 +552,6 @@
                     <li><a href="tel:+916742390000">+91 674-2390000</a></li>
                 </ul>
                 <div class="footer-social" aria-label="Social Media">
-                    <a href="#footer" aria-label="Facebook">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                        </svg>
-                    </a>
                     <a href="#footer" aria-label="YouTube">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path>

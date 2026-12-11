@@ -1,12 +1,75 @@
 // Ama Krushi Homepage Script
 
 document.addEventListener('DOMContentLoaded', () => {
+    initPageBuffer();
     initLanguageSwitcher();
     initStickyHeader();
     initMobileMenu();
     initNavSearch();
+    initHeroSlider();
     initScrollReveal();
 });
+
+function initPageBuffer() {
+    const overlay = document.getElementById('pageBufferOverlay');
+    if (!overlay) return;
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+        overlay.classList.remove('is-active');
+        return;
+    }
+
+    const startTime = Date.now();
+    const minDuration = 900;
+
+    function hideOverlay() {
+        const elapsed = Date.now() - startTime;
+        const remaining = Math.max(0, minDuration - elapsed);
+        setTimeout(() => {
+            overlay.classList.remove('is-active');
+        }, remaining);
+    }
+
+    if (document.readyState === 'complete') {
+        hideOverlay();
+    } else {
+        window.addEventListener('load', hideOverlay, { once: true });
+    }
+
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted) {
+            overlay.classList.remove('is-active');
+        }
+    });
+
+    document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+
+        const rawHref = link.getAttribute('href');
+        if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) return;
+        if (link.target === '_blank' || link.hasAttribute('download')) return;
+
+        let targetUrl;
+        try {
+            targetUrl = new URL(rawHref, window.location.href);
+        } catch {
+            return;
+        }
+
+        if (targetUrl.origin !== window.location.origin) return;
+        if (!targetUrl.pathname.endsWith('.html')) return;
+
+        e.preventDefault();
+        overlay.classList.add('is-active');
+        setTimeout(() => {
+            window.location.href = targetUrl.href;
+        }, 450);
+    });
+}
 
 function initLanguageSwitcher() {
     const langButtons = document.querySelectorAll('.lang-btn[data-lang]');
@@ -132,6 +195,56 @@ function initNavSearch() {
             }
         });
     });
+}
+
+function initHeroSlider() {
+    const slider = document.getElementById('heroSlider');
+    const dotsContainer = document.getElementById('heroDots');
+    if (!slider) return;
+
+    const slides = Array.from(slider.querySelectorAll('.hero-slide'));
+    const dots = dotsContainer ? Array.from(dotsContainer.querySelectorAll('.hero-dot')) : [];
+    if (slides.length <= 1) return;
+
+    let currentIndex = slides.findIndex(s => s.classList.contains('active'));
+    if (currentIndex < 0) currentIndex = 0;
+
+    let timerId = null;
+
+    function goToSlide(index) {
+        const nextIndex = (index + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('active', i === nextIndex));
+        dots.forEach((d, i) => {
+            const isActive = i === nextIndex;
+            d.classList.toggle('active', isActive);
+            d.setAttribute('aria-selected', String(isActive));
+        });
+        currentIndex = nextIndex;
+    }
+
+    function startTimer() {
+        stopTimer();
+        timerId = setInterval(() => {
+            goToSlide(currentIndex + 1);
+        }, 4500);
+    }
+
+    function stopTimer() {
+        if (timerId) {
+            clearInterval(timerId);
+            timerId = null;
+        }
+    }
+
+    dots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => {
+            goToSlide(idx);
+            startTimer();
+        });
+    });
+
+    goToSlide(currentIndex);
+    startTimer();
 }
 
 function initScrollReveal() {
