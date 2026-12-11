@@ -415,15 +415,14 @@ a.top-meta-item:hover {
     min-height: 38px;
     padding: 0 14px;
     border-radius: 999px;
-    color: var(--ink);
+    color: var(--cream);
     font-weight: 700;
     font-size: 0.98rem;
     transition: background-color 0.2s ease, color 0.2s ease;
     white-space: nowrap;
 }
 
-.nav-link:hover,
-.nav-link.active {
+.nav-link:hover {
     background: var(--green-primary);
     color: var(--cream);
 }
@@ -1598,40 +1597,65 @@ html[lang="en"] .hero-subtitle {
 }
 
 .header-center {
-    margin: 19px 0 0 28px !important;
-    flex-shrink: 0 !important;
+    flex: 1 1 auto !important;
+    height: var(--header-tab-height) !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
 }
 
 .header-inner nav,
 .nav-pill {
     margin: 0 !important;
-    height: 54px !important;
+    height: auto !important;
     display: inline-flex !important;
     align-items: center !important;
-    padding: 0 30px !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
     line-height: 1 !important;
     box-sizing: border-box !important;
     flex-shrink: 0 !important;
 }
 
 .nav-list {
-    gap: 18px !important;
+    gap: 12px !important;
+    align-items: center !important;
+    justify-content: center !important;
 }
 
+.header-nav .nav-link,
 .nav-pill a,
 .nav-pill .nav-link {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    min-width: 108px !important;
+    min-width: 0 !important;
+    width: auto !important;
     height: 38px !important;
+    padding: 0 13px !important;
+    color: var(--cream) !important;
+    background: transparent !important;
+    border-radius: 999px !important;
     line-height: 1 !important;
     white-space: nowrap !important;
     box-sizing: border-box !important;
 }
 
+.header-nav .nav-link:hover,
+.nav-pill a:hover,
+.nav-pill .nav-link:hover {
+    background: var(--green-primary) !important;
+    color: var(--cream) !important;
+}
+
 .hero-search {
-    margin: 27px 24px 0 auto !important;
+    margin: 0 24px 0 0 !important;
+    align-self: center !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: space-between !important;
@@ -1699,22 +1723,24 @@ html[lang="en"] .hero-subtitle {
         padding: 0 22px !important;
     }
     .header-center {
-        margin-left: 18px !important;
+        margin: 0 !important;
+        padding: 0 8px !important;
     }
     .header-inner nav,
     .nav-pill {
-        padding: 0 22px !important;
+        padding: 0 !important;
     }
     .nav-list {
-        gap: 10px !important;
+        gap: 6px !important;
     }
+    .header-nav .nav-link,
     .nav-pill a,
     .nav-pill .nav-link {
-        min-width: 92px !important;
+        padding: 0 10px !important;
         font-size: 0.92rem !important;
     }
     .hero-search {
-        width: 160px !important;
+        width: 150px !important;
         margin-right: 18px !important;
     }
 }
@@ -1735,24 +1761,25 @@ html[lang="en"] .hero-subtitle {
         font-size: 0.92rem !important;
     }
     .header-center {
-        margin-left: 12px !important;
+        margin: 0 !important;
+        padding: 0 6px !important;
     }
     .header-inner nav,
     .nav-pill {
-        padding: 0 16px !important;
-        height: 48px !important;
+        padding: 0 !important;
+        height: auto !important;
     }
     .nav-list {
-        gap: 6px !important;
+        gap: 4px !important;
     }
+    .header-nav .nav-link,
     .nav-pill a,
     .nav-pill .nav-link {
-        min-width: 78px !important;
-        padding: 0 10px !important;
+        padding: 0 9px !important;
         font-size: 0.86rem !important;
     }
     .hero-search {
-        width: 130px !important;
+        width: 125px !important;
         margin-right: 14px !important;
     }
 }
@@ -1911,14 +1938,15 @@ html[lang="en"] .hero-subtitle {
 }
 
 .nav-pill {
-    height: 54px !important;
+    height: auto !important;
     flex-shrink: 0 !important;
 }
 
+.header-nav .nav-link,
 .nav-pill a,
 .nav-pill .nav-link {
-    width: 112px !important;
-    min-width: 112px !important;
+    width: auto !important;
+    min-width: 0 !important;
     height: 38px !important;
     display: inline-flex !important;
     align-items: center !important;
@@ -1928,6 +1956,7 @@ html[lang="en"] .hero-subtitle {
     text-align: center !important;
 }
 
+html[lang="or"] .header-nav .nav-link,
 html[lang="or"] .nav-pill a {
     font-size: 0.92rem;
 }
@@ -1942,10 +1971,39 @@ html[lang="or"] .hero h1 {
 }
 
 @media (max-width: 1360px) and (min-width: 993px) {
+    .header-nav .nav-link,
     .nav-pill a,
     .nav-pill .nav-link {
-        width: 88px !important;
-        min-width: 88px !important;
+        padding: 0 9px !important;
+        font-size: 0.88rem !important;
+    }
+}
+
+@media (max-width: 1180px) and (min-width: 993px) {
+    .header-brand-tab,
+    .header-cta-tab {
+        width: auto !important;
+        min-width: 200px !important;
+        padding: 0 16px !important;
+    }
+    .btn-explore-header {
+        width: auto !important;
+        min-width: 156px !important;
+        padding: 0 14px !important;
+        font-size: 0.88rem !important;
+    }
+    .nav-list {
+        gap: 2px !important;
+    }
+    .header-nav .nav-link,
+    .nav-pill a,
+    .nav-pill .nav-link {
+        padding: 0 8px !important;
+        font-size: 0.84rem !important;
+    }
+    .hero-search {
+        width: 110px !important;
+        margin-right: 12px !important;
     }
 }
 
