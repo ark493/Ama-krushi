@@ -83,14 +83,16 @@
     <!-- Main Navigation Header (Agron Home 3 Carved Tabs + Pill Nav) -->
     <header class="site-header" id="siteHeader">
         <div class="header-inner">
-            <a href="home.html" class="header-brand-tab" aria-label="Ama Krushi Home">
-                <img src="logo_odia.png"
-                     data-or-src="logo_odia.png"
-                     data-en-src="logo_english.png"
-                     alt="ଆମ କୃଷି | Ama Krushi"
-                     class="brand-logo"
-                     id="headerLogo">
-            </a>
+            <div class="header-brand-tab">
+                <a href="home.html" class="brand-lockup" aria-label="Ama Krushi Home">
+                    <img
+                        id="headerLogo"
+                        src="logo_english.png"
+                        alt="Ama Krushi Logo"
+                    />
+                    <span class="brand-name" data-or="ଆମ କୃଷି" data-en="Ama Krushi">ଆମ କୃଷି</span>
+                </a>
+            </div>
 
             <nav class="nav-pill" aria-label="Primary Navigation">
                 <ul class="nav-list">
@@ -100,6 +102,23 @@
                     <li><a href="farming-data.html" class="nav-link" data-or="ଚାଷ ତଥ୍ୟ" data-en="Farming Data">ଚାଷ ତଥ୍ୟ</a></li>
                     <li><a href="contact.html" class="nav-link" data-or="ଯୋଗାଯୋଗ" data-en="Contact">ଯୋଗାଯୋଗ</a></li>
                 </ul>
+                <form class="nav-search" id="heroSearchForm" role="search">
+                    <input
+                        type="search"
+                        id="heroSearchInput"
+                        class="nav-search-input"
+                        placeholder="କିଛି ଖୋଜନ୍ତୁ..."
+                        data-or-placeholder="କିଛି ଖୋଜନ୍ତୁ..."
+                        data-en-placeholder="Search anything..."
+                        aria-label="Search Ama Krushi"
+                    />
+                    <button type="submit" class="nav-search-btn" aria-label="Search">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                </form>
             </nav>
 
             <div class="header-cta-tab">
@@ -121,6 +140,23 @@
 
         <!-- Mobile Drawer -->
         <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+            <form class="nav-search mobile-search" id="mobileSearchForm" role="search">
+                <input
+                    type="search"
+                    id="mobileSearchInput"
+                    class="nav-search-input"
+                    placeholder="କିଛି ଖୋଜନ୍ତୁ..."
+                    data-or-placeholder="କିଛି ଖୋଜନ୍ତୁ..."
+                    data-en-placeholder="Search anything..."
+                    aria-label="Search Ama Krushi"
+                />
+                <button type="submit" class="nav-search-btn" aria-label="Search">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </form>
             <ul class="mobile-nav-list">
                 <li><a href="home.html" class="mobile-nav-link active" data-or="ହୋମ୍" data-en="Home">ହୋମ୍</a></li>
                 <li><a href="about.html" class="mobile-nav-link" data-or="ଆମ ବିଷୟରେ" data-en="About Us">ଆମ ବିଷୟରେ</a></li>
@@ -162,24 +198,6 @@
                     <a href="about.html" class="btn btn-terracotta" data-or="ଆମ ବିଷୟରେ ↗" data-en="About Us ↗">ଆମ ବିଷୟରେ ↗</a>
                     <a href="features.html" class="btn btn-outline-cream" data-or="ପ୍ଲାଟଫର୍ମ ଦେଖନ୍ତୁ ↗" data-en="Explore Platform ↗">ପ୍ଲାଟଫର୍ମ ଦେଖନ୍ତୁ ↗</a>
                 </div>
-            </div>
-
-            <!-- Hand-drawn looping arrow SVG -->
-            <svg class="hero-arrow" viewBox="0 0 240 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path class="arrow-path" d="M12 88 C 68 104, 128 96, 134 54 C 138 26, 102 22, 98 48 C 94 74, 148 92, 218 28"></path>
-                <path class="arrow-head" d="M204 26 L220 26 L216 42"></path>
-            </svg>
-
-            <!-- Speech-bubble badge -->
-            <div class="hero-badge" aria-label="Fast Support">
-                <svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="13" r="8"></circle>
-                    <path d="M12 9v4l2.5 2.5"></path>
-                    <path d="M5 3 2 6"></path>
-                    <path d="m22 6-3-3"></path>
-                    <path d="M12 2v3"></path>
-                </svg>
-                <span class="badge-text" data-or="ତ୍ୱରିତ ସେବା" data-en="FAST DELIVERY">ତ୍ୱରିତ ସେବା</span>
             </div>
 
             <!-- Farmer Cutout (with labeled placeholder if assets/images/hero-farmer.png is missing) -->
@@ -411,9 +429,7 @@
     <footer class="site-footer" id="footer">
         <div class="container footer-grid">
             <div class="footer-col">
-                <img src="file_0000000048f081f89e0217817890f704.png"
-                     data-or-src="file_0000000048f081f89e0217817890f704.png"
-                     data-en-src="file_000000000f44820ba2209fb15751adc8.png"
+                <img src="logo_english.png"
                      alt="ଆମ କୃଷି | Ama Krushi"
                      class="footer-logo"
                      id="footerLogo">

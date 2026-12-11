@@ -4,13 +4,12 @@ document.addEventListener('DOMContentLoaded', () => {
     initLanguageSwitcher();
     initStickyHeader();
     initMobileMenu();
+    initNavSearch();
     initScrollReveal();
 });
 
 function initLanguageSwitcher() {
     const langButtons = document.querySelectorAll('.lang-btn[data-lang]');
-    const headerLogo = document.getElementById('headerLogo');
-    const footerLogo = document.getElementById('footerLogo');
 
     function setLanguage(lang) {
         const activeLang = lang === 'en' ? 'en' : 'or';
@@ -27,11 +26,10 @@ function initLanguageSwitcher() {
             }
         });
 
-        [headerLogo, footerLogo].forEach(logo => {
-            if (!logo) return;
-            const nextSrc = logo.getAttribute(`data-${activeLang}-src`);
-            if (nextSrc) {
-                logo.setAttribute('src', nextSrc);
+        document.querySelectorAll('[data-or-placeholder][data-en-placeholder]').forEach(el => {
+            const nextPlaceholder = el.getAttribute(`data-${activeLang}-placeholder`);
+            if (nextPlaceholder !== null) {
+                el.setAttribute('placeholder', nextPlaceholder);
             }
         });
 
@@ -91,6 +89,48 @@ function initMobileMenu() {
             setOpen(false);
             btn.focus();
         }
+    });
+}
+
+function initNavSearch() {
+    const forms = [
+        { form: document.getElementById('heroSearchForm'), input: document.getElementById('heroSearchInput') },
+        { form: document.getElementById('mobileSearchForm'), input: document.getElementById('mobileSearchInput') }
+    ];
+
+    const routeMap = [
+        { keys: ['home', 'top', 'hero', 'ହୋମ୍'], target: '#hero' },
+        { keys: ['about', 'intro', 'ଆମ ବିଷୟରେ'], target: '#intro' },
+        { keys: ['vision', 'smart', 'digital', 'ଦୃଷ୍ଟିକୋଣ', 'ସ୍ମାର୍ଟ'], target: '#vision' },
+        { keys: ['feature', 'service', 'tool', 'resource', 'crop', 'soil', 'ବୈଶିଷ୍ଟ୍ୟ', 'ସେବା', 'ଫସଲ', 'ମାଟି'], target: '#categories' },
+        { keys: ['odisha', 'focus', 'jeypore', 'ଓଡ଼ିଶା', 'ଜୟପୁର'], target: '#odisha-focus' },
+        { keys: ['weather', 'data', 'price', 'mandi', 'market', 'ପାଣିପାଗ', 'ତଥ୍ୟ', 'ମୂଲ୍ୟ', 'ବଜାର'], target: '#farming-data' },
+        { keys: ['contact', 'help', 'phone', 'email', 'ଯୋଗାଯୋଗ'], target: '#footer' }
+    ];
+
+    const drawer = document.getElementById('mobileDrawer');
+    const menuBtn = document.getElementById('mobileMenuBtn');
+
+    forms.forEach(({ form, input }) => {
+        if (!form || !input) return;
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const query = input.value.trim().toLowerCase();
+            if (!query) return;
+
+            const match = routeMap.find(item => item.keys.some(k => query.includes(k)));
+            const targetEl = document.querySelector(match ? match.target : '#categories');
+            if (targetEl) {
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            if (drawer && drawer.classList.contains('open')) {
+                drawer.classList.remove('open');
+                drawer.setAttribute('aria-hidden', 'true');
+                if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
     });
 }
 
