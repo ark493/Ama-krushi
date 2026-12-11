@@ -2593,20 +2593,20 @@ html[lang="or"] .hero h1 {
     overflow: hidden;
     background: #F1F5EE;
     color: var(--ink);
-    padding: 72px 0 0;
+    padding: 46px 0 0;
 }
 
 .site-footer .footer-grid {
     position: relative;
     z-index: 1;
     grid-template-columns: 1.35fr 0.85fr 1.2fr 1.1fr;
-    gap: 40px;
-    margin-bottom: 54px;
+    gap: 32px;
+    margin-bottom: 34px;
 }
 
 .footer-botanical {
     position: absolute;
-    width: 180px;
+    width: 160px;
     color: var(--green-primary);
     opacity: 0.11;
     pointer-events: none;
@@ -2618,37 +2618,45 @@ html[lang="or"] .hero h1 {
 .footer-brand-lockup {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 16px;
+    gap: 12px;
+    margin-bottom: 12px;
 }
 
 .footer-logo {
-    height: 44px;
+    height: 54px;
     width: auto;
     margin: 0;
     padding: 0;
     border-radius: 0;
     background: transparent;
+    filter: drop-shadow(0 4px 12px rgba(41, 125, 25, 0.28)) drop-shadow(0 0 8px rgba(244, 169, 0, 0.30));
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.footer-brand-lockup:hover .footer-logo {
+    transform: scale(1.06);
 }
 
 .footer-brand-lockup strong {
     color: var(--green-primary);
-    font-size: 1.25rem;
+    font-size: 1.42rem;
     font-weight: 800;
+    line-height: 1;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
 .footer-intro {
     max-width: 310px;
     color: rgba(26, 36, 24, 0.72);
-    font-size: 0.94rem;
-    line-height: 1.7;
+    font-size: 0.92rem;
+    line-height: 1.6;
 }
 
 .footer-subscribe {
-    width: min(100%, 310px);
-    height: 48px;
-    margin-top: 22px;
-    padding: 4px 5px 4px 17px;
+    width: min(100%, 300px);
+    height: 44px;
+    margin-top: 16px;
+    padding: 4px 5px 4px 16px;
     display: flex;
     align-items: center;
     border: 1px solid rgba(26, 36, 24, 0.12);
@@ -2668,8 +2676,8 @@ html[lang="or"] .hero h1 {
 }
 
 .footer-subscribe button {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     display: inline-grid;
     place-items: center;
     border: 0;
@@ -2679,49 +2687,56 @@ html[lang="or"] .hero h1 {
     cursor: pointer;
 }
 
-.footer-subscribe svg { width: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.footer-subscribe svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .footer-subscribe svg path { fill: none; stroke: currentColor; }
 
 .site-footer .footer-col h3 {
-    margin-bottom: 18px;
+    margin-bottom: 14px;
     color: var(--ink);
     font-size: 1rem;
     font-weight: 800;
 }
 
-.site-footer .footer-links { gap: 11px; color: rgba(26, 36, 24, 0.75); }
+.site-footer .footer-links { gap: 8px; color: rgba(26, 36, 24, 0.75); }
 .site-footer .footer-links li::before { content: "»"; margin-right: 9px; color: var(--green-primary); font-weight: 800; }
 .site-footer .footer-links a:hover { color: var(--green-primary); }
 
 .site-footer .footer-social {
     display: flex;
-    gap: 12px;
-    margin-top: 18px;
+    gap: 10px;
+    margin-top: 14px;
 }
 
 .footer-brand-col .footer-social a {
-    width: 26px;
-    height: 26px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
     display: inline-grid;
     place-items: center;
     color: var(--ink);
-    background: transparent;
+    background: rgba(26, 36, 24, 0.06);
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.footer-brand-col .footer-social svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; }
-.footer-news-list + .footer-social { display: none; }
+.footer-brand-col .footer-social a:hover {
+    background: var(--green-primary);
+    color: var(--cream);
+}
 
-.footer-news-list { display: grid; gap: 16px; }
-.footer-news-item { display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: start; }
-.footer-news-item img { width: 72px; height: 64px; border-radius: 10px; object-fit: cover; }
-.footer-news-item span { display: grid; gap: 4px; }
+.footer-brand-col .footer-social svg { width: 16px; height: 16px; fill: currentColor; stroke: none; }
+
+.footer-news-list { display: grid; gap: 12px; }
+.footer-news-item { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: start; }
+.footer-news-item img { width: 64px; height: 56px; border-radius: 10px; object-fit: cover; }
+.footer-news-item span { display: grid; gap: 3px; }
 .footer-news-item time { color: var(--soil-brown); font-size: 0.74rem; }
 .footer-news-item strong { color: var(--ink); font-size: 0.84rem; line-height: 1.35; }
 .footer-news-item:hover strong { color: var(--green-primary); }
 
-.footer-contact-list { display: grid; gap: 16px; }
+.footer-contact-list { display: grid; gap: 12px; }
 .footer-contact-item { display: flex; align-items: center; gap: 12px; }
-.footer-contact-icon { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border-radius: 50%; background: rgba(244, 169, 0, 0.32); color: var(--ink); font-weight: 800; }
+.footer-contact-icon { width: 38px; height: 38px; flex: 0 0 38px; display: grid; place-items: center; border-radius: 50%; background: rgba(244, 169, 0, 0.32); color: var(--ink); font-weight: 800; }
+.footer-contact-icon svg { width: 17px; height: 17px; }
 .footer-contact-item span:last-child { display: grid; gap: 2px; }
 .footer-contact-item small { color: rgba(26, 36, 24, 0.58); font-size: 0.72rem; }
 .footer-contact-item strong { color: var(--ink); font-size: 0.84rem; }
@@ -2731,11 +2746,12 @@ html[lang="or"] .hero h1 {
     position: relative;
     z-index: 1;
     margin: 0;
-    padding: 18px var(--page-gutter);
+    padding: 14px var(--page-gutter);
     border-top: 1px solid rgba(26, 36, 24, 0.10);
-    color: rgba(26, 36, 24, 0.58);
+    color: rgba(26, 36, 24, 0.68);
     text-align: center;
-    font-size: 0.82rem;
+    font-size: 0.84rem;
+    font-weight: 600;
     opacity: 1;
 }
 
