@@ -410,21 +410,40 @@ a.top-meta-item:hover {
 }
 
 .nav-link {
+    position: relative;
     display: inline-flex;
     align-items: center;
     min-height: 38px;
-    padding: 0 14px;
-    border-radius: 999px;
+    padding: 0 10px;
+    border-radius: 0;
     color: var(--cream);
     font-weight: 700;
     font-size: 0.98rem;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: color 0.2s ease;
     white-space: nowrap;
 }
 
-.nav-link:hover {
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 4px;
+    height: 3px;
+    border-radius: 999px;
     background: var(--green-primary);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.22s ease;
+}
+
+.nav-link:hover {
+    background: transparent;
     color: var(--cream);
+}
+
+.nav-link:hover::after {
+    transform: scaleX(1);
 }
 
 .nav-search {
@@ -826,10 +845,22 @@ html[lang="en"] .hero-subtitle {
 }
 
 .hero-farmer-img {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
     height: 100%;
     width: auto;
     object-fit: contain;
     object-position: bottom center;
+    opacity: 0;
+    transform: translateX(-50%) translateY(12px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    pointer-events: none;
+}
+
+.hero-farmer-img.active {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
 }
 
 .hero-farmer-placeholder {
@@ -914,6 +945,304 @@ html[lang="en"] .hero-subtitle {
 .section-cta-center {
     text-align: center;
     margin-top: 40px;
+}
+
+/* ========== KRUSHI SAMBAD / HOMEPAGE AGRICULTURE NEWS ========== */
+.news-section {
+    padding-block: clamp(48px, 5vw, 76px) clamp(24px, 3vw, 40px);
+    background: transparent;
+}
+
+.news-board {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(41, 125, 25, 0.16);
+    border-radius: 26px;
+    padding: clamp(20px, 3vw, 32px);
+    box-shadow: 0 18px 44px rgba(26, 36, 24, 0.08);
+}
+
+.news-board-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.news-board-title {
+    font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 4px;
+}
+
+.news-board-subtitle {
+    font-size: 0.98rem;
+    color: var(--ink);
+    opacity: 0.75;
+    font-weight: 500;
+}
+
+.news-board-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: rgba(41, 125, 25, 0.12);
+    color: var(--green-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.news-board-badge svg {
+    width: 22px;
+    height: 22px;
+}
+
+.news-filters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.news-filter-btn {
+    border: 1px solid rgba(26, 36, 24, 0.12);
+    background: rgba(243, 237, 224, 0.65);
+    color: var(--ink);
+    font-family: var(--font-main);
+    font-size: 0.92rem;
+    font-weight: 700;
+    padding: 7px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.news-filter-btn:hover {
+    border-color: var(--green-primary);
+    color: var(--green-primary);
+}
+
+.news-filter-btn.active {
+    background: var(--green-primary);
+    border-color: var(--green-primary);
+    color: var(--cream);
+}
+
+.news-featured-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(26, 36, 24, 0.08);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(26, 36, 24, 0.05);
+    margin-bottom: 22px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.news-featured-card:hover,
+.news-sub-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 34px rgba(26, 36, 24, 0.10);
+}
+
+.news-featured-media {
+    position: relative;
+    height: clamp(240px, 34vw, 410px);
+    overflow: hidden;
+}
+
+.news-featured-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.news-featured-card:hover .news-featured-media img,
+.news-sub-card:hover .news-sub-media img {
+    transform: scale(1.035);
+}
+
+.news-source-tag {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    background: rgba(26, 36, 24, 0.78);
+    color: var(--cream);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 8px;
+    backdrop-filter: blur(4px);
+}
+
+.news-featured-body {
+    padding: 22px 24px 24px;
+}
+
+.news-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.news-pill-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(41, 125, 25, 0.12);
+    color: var(--green-primary);
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.news-date {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink);
+    opacity: 0.65;
+}
+
+.news-featured-headline {
+    font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+.news-featured-summary {
+    font-size: 1rem;
+    line-height: 1.68;
+    color: var(--ink);
+    opacity: 0.85;
+    margin-bottom: 18px;
+}
+
+.news-featured-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(26, 36, 24, 0.08);
+}
+
+.news-read-more {
+    color: var(--green-primary);
+    font-weight: 800;
+    font-size: 0.96rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.news-read-more:hover {
+    color: var(--soil-brown);
+    transform: translateX(3px);
+}
+
+.news-read-time {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink);
+    opacity: 0.65;
+}
+
+.news-sub-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.news-sub-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(26, 36, 24, 0.08);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 22px rgba(26, 36, 24, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.news-sub-media {
+    height: 205px;
+    overflow: hidden;
+}
+
+.news-sub-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+}
+
+.news-sub-body {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.news-sub-cat {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--green-primary);
+    margin-bottom: 6px;
+}
+
+.news-sub-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.35;
+    margin-bottom: 8px;
+}
+
+.news-sub-summary {
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--ink);
+    opacity: 0.82;
+    margin-bottom: 14px;
+    flex: 1;
+}
+
+.news-sub-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(26, 36, 24, 0.07);
+}
+
+.news-card-hidden {
+    display: none !important;
+}
+
+.news-board-footer {
+    text-align: center;
+    margin-top: 26px;
+}
+
+@media (max-width: 768px) {
+    .news-sub-grid {
+        grid-template-columns: 1fr;
+    }
+    .news-featured-body {
+        padding: 18px;
+    }
 }
 
 /* ========== SECTION 1: INTRODUCTION (STACKED FULL-LENGTH BANNER) ========== */
@@ -1631,26 +1960,49 @@ html[lang="en"] .hero-subtitle {
 .header-nav .nav-link,
 .nav-pill a,
 .nav-pill .nav-link {
+    position: relative !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
     min-width: 0 !important;
     width: auto !important;
     height: 38px !important;
-    padding: 0 13px !important;
+    padding: 0 11px !important;
     color: var(--cream) !important;
     background: transparent !important;
-    border-radius: 999px !important;
+    border-radius: 0 !important;
     line-height: 1 !important;
     white-space: nowrap !important;
     box-sizing: border-box !important;
 }
 
+.header-nav .nav-link::after,
+.nav-pill a::after,
+.nav-pill .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 3px;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--green-primary);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.22s ease;
+}
+
 .header-nav .nav-link:hover,
 .nav-pill a:hover,
 .nav-pill .nav-link:hover {
-    background: var(--green-primary) !important;
+    background: transparent !important;
     color: var(--cream) !important;
+}
+
+.header-nav .nav-link:hover::after,
+.nav-pill a:hover::after,
+.nav-pill .nav-link:hover::after {
+    transform: scaleX(1);
 }
 
 .hero-search {
@@ -1958,7 +2310,7 @@ html[lang="en"] .hero-subtitle {
 
 html[lang="or"] .header-nav .nav-link,
 html[lang="or"] .nav-pill a {
-    font-size: 0.92rem;
+    font-size: 1.06rem !important;
 }
 
 html[lang="or"] .btn-explore-header {
@@ -1975,7 +2327,11 @@ html[lang="or"] .hero h1 {
     .nav-pill a,
     .nav-pill .nav-link {
         padding: 0 9px !important;
-        font-size: 0.88rem !important;
+        font-size: 0.92rem !important;
+    }
+    html[lang="or"] .header-nav .nav-link,
+    html[lang="or"] .nav-pill a {
+        font-size: 0.98rem !important;
     }
 }
 
@@ -1999,7 +2355,11 @@ html[lang="or"] .hero h1 {
     .nav-pill a,
     .nav-pill .nav-link {
         padding: 0 8px !important;
-        font-size: 0.84rem !important;
+        font-size: 0.86rem !important;
+    }
+    html[lang="or"] .header-nav .nav-link,
+    html[lang="or"] .nav-pill a {
+        font-size: 0.92rem !important;
     }
     .hero-search {
         width: 110px !important;

@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initMobileMenu();
     initNavSearch();
     initHeroSlider();
+    initNewsFilters();
     initScrollReveal();
 });
 
@@ -163,6 +164,7 @@ function initNavSearch() {
 
     const routeMap = [
         { keys: ['home', 'top', 'hero', 'ହୋମ୍'], target: '#hero' },
+        { keys: ['news', 'sambad', 'scheme', 'mandi', 'ଖବର', 'ସମ୍ବାଦ', 'ମଣ୍ଡି'], target: '#news' },
         { keys: ['about', 'intro', 'ଆମ ବିଷୟରେ'], target: '#intro' },
         { keys: ['vision', 'smart', 'digital', 'ଦୃଷ୍ଟିକୋଣ', 'ସ୍ମାର୍ଟ'], target: '#vision' },
         { keys: ['feature', 'service', 'tool', 'resource', 'crop', 'soil', 'ବୈଶିଷ୍ଟ୍ୟ', 'ସେବା', 'ଫସଲ', 'ମାଟି'], target: '#categories' },
@@ -200,10 +202,12 @@ function initNavSearch() {
 function initHeroSlider() {
     const slider = document.getElementById('heroSlider');
     const dotsContainer = document.getElementById('heroDots');
+    const farmerWrap = document.getElementById('heroFarmerWrap');
     if (!slider) return;
 
     const slides = Array.from(slider.querySelectorAll('.hero-slide'));
     const dots = dotsContainer ? Array.from(dotsContainer.querySelectorAll('.hero-dot')) : [];
+    const farmerImgs = farmerWrap ? Array.from(farmerWrap.querySelectorAll('.hero-farmer-img')) : [];
     if (slides.length <= 1) return;
 
     let currentIndex = slides.findIndex(s => s.classList.contains('active'));
@@ -214,6 +218,7 @@ function initHeroSlider() {
     function goToSlide(index) {
         const nextIndex = (index + slides.length) % slides.length;
         slides.forEach((s, i) => s.classList.toggle('active', i === nextIndex));
+        farmerImgs.forEach((f, i) => f.classList.toggle('active', i === nextIndex));
         dots.forEach((d, i) => {
             const isActive = i === nextIndex;
             d.classList.toggle('active', isActive);
@@ -245,6 +250,28 @@ function initHeroSlider() {
 
     goToSlide(currentIndex);
     startTimer();
+}
+
+function initNewsFilters() {
+    const newsSection = document.getElementById('news');
+    if (!newsSection) return;
+
+    const filterBtns = Array.from(newsSection.querySelectorAll('.news-filter-btn'));
+    const cards = Array.from(newsSection.querySelectorAll('[data-category]'));
+    if (!filterBtns.length || !cards.length) return;
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const filter = btn.getAttribute('data-filter') || 'all';
+            filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+
+            cards.forEach(card => {
+                const cats = (card.getAttribute('data-category') || '').split(/\s+/);
+                const matches = filter === 'all' || cats.includes(filter);
+                card.classList.toggle('news-card-hidden', !matches);
+            });
+        });
+    });
 }
 
 function initScrollReveal() {

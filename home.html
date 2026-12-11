@@ -290,13 +290,28 @@
                 </div>
             </div>
 
-            <!-- Farmer Cutout (with labeled placeholder if assets/images/hero-farmer.png is missing) -->
+            <!-- Farmer Cutouts (Per-slide PNG cutouts; add hero-farmer-2.png .. hero-farmer-4.png in assets/images/) -->
             <div class="hero-farmer-wrap" id="heroFarmerWrap">
                 <img src="assets/images/hero-farmer.png"
                      alt="Odisha Farmer"
-                     class="hero-farmer-img"
-                     id="heroFarmerImg"
+                     class="hero-farmer-img active"
+                     data-slide="0"
                      onerror="this.style.display='none'; document.getElementById('heroFarmerPlaceholder').style.display='flex';">
+                <img src="assets/images/hero-farmer-2.png"
+                     alt="Odisha Farmer Slide 2"
+                     class="hero-farmer-img"
+                     data-slide="1"
+                     onerror="this.onerror=null; this.src='assets/images/hero-farmer.png';">
+                <img src="assets/images/hero-farmer-3.png"
+                     alt="Odisha Farmer Slide 3"
+                     class="hero-farmer-img"
+                     data-slide="2"
+                     onerror="this.onerror=null; this.src='assets/images/hero-farmer.png';">
+                <img src="assets/images/hero-farmer-4.png"
+                     alt="Odisha Farmer Slide 4"
+                     class="hero-farmer-img"
+                     data-slide="3"
+                     onerror="this.onerror=null; this.src='assets/images/hero-farmer.png';">
                 <div class="hero-farmer-placeholder" id="heroFarmerPlaceholder" style="display: none;">
                     <span data-or="ଫଟୋ ଅନୁପସ୍ଥିତ: assets/images/hero-farmer.png" data-en="Image Placeholder: assets/images/hero-farmer.png">ଫଟୋ ଅନୁପସ୍ଥିତ: assets/images/hero-farmer.png</span>
                 </div>
@@ -315,6 +330,90 @@
                 <svg viewBox="0 0 1200 28" preserveAspectRatio="none">
                     <path fill="currentColor" d="M0,28 L0,14 Q15,0 30,14 Q45,28 60,14 Q75,0 90,14 Q105,28 120,14 Q135,0 150,14 Q165,28 180,14 Q195,0 210,14 Q225,28 240,14 Q255,0 270,14 Q285,28 300,14 Q315,0 330,14 Q345,28 360,14 Q375,0 390,14 Q405,28 420,14 Q435,0 450,14 Q465,28 480,14 Q495,0 510,14 Q525,28 540,14 Q555,0 570,14 Q585,28 600,14 Q615,0 630,14 Q645,28 660,14 Q675,0 690,14 Q705,28 720,14 Q735,0 750,14 Q765,28 780,14 Q795,0 810,14 Q825,28 840,14 Q855,0 870,14 Q885,28 900,14 Q915,0 930,14 Q945,28 960,14 Q975,0 990,14 Q1005,28 1020,14 Q1035,0 1050,14 Q1065,28 1080,14 Q1095,0 1110,14 Q1125,28 1140,14 Q1155,0 1170,14 Q1185,28 1200,14 L1200,28 Z"></path>
                 </svg>
+            </div>
+        </section>
+
+        <!-- Section: Krushi Sambad (Homepage Agriculture News) -->
+        <section class="news-section reveal" id="news">
+            <div class="container">
+                <div class="news-board">
+                    <div class="news-board-header">
+                        <div class="news-board-title-group">
+                            <h2 class="news-board-title" data-or="କୃଷି ସମ୍ବାଦ" data-en="Agriculture News">କୃଷି ସମ୍ବାଦ</h2>
+                            <p class="news-board-subtitle" data-or="ଚାଷୀଙ୍କ ପାଇଁ ଆଜିର ତାଜା ଖବର" data-en="Today's latest updates for Odisha farmers">ଚାଷୀଙ୍କ ପାଇଁ ଆଜିର ତାଜା ଖବର</p>
+                        </div>
+                        <div class="news-board-badge" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path>
+                                <path d="M18 14h-8"></path>
+                                <path d="M15 18h-5"></path>
+                                <path d="M10 6h8v4h-8V6Z"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="news-filters" role="tablist" aria-label="News categories">
+                        <button type="button" class="news-filter-btn active" data-filter="all" data-or="ସମସ୍ତ ଖବର" data-en="All News">ସମସ୍ତ ଖବର</button>
+                        <button type="button" class="news-filter-btn" data-filter="schemes" data-or="ସରକାରୀ ଯୋଜନା" data-en="Govt Schemes">ସରକାରୀ ଯୋଜନା</button>
+                        <button type="button" class="news-filter-btn" data-filter="agriculture" data-or="କୃଷି" data-en="Agriculture">କୃଷି</button>
+                        <button type="button" class="news-filter-btn" data-filter="weather" data-or="ପାଣିପାଗ" data-en="Weather">ପାଣିପାଗ</button>
+                    </div>
+
+                    <article class="news-featured-card" data-category="schemes agriculture">
+                        <div class="news-featured-media">
+                            <img src="assets/images/odisha-focus.jpg" alt="ଓଡ଼ିଶାର ଧାନ କ୍ଷେତରେ କୃଷି ବିକାଶ" loading="lazy">
+                            <span class="news-source-tag" data-or="ସରକାରୀ ସୂଚନା • agri.odisha.gov.in" data-en="Official Source • agri.odisha.gov.in">ସରକାରୀ ସୂଚନା • agri.odisha.gov.in</span>
+                        </div>
+                        <div class="news-featured-body">
+                            <div class="news-meta-row">
+                                <span class="news-pill-tag" data-or="ମୁଖ୍ୟ ଖବର" data-en="Featured">ମୁଖ୍ୟ ଖବର</span>
+                                <span class="news-date" data-or="୧୧ ଡିସେମ୍ବର ୨୦୨୬" data-en="11 Dec 2026">୧୧ ଡିସେମ୍ବର ୨୦୨୬</span>
+                            </div>
+                            <h3 class="news-featured-headline" data-or="ଓଡ଼ିଶାର କୃଷି କ୍ଷେତ୍ରରେ ନୂତନ ସୁଯୋଗ ଓ ବିକାଶ" data-en="New Opportunities and Growth in Odisha's Agriculture Sector">ଓଡ଼ିଶାର କୃଷି କ୍ଷେତ୍ରରେ ନୂତନ ସୁଯୋଗ ଓ ବିକାଶ</h3>
+                            <p class="news-featured-summary" data-or="ଚାଷୀଙ୍କ ଆୟ ବୃଦ୍ଧି ଓ ଆଧୁନିକ କୃଷି ପ୍ରଯୁକ୍ତିକୁ ପ୍ରୋତ୍ସାହନ ଦେବା ପାଇଁ କୋରାପୁଟ, ଜୟପୁର ଓ ରାଜ୍ୟର ଅନ୍ୟାନ୍ୟ ଜିଲ୍ଲାରେ ଉନ୍ନତ ବିହନ, ଜଳସେଚନ ଓ ସରକାରୀ ଯୋଜନାର ନୂଆ ପଦକ୍ଷେପ।" data-en="New agricultural initiatives across Koraput, Jeypore, and Odisha districts are focused on boosting farmer income, quality seeds, and modern farming support.">ଚାଷୀଙ୍କ ଆୟ ବୃଦ୍ଧି ଓ ଆଧୁନିକ କୃଷି ପ୍ରଯୁକ୍ତିକୁ ପ୍ରୋତ୍ସାହନ ଦେବା ପାଇଁ କୋରାପୁଟ, ଜୟପୁର ଓ ରାଜ୍ୟର ଅନ୍ୟାନ୍ୟ ଜିଲ୍ଲାରେ ଉନ୍ନତ ବିହନ, ଜଳସେଚନ ଓ ସରକାରୀ ଯୋଜନାର ନୂଆ ପଦକ୍ଷେପ।</p>
+                            <div class="news-featured-footer">
+                                <a href="news.html" class="news-read-more" data-or="ସମ୍ପୂର୍ଣ୍ଣ ପଢ଼ନ୍ତୁ →" data-en="Read More →">ସମ୍ପୂର୍ଣ୍ଣ ପଢ଼ନ୍ତୁ →</a>
+                                <span class="news-read-time" data-or="୨ ମିନିଟ୍ ପଢ଼ା" data-en="2 min read">୨ ମିନିଟ୍ ପଢ଼ା</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <div class="news-sub-grid">
+                        <article class="news-sub-card" data-category="agriculture">
+                            <div class="news-sub-media">
+                                <img src="assets/images/cat-crop-soil.jpg" alt="ଜୈବିକ କୃଷି ଏବଂ ଜୈବ ସାର ବ୍ୟବହାର" loading="lazy">
+                            </div>
+                            <div class="news-sub-body">
+                                <span class="news-sub-cat" data-or="ଜୈବିକ କୃଷି" data-en="Organic Farming">ଜୈବିକ କୃଷି</span>
+                                <h3 class="news-sub-title" data-or="ଜୈବ ସାର ବ୍ୟବହାରକୁ ପ୍ରୋତ୍ସାହନ" data-en="Promoting Organic Bio-Fertilizer Use">ଜୈବ ସାର ବ୍ୟବହାରକୁ ପ୍ରୋତ୍ସାହନ</h3>
+                                <p class="news-sub-summary" data-or="ମାଟିର ସ୍ୱାସ୍ଥ୍ୟ ଓ ଉର୍ବରତା ବୃଦ୍ଧି ପାଇଁ ଜୈବ ସାର ଓ ପ୍ରାକୃତିକ ଚାଷ ପଦ୍ଧତି ଆପଣାଇବାକୁ ପରାମର୍ଶ।" data-en="Advisory on adopting organic fertilizers and sustainable soil practices to strengthen crop fertility.">ମାଟିର ସ୍ୱାସ୍ଥ୍ୟ ଓ ଉର୍ବରତା ବୃଦ୍ଧି ପାଇଁ ଜୈବ ସାର ଓ ପ୍ରାକୃତିକ ଚାଷ ପଦ୍ଧତି ଆପଣାଇବାକୁ ପରାମର୍ଶ।</p>
+                                <div class="news-sub-footer">
+                                    <span class="news-date" data-or="୯ ଡିସେମ୍ବର ୨୦୨୬" data-en="9 Dec 2026">୯ ଡିସେମ୍ବର ୨୦୨୬</span>
+                                    <a href="news.html" class="news-read-more" data-or="ସମ୍ପୂର୍ଣ୍ଣ ପଢ଼ନ୍ତୁ →" data-en="Read More →">ସମ୍ପୂର୍ଣ୍ଣ ପଢ଼ନ୍ତୁ →</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="news-sub-card" data-category="schemes weather">
+                            <div class="news-sub-media">
+                                <img src="assets/images/cat-market.jpg" alt="ମଣ୍ଡିରେ ଧାନ କ୍ରୟ ବ୍ୟବସ୍ଥା" loading="lazy">
+                            </div>
+                            <div class="news-sub-body">
+                                <span class="news-sub-cat" data-or="ମଣ୍ଡି ଖବର" data-en="Mandi &amp; Procurement">ମଣ୍ଡି ଖବର</span>
+                                <h3 class="news-sub-title" data-or="ଧାନ କ୍ରୟ ସମ୍ପର୍କିତ ନୂଆ ଅପଡେଟ୍" data-en="Latest Paddy Procurement &amp; Mandi Updates">ଧାନ କ୍ରୟ ସମ୍ପର୍କିତ ନୂଆ ଅପଡେଟ୍</h3>
+                                <p class="news-sub-summary" data-or="ମଣ୍ଡିରେ ଧାନ ବିକ୍ରୟ ଟୋକନ୍, ସର୍ବନିମ୍ନ ସହାୟକ ମୂଲ୍ୟ ଏବଂ ପାଣିପାଗ ସତର୍କତା ସମ୍ବନ୍ଧୀୟ ସୂଚନା।" data-en="Key updates on mandi token scheduling, procurement guidelines, and regional weather alerts.">ମଣ୍ଡିରେ ଧାନ ବିକ୍ରୟ ଟୋକନ୍, ସର୍ବନିମ୍ନ ସହାୟକ ମୂଲ୍ୟ ଏବଂ ପାଣିପାଗ ସତର୍କତା ସମ୍ବନ୍ଧୀୟ ସୂଚନା।</p>
+                                <div class="news-sub-footer">
+                                    <span class="news-date" data-or="୭ ଡିସେମ୍ବର ୨୦୨୬" data-en="7 Dec 2026">୭ ଡିସେମ୍ବର ୨୦୨୬</span>
+                                    <a href="news.html" class="news-read-more" data-or="ସମ୍ପୂର୍ଣ୍ଣ ପଢ଼ନ୍ତୁ →" data-en="Read More →">ସମ୍ପୂର୍ଣ୍ଣ ପଢ଼ନ୍ତୁ →</a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="news-board-footer">
+                        <a href="news.html" class="btn btn-terracotta" data-or="ସମସ୍ତ ଖବର ଦେଖନ୍ତୁ →" data-en="View All News →">ସମସ୍ତ ଖବର ଦେଖନ୍ତୁ →</a>
+                    </div>
+                </div>
             </div>
         </section>
 
