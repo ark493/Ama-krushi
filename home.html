@@ -428,50 +428,150 @@
         <!-- Section 1: News & Blog Overview (Stacked Editorial Layout) -->
         
 
-        <!-- Section 2: Our Vision (Box-Free Layout & Hover Icon Rotation) -->
-        <section class="vision-section reveal" id="vision">
+        <!-- Section 2: Features We Offer (Interactive Tabbed Showcase) -->
+        <section class="vision-section features-offer-section" id="features">
             <div class="container">
                 <div class="section-header-center">
-                    <span class="section-kicker" data-or="ଆମର ଲକ୍ଷ୍ୟ" data-en="Our Purpose">ଆମର ଲକ୍ଷ୍ୟ</span>
-                    <h2 class="section-heading" data-or="ଆମର ଦୃଷ୍ଟିକୋଣ" data-en="Our Vision">ଆମର ଦୃଷ୍ଟିକୋଣ</h2>
+                    <span class="section-kicker" data-or="ଆମର ସୁବିଧା" data-en="Our Features">ଆମର ସୁବିଧା</span>
+                    <h2 class="section-heading" data-or="ଆମେ ଦେଉଥିବା ସୁବିଧା" data-en="Features We Offer">ଆମେ ଦେଉଥିବା ସୁବିଧା</h2>
+                    <p class="section-text" data-or="ଓଡ଼ିଶାର ଚାଷୀମାନଙ୍କ ପାଇଁ ସ୍ମାର୍ଟ କୃଷି ସୂଚନା, ପରାମର୍ଶ ଓ ଆଧୁନିକ ସୁବିଧା ଗୋଟିଏ ସ୍ଥାନରେ।" data-en="Practical agricultural tools, timely guidance, and essential services built for Odisha's farmers.">ଓଡ଼ିଶାର ଚାଷୀମାନଙ୍କ ପାଇଁ ସ୍ମାର୍ଟ କୃଷି ସୂଚନା, ପରାମର୍ଶ ଓ ଆଧୁନିକ ସୁବିଧା ଗୋଟିଏ ସ୍ଥାନରେ।</p>
                 </div>
-                <div class="vision-grid">
-                    <article class="vision-item">
-                        <div class="vision-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+                <div class="features-tabs" role="tablist" aria-label="Features We Offer">
+                    <button type="button" class="feature-tab-btn active" role="tab" aria-selected="true" data-feature-tab="0" data-or="ଫସଲ ପରାମର୍ଶ" data-en="Crop Advisory">ଫସଲ ପରାମର୍ଶ</button>
+                    <button type="button" class="feature-tab-btn" role="tab" aria-selected="false" data-feature-tab="1" data-or="ପାଣିପାଗ ସୂଚନା" data-en="Weather Updates">ପାଣିପାଗ ସୂଚନା</button>
+                    <button type="button" class="feature-tab-btn" role="tab" aria-selected="false" data-feature-tab="2" data-or="ମାଟି ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସ" data-en="Soil Health Tips">ମାଟି ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସ</button>
+                    <button type="button" class="feature-tab-btn" role="tab" aria-selected="false" data-feature-tab="3" data-or="ସରକାରୀ ଯୋଜନା" data-en="Government Schemes">ସରକାରୀ ଯୋଜନା</button>
+                    <button type="button" class="feature-tab-btn" role="tab" aria-selected="false" data-feature-tab="4" data-or="ବଜାର ମୂଲ୍ୟ" data-en="Market Prices">ବଜାର ମୂଲ୍ୟ</button>
+                    <button type="button" class="feature-tab-btn" role="tab" aria-selected="false" data-feature-tab="5" data-or="କୀଟନାଶକ ବଜାର" data-en="Pesticide Marketplace">କୀଟନାଶକ ବଜାର</button>
+                    <button type="button" class="feature-tab-btn" role="tab" aria-selected="false" data-feature-tab="6" data-or="କୃଷି ଯନ୍ତ୍ରପାତି ଭଡ଼ା" data-en="Equipment Rental">କୃଷି ଯନ୍ତ୍ରପାତି ଭଡ଼ା</button>
+                </div>
+
+                <div class="features-showcase-card">
+                    <!-- Panel 0: Crop Advisory -->
+                    <div class="feature-panel is-active" role="tabpanel" data-feature-panel="0">
+                        <div class="feature-panel-copy">
+                            <h3 class="feature-panel-title" data-or="ଫସଲ ପରାମର୍ଶ" data-en="Crop Advisory">ଫସଲ ପରାମର୍ଶ</h3>
+                            <p class="feature-panel-desc" data-or="ଉନ୍ନତ ଚାଷ ପଦ୍ଧତି ଓ ଫସଲ ଉତ୍ପାଦନ ପାଇଁ ପାଆନ୍ତୁ ବିଶେଷଜ୍ଞଙ୍କ ପରାମର୍ଶ।" data-en="Get expert guidance on crop selection, cultivation, and better farming practices.">ଉନ୍ନତ ଚାଷ ପଦ୍ଧତି ଓ ଫସଲ ଉତ୍ପାଦନ ପାଇଁ ପାଆନ୍ତୁ ବିଶେଷଜ୍ଞଙ୍କ ପରାମର୍ଶ।</p>
+                            <a href="features.html" class="feature-panel-btn" data-or="ବିସ୍ତୃତ ଦେଖନ୍ତୁ ↗" data-en="View Details ↗">ବିସ୍ତୃତ ଦେଖନ୍ତୁ ↗</a>
+                        </div>
+                        <div class="feature-panel-visual" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M7 20h10"></path>
                                 <path d="M10 20c5.5-2.5.8-6.4 3-10"></path>
                                 <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"></path>
                                 <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"></path>
                             </svg>
                         </div>
-                        <h3 data-or="ସ୍ମାର୍ଟ କୃଷି" data-en="Smart Farming">ସ୍ମାର୍ଟ କୃଷି</h3>
-                        <p data-or="ବିଜ୍ଞାନସମ୍ମତ ଫସଲ ପରିଚାଳନା ଏବଂ ଆଧୁନିକ ଚାଷ ପଦ୍ଧତି ମାଧ୍ୟମରେ ଉତ୍ତମ ଉତ୍ପାଦନ।" data-en="Supporting sustainable yield through scientific crop management and modern farming practices.">ବିଜ୍ଞାନସମ୍ମତ ଫସଲ ପରିଚାଳନା ଏବଂ ଆଧୁନିକ ଚାଷ ପଦ୍ଧତି ମାଧ୍ୟମରେ ଉତ୍ତମ ଉତ୍ପାଦନ।</p>
-                    </article>
+                    </div>
 
-                    <article class="vision-item">
-                        <div class="vision-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-                                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                    <!-- Panel 1: Weather Updates -->
+                    <div class="feature-panel" role="tabpanel" data-feature-panel="1">
+                        <div class="feature-panel-copy">
+                            <h3 class="feature-panel-title" data-or="ପାଣିପାଗ ସୂଚନା" data-en="Weather Updates">ପାଣିପାଗ ସୂଚନା</h3>
+                            <p class="feature-panel-desc" data-or="ଚାଷ କାର୍ଯ୍ୟ ଯୋଜନା ପାଇଁ ପାଆନ୍ତୁ ସ୍ଥାନୀୟ ପାଣିପାଗର ସଠିକ୍ ସୂଚନା।" data-en="Stay updated with local weather forecasts to plan your farming activities.">ଚାଷ କାର୍ଯ୍ୟ ଯୋଜନା ପାଇଁ ପାଆନ୍ତୁ ସ୍ଥାନୀୟ ପାଣିପାଗର ସଠିକ୍ ସୂଚନା।</p>
+                            <a href="features.html" class="feature-panel-btn" data-or="ବିସ୍ତୃତ ଦେଖନ୍ତୁ ↗" data-en="View Details ↗">ବିସ୍ତୃତ ଦେଖନ୍ତୁ ↗</a>
+                        </div>
+                        <div class="feature-panel-visual" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2v2"></path>
+                                <path d="m4.93 4.93 1.41 1.41"></path>
+                                <path d="M20 12h2"></path>
+                                <path d="m19.07 4.93-1.41 1.41"></path>
+                                <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"></path>
+                                <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"></path>
                             </svg>
                         </div>
-                        <h3 data-or="ଡିଜିଟାଲ୍ ସୁବିଧା" data-en="Digital Access">ଡିଜିଟାଲ୍ ସୁବିଧା</h3>
-                        <p data-or="ଓଡ଼ିଆ ଏବଂ ଇଂରାଜୀ ଭାଷାରେ ପ୍ରତ୍ୟେକ ଚାଷୀଙ୍କ ହାତପାଆନ୍ତାରେ ସହଜ କୃଷି ସୂଚନା।" data-en="Making essential agricultural information easily accessible in both Odia and English.">ଓଡ଼ିଆ ଏବଂ ଇଂରାଜୀ ଭାଷାରେ ପ୍ରତ୍ୟେକ ଚାଷୀଙ୍କ ହାତପାଆନ୍ତାରେ ସହଜ କୃଷି ସୂଚନା।</p>
-                    </article>
+                    </div>
 
-                    <article class="vision-item">
-                        <div class="vision-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                                <circle cx="9" cy="7" r="4"></circle>
-                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    <!-- Panel 2: Soil Health Tips -->
+                    <div class="feature-panel" role="tabpanel" data-feature-panel="2">
+                        <div class="feature-panel-copy">
+                            <h3 class="feature-panel-title" data-or="ମାଟି ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସ" data-en="Soil Health Tips">ମାଟି ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସ</h3>
+                            <p class="feature-panel-desc" data-or="ମାଟିର ଗୁଣବତ୍ତା ବୁଝନ୍ତୁ ଏବଂ ଉନ୍ନତ ମାଟି ପରିଚାଳନା ପାଇଁ ପରାମର୍ଶ ପାଆନ୍ତୁ।" data-en="Understand your soil better with testing guidance and soil improvement tips.">ମାଟିର ଗୁଣବତ୍ତା ବୁଝନ୍ତୁ ଏବଂ ଉନ୍ନତ ମାଟି ପରିଚାଳନା ପାଇଁ ପରାମର୍ଶ ପାଆନ୍ତୁ।</p>
+                            <a href="features.html" class="feature-panel-btn" data-or="ବିସ୍ତୃତ ଦେଖନ୍ତୁ ↗" data-en="View Details ↗">ବିସ୍ତୃତ ଦେଖନ୍ତୁ ↗</a>
+                        </div>
+                        <div class="feature-panel-visual" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10 2v7.31"></path>
+                                <path d="M14 9.3V1.99"></path>
+                                <path d="M8.5 2h7"></path>
+                                <path d="M14 9.3a6.5 6.5 0 1 1-4 0"></path>
+                                <path d="M5.52 16h12.96"></path>
                             </svg>
                         </div>
-                        <h3 data-or="ଚାଷୀ ସଶକ୍ତିକରଣ" data-en="Farmer Empowerment">ଚାଷୀ ସଶକ୍ତିକରଣ</h3>
-                        <p data-or="ସଠିକ୍ ସମୟରେ ପରାମର୍ଶ ଏବଂ ବଜାର ସୂଚନା ଦ୍ୱାରା ଚାଷୀଙ୍କୁ ଆତ୍ମନିର୍ଭରଶୀଳ କରିବା।" data-en="Empowering farmers toward self-reliance with timely advisory and market awareness.">ସଠିକ୍ ସମୟରେ ପରାମର୍ଶ ଏବଂ ବଜାର ସୂଚନା ଦ୍ୱାରା ଚାଷୀଙ୍କୁ ଆତ୍ମନିର୍ଭରଶୀଳ କରିବା।</p>
-                    </article>
+                    </div>
+
+                    <!-- Panel 3: Government Schemes -->
+                    <div class="feature-panel" role="tabpanel" data-feature-panel="3">
+                        <div class="feature-panel-copy">
+                            <h3 class="feature-panel-title" data-or="ସରକାରୀ ଯୋଜନା" data-en="Government Schemes">ସରକାରୀ ଯୋଜନା</h3>
+                            <p class="feature-panel-desc" data-or="କୃଷି ସମ୍ବନ୍ଧୀୟ ସରକାରୀ ଯୋଜନା, ସବ୍‌ସିଡି ଓ ସୁବିଧା ବିଷୟରେ ଜାଣନ୍ତୁ।" data-en="Discover the latest agricultural schemes, subsidies, and government benefits.">କୃଷି ସମ୍ବନ୍ଧୀୟ ସରକାରୀ ଯୋଜନା, ସବ୍‌ସିଡି ଓ ସୁବିଧା ବିଷୟରେ ଜାଣନ୍ତୁ।</p>
+                            <a href="features.html" class="feature-panel-btn" data-or="ବିସ୍ତୃତ ଦେଖନ୍ତୁ ↗" data-en="View Details ↗">ବିସ୍ତୃତ ଦେଖନ୍ତୁ ↗</a>
+                        </div>
+                        <div class="feature-panel-visual" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="3" y1="22" x2="21" y2="22"></line>
+                                <line x1="6" y1="18" x2="6" y2="11"></line>
+                                <line x1="10" y1="18" x2="10" y2="11"></line>
+                                <line x1="14" y1="18" x2="14" y2="11"></line>
+                                <line x1="18" y1="18" x2="18" y2="11"></line>
+                                <polygon points="12 2 20 7 4 7"></polygon>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Panel 4: Market Prices -->
+                    <div class="feature-panel" role="tabpanel" data-feature-panel="4">
+                        <div class="feature-panel-copy">
+                            <h3 class="feature-panel-title" data-or="ବଜାର ମୂଲ୍ୟ" data-en="Market Prices">ବଜାର ମୂଲ୍ୟ</h3>
+                            <p class="feature-panel-desc" data-or="ଫସଲ ବିକ୍ରୟ ପାଇଁ ଜାଣନ୍ତୁ ବିଭିନ୍ନ ମଣ୍ଡିର ସର୍ବଶେଷ ବଜାର ଦର।" data-en="Check the latest mandi prices and make smarter selling decisions for your crops.">ଫସଲ ବିକ୍ରୟ ପାଇଁ ଜାଣନ୍ତୁ ବିଭିନ୍ନ ମଣ୍ଡିର ସର୍ବଶେଷ ବଜାର ଦର।</p>
+                            <a href="features.html" class="feature-panel-btn" data-or="ବିସ୍ତୃତ ଦେଖନ୍ତୁ ↗" data-en="View Details ↗">ବିସ୍ତୃତ ଦେଖନ୍ତୁ ↗</a>
+                        </div>
+                        <div class="feature-panel-visual" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                                <polyline points="16 7 22 7 22 13"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Panel 5: Pesticide Marketplace -->
+                    <div class="feature-panel" role="tabpanel" data-feature-panel="5">
+                        <div class="feature-panel-copy">
+                            <h3 class="feature-panel-title" data-or="କୀଟନାଶକ ବଜାର" data-en="Pesticide Marketplace">କୀଟନାଶକ ବଜାର</h3>
+                            <p class="feature-panel-desc" data-or="ଫସଲ ସୁରକ୍ଷା ପାଇଁ ଗୁଣାତ୍ମକ କୀଟନାଶକ ଓ କୃଷି ସାମଗ୍ରୀ ପାଆନ୍ତୁ।" data-en="Explore quality agricultural pesticides and crop protection products in one place.">ଫସଲ ସୁରକ୍ଷା ପାଇଁ ଗୁଣାତ୍ମକ କୀଟନାଶକ ଓ କୃଷି ସାମଗ୍ରୀ ପାଆନ୍ତୁ।</p>
+                            <a href="features.html" class="feature-panel-btn" data-or="ବିସ୍ତୃତ ଦେଖନ୍ତୁ ↗" data-en="View Details ↗">ବିସ୍ତୃତ ଦେଖନ୍ତୁ ↗</a>
+                        </div>
+                        <div class="feature-panel-visual" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 3h6v3H9z"></path>
+                                <path d="M10 6h4l3 4v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-9l3-4z"></path>
+                                <path d="M12 12v5"></path>
+                                <path d="M9.5 14.5h5"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Panel 6: Equipment Rental -->
+                    <div class="feature-panel" role="tabpanel" data-feature-panel="6">
+                        <div class="feature-panel-copy">
+                            <h3 class="feature-panel-title" data-or="କୃଷି ଯନ୍ତ୍ରପାତି ଭଡ଼ା" data-en="Equipment Rental">କୃଷି ଯନ୍ତ୍ରପାତି ଭଡ଼ା</h3>
+                            <p class="feature-panel-desc" data-or="ସହଜରେ କୃଷି ଯନ୍ତ୍ରପାତି ଭଡ଼ାରେ ନିଅନ୍ତୁ ଏବଂ ଚାଷ ଖର୍ଚ୍ଚ କମାନ୍ତୁ।" data-en="Rent essential farming equipment easily and reduce your cultivation costs.">ସହଜରେ କୃଷି ଯନ୍ତ୍ରପାତି ଭଡ଼ାରେ ନିଅନ୍ତୁ ଏବଂ ଚାଷ ଖର୍ଚ୍ଚ କମାନ୍ତୁ।</p>
+                            <a href="features.html" class="feature-panel-btn" data-or="ବିସ୍ତୃତ ଦେଖନ୍ତୁ ↗" data-en="View Details ↗">ବିସ୍ତୃତ ଦେଖନ୍ତୁ ↗</a>
+                        </div>
+                        <div class="feature-panel-visual" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 4h9l1 7"></path>
+                                <path d="M4 11V4"></path>
+                                <path d="M8 10V4"></path>
+                                <path d="M18 5c-.6 0-1 .4-1 1v5.6"></path>
+                                <path d="m10 11 11 .9c.6 0 .9.5.8 1.1l-.8 5h-1"></path>
+                                <circle cx="7" cy="15" r="4"></circle>
+                                <circle cx="18" cy="18" r="2"></circle>
+                            </svg>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>

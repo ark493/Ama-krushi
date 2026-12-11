@@ -2998,3 +2998,179 @@ html[lang="or"] .hero h1 {
         margin-top: 16px;
     }
 }
+
+
+/* ========== SECTION 2: FEATURES WE OFFER (INTERACTIVE TABBED SHOWCASE) ========== */
+.features-offer-section .section-header-center {
+    margin-bottom: 32px;
+}
+
+.features-offer-section .section-text {
+    margin-bottom: 0;
+}
+
+.features-tabs {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    max-width: 100%;
+    margin: 0 auto -22px auto;
+    padding: 0 24px;
+}
+
+.feature-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(41, 125, 25, 0.22);
+    background: #DFE2CC;
+    color: var(--ink);
+    font-family: var(--font-main);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.18s ease;
+}
+
+.feature-tab-btn:hover {
+    border-color: var(--green-primary);
+    transform: translateY(-1px);
+}
+
+.feature-tab-btn.active {
+    background: var(--green-primary);
+    border-color: var(--green-primary);
+    color: #FFFFFF;
+}
+
+.features-showcase-card {
+    border-radius: 28px;
+    border: 1px solid rgba(41, 125, 25, 0.22);
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 68px clamp(28px, 4vw, 56px) clamp(32px, 4vw, 52px);
+}
+
+.feature-panel {
+    display: none;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(28px, 4vw, 56px);
+    max-width: 780px;
+    width: 100%;
+    margin-inline: auto;
+    opacity: 0;
+}
+
+.feature-panel.is-active {
+    display: grid;
+    animation: featurePanelFade 0.28s ease forwards;
+}
+
+@keyframes featurePanelFade {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.feature-panel-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.feature-panel-title {
+    font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.2;
+    min-height: 2.5rem;
+    margin-bottom: 14px;
+}
+
+.feature-panel-desc {
+    font-size: 1.04rem;
+    line-height: 1.7;
+    color: var(--ink);
+    opacity: 0.88;
+    min-height: 3.5rem;
+    max-width: 540px;
+    margin-bottom: 26px;
+}
+
+.feature-panel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 26px;
+    border-radius: 999px;
+    background: var(--green-primary);
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 16px;
+    white-space: nowrap;
+    transition: background-color 0.22s ease, transform 0.2s ease;
+}
+
+.feature-panel-btn:hover {
+    background: var(--green-deep);
+    transform: translateY(-2px);
+}
+
+.feature-panel-visual {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 160px;
+    min-height: 180px;
+    color: var(--green-primary);
+}
+
+.feature-panel-visual svg {
+    width: clamp(110px, 11vw, 148px);
+    height: clamp(110px, 11vw, 148px);
+}
+
+@media (max-width: 1200px) {
+    .features-tabs {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 0 12px;
+        margin-bottom: 18px;
+    }
+    .features-showcase-card {
+        padding-top: clamp(28px, 4vw, 44px);
+    }
+}
+
+@media (max-width: 992px) {
+    .feature-panel.is-active {
+        max-width: 100%;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .feature-panel-visual {
+        max-width: 360px;
+        width: 100%;
+        margin-inline: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .feature-tab-btn {
+        font-size: 0.88rem;
+        padding: 0 16px;
+        min-height: 40px;
+    }
+}

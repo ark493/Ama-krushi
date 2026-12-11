@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initHeroSlider();
     initNewsFilters();
     initFarmersCounter();
+    initFeaturesTabs();
     initScrollReveal();
 });
 
@@ -367,4 +368,27 @@ function initFarmersCounter() {
     }, { threshold: 0.35 });
 
     observer.observe(sectionEl);
+}
+
+
+function initFeaturesTabs() {
+    const tabButtons = document.querySelectorAll('.features-tabs [data-feature-tab]');
+    const panels = document.querySelectorAll('.features-showcase-card [data-feature-panel]');
+    if (!tabButtons.length || !panels.length) return;
+
+    tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-feature-tab');
+
+            tabButtons.forEach(b => {
+                const isSelected = b === btn;
+                b.classList.toggle('active', isSelected);
+                b.setAttribute('aria-selected', String(isSelected));
+            });
+
+            panels.forEach(panel => {
+                panel.classList.toggle('is-active', panel.getAttribute('data-feature-panel') === targetId);
+            });
+        });
+    });
 }
