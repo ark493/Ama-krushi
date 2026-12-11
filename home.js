@@ -1,4 +1,4 @@
-// Ama Krushi Homepage Script
+﻿// Ama Krushi Homepage Script
 
 document.addEventListener('DOMContentLoaded', () => {
     initPageBuffer();
@@ -13,6 +13,14 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollReveal();
 });
 
+/* ==========================================
+   PAGE BUFFER & NAVIGATION OVERLAY
+========================================== */
+/**
+ * Controls the full-screen loading/navigation spinner overlay.
+ * Called: DOMContentLoaded | Triggers: load, pageshow, internal .html link clicks
+ * Targets: #pageBufferOverlay
+ */
 function initPageBuffer() {
     const overlay = document.getElementById('pageBufferOverlay');
     if (!overlay) return;
@@ -74,6 +82,14 @@ function initPageBuffer() {
     });
 }
 
+/* ==========================================
+   BILINGUAL LANGUAGE SWITCHER (ODIA / EN)
+========================================== */
+/**
+ * Switches all [data-or][data-en] text, placeholders, and #farmersCounter between Odia and English.
+ * Called: DOMContentLoaded | Triggers: click on .lang-btn[data-lang], localStorage init
+ * Targets: document.documentElement.lang, .lang-btn, [data-or][data-en], [data-or-placeholder]
+ */
 function initLanguageSwitcher() {
     const langButtons = document.querySelectorAll('.lang-btn[data-lang]');
 
@@ -115,6 +131,14 @@ function initLanguageSwitcher() {
     setLanguage(savedLang === 'en' ? 'en' : 'or');
 }
 
+/* ==========================================
+   STICKY HEADER & MOBILE DRAWER
+========================================== */
+/**
+ * Toggles the .scrolled state on #siteHeader when scrolling past 24px.
+ * Called: DOMContentLoaded | Triggers: window scroll (passive)
+ * Targets: #siteHeader
+ */
 function initStickyHeader() {
     const header = document.getElementById('siteHeader');
     if (!header) return;
@@ -127,6 +151,11 @@ function initStickyHeader() {
     window.addEventListener('scroll', onScroll, { passive: true });
 }
 
+/**
+ * Opens/closes the mobile navigation drawer and closes it on Escape or link click.
+ * Called: DOMContentLoaded | Triggers: click on #mobileMenuBtn / drawer links, keydown Escape
+ * Targets: #mobileMenuBtn, #mobileDrawer
+ */
 function initMobileMenu() {
     const btn = document.getElementById('mobileMenuBtn');
     const drawer = document.getElementById('mobileDrawer');
@@ -161,6 +190,11 @@ function initMobileMenu() {
     });
 }
 
+/**
+ * Routes header/mobile search queries to the matching homepage section via smooth scroll.
+ * Called: DOMContentLoaded | Triggers: submit on #heroSearchForm, #mobileSearchForm
+ * Targets: #heroSearchForm, #heroSearchInput, #mobileSearchForm, #mobileSearchInput
+ */
 function initNavSearch() {
     const forms = [
         { form: document.getElementById('heroSearchForm'), input: document.getElementById('heroSearchInput') },
@@ -204,6 +238,14 @@ function initNavSearch() {
     });
 }
 
+/* ==========================================
+   HERO MULTI-PHOTO SLIDER
+========================================== */
+/**
+ * Auto-advances hero background slides, farmer cutouts, and indicator dots every 4500ms.
+ * Called: DOMContentLoaded | Triggers: 4500ms interval timer, click on .hero-dot
+ * Targets: #heroSlider, #heroDots, #heroFarmerWrap
+ */
 function initHeroSlider() {
     const slider = document.getElementById('heroSlider');
     const dotsContainer = document.getElementById('heroDots');
@@ -257,6 +299,11 @@ function initHeroSlider() {
     startTimer();
 }
 
+/**
+ * Filters news cards by category if .news-filter-btn elements are present.
+ * Called: DOMContentLoaded | Triggers: click on .news-filter-btn
+ * Targets: .news-filter-btn, .news-featured-card, .news-sub-card
+ */
 function initNewsFilters() {
     const newsSection = document.getElementById('news');
     if (!newsSection) return;
@@ -279,6 +326,14 @@ function initNewsFilters() {
     });
 }
 
+/* ==========================================
+   SCROLL REVEAL & FARMERS COUNTER
+========================================== */
+/**
+ * Reveals .reveal sections as they enter the viewport using IntersectionObserver.
+ * Called: DOMContentLoaded | Triggers: IntersectionObserver (threshold 0.14)
+ * Targets: .reveal
+ */
 function initScrollReveal() {
     const items = document.querySelectorAll('.reveal');
     if (!items.length) return;
@@ -302,6 +357,10 @@ function initScrollReveal() {
 }
 
 
+/**
+ * Formats a number in the Indian numbering system and converts digits to Odia when lang === 'or'.
+ * Called: initFarmersCounter(), updateFarmersCounterLang()
+ */
 function formatIndianNumber(num, lang) {
     const formatted = Math.round(num).toLocaleString('en-IN');
     if (lang !== 'or') return formatted;
@@ -309,6 +368,11 @@ function formatIndianNumber(num, lang) {
     return formatted.replace(/\d/g, d => odiaDigits[Number(d)]);
 }
 
+/**
+ * Animates #farmersCounter from 0 to data-target on first viewport entry and syncs language switches.
+ * Called: DOMContentLoaded | Triggers: IntersectionObserver (threshold 0.35), requestAnimationFrame
+ * Targets: #farmersCounter, #about
+ */
 function initFarmersCounter() {
     const counterEl = document.getElementById('farmersCounter');
     const sectionEl = document.getElementById('about');
@@ -371,6 +435,14 @@ function initFarmersCounter() {
 }
 
 
+/* ==========================================
+   FEATURES WE OFFER (INTERACTIVE TABS)
+========================================== */
+/**
+ * Switches the active tab pill and matching feature panel in the Features We Offer section.
+ * Called: DOMContentLoaded | Triggers: click on .features-tabs [data-feature-tab]
+ * Targets: .features-tabs [data-feature-tab], .features-showcase-card [data-feature-panel]
+ */
 function initFeaturesTabs() {
     const tabButtons = document.querySelectorAll('.features-tabs [data-feature-tab]');
     const panels = document.querySelectorAll('.features-showcase-card [data-feature-panel]');
@@ -392,3 +464,4 @@ function initFeaturesTabs() {
         });
     });
 }
+

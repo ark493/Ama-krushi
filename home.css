@@ -1,4 +1,6 @@
-/* Ama Krushi Homepage Stylesheet - Strict 4-Color Palette */
+﻿/* ==========================================
+   DESIGN TOKENS & GLOBAL BASE
+========================================== */
 
 :root {
     --cream: #F3EDE0;
@@ -63,7 +65,9 @@ a {
     padding: 0;
 }
 
-/* ========== PAGE BUFFERING & NAVIGATION OVERLAY ========== */
+/* ==========================================
+   PAGE BUFFERING & NAVIGATION OVERLAY
+========================================== */
 .page-buffer-overlay {
     position: fixed;
     inset: 0;
@@ -150,7 +154,9 @@ a {
     to { transform: rotate(-360deg); }
 }
 
-/* ========== UNIVERSAL FLOATING CROP & VEGGIE BACKGROUND ========== */
+/* ==========================================
+   UNIVERSAL FLOATING CROP & VEGGIE BACKGROUND
+========================================== */
 .agri-float-bg {
     position: fixed;
     inset: 0;
@@ -193,7 +199,9 @@ main > section:not(.hero),
     z-index: 1;
 }
 
-/* ========== TOP INFORMATION BAR ========== */
+/* ==========================================
+   TOP INFORMATION BAR
+========================================== */
 .top-bar {
     position: relative;
     z-index: 30;
@@ -306,7 +314,9 @@ a.top-meta-item:hover {
     height: 14px;
 }
 
-/* ========== HEADER & CARVED TABS (AGRON HOME 3) ========== */
+/* ==========================================
+   HEADER & CARVED TABS (AGRON HOME 3)
+========================================== */
 .site-header {
     position: sticky;
     top: 0;
@@ -650,7 +660,9 @@ a.top-meta-item:hover {
     justify-content: center;
 }
 
-/* ========== HERO SECTION (MULTI-PHOTO AUTO-SLIDING) ========== */
+/* ==========================================
+   HERO SECTION (MULTI-PHOTO AUTO-SLIDING)
+========================================== */
 .hero {
     position: relative;
     z-index: 2;
@@ -903,7 +915,9 @@ html[lang="en"] .hero-subtitle {
     display: block;
 }
 
-/* ========== SHARED SECTION TYPOGRAPHY & REVEAL ========== */
+/* ==========================================
+   SHARED SECTION TYPOGRAPHY & REVEAL
+========================================== */
 .reveal {
     opacity: 0;
     transform: translateY(28px);
@@ -953,7 +967,9 @@ html[lang="en"] .hero-subtitle {
     margin-top: 40px;
 }
 
-/* ========== KRUSHI SAMBAD / HOMEPAGE AGRICULTURE NEWS ========== */
+/* ==========================================
+   KRUSHI SAMBAD / HOMEPAGE AGRICULTURE NEWS
+========================================== */
 .news-section {
     padding-block: clamp(48px, 5vw, 76px) clamp(24px, 3vw, 40px);
     background: transparent;
@@ -1251,7 +1267,9 @@ html[lang="en"] .hero-subtitle {
     }
 }
 
-/* ========== SECTION 1: INTRODUCTION (STACKED FULL-LENGTH BANNER) ========== */
+/* ==========================================
+   SECTION 1: INTRODUCTION (STACKED FULL-LENGTH BANNER)
+========================================== */
 .intro-section {
     padding-block: clamp(56px, 6vw, 92px);
     background: transparent;
@@ -1283,7 +1301,9 @@ html[lang="en"] .hero-subtitle {
     margin-inline: auto;
 }
 
-/* ========== SECTION 2: OUR VISION (BOX-FREE & HOVER ROTATION) ========== */
+/* ==========================================
+   SECTION 2: OUR VISION (BOX-FREE & HOVER ROTATION)
+========================================== */
 .vision-section {
     padding-block: clamp(56px, 6vw, 92px);
     background: rgba(41, 125, 25, 0.10);
@@ -1337,7 +1357,9 @@ html[lang="en"] .hero-subtitle {
     font-size: 1rem;
 }
 
-/* ========== SECTION 3: WHAT MAKES AMA KRUSHI DIFFERENT ========== */
+/* ==========================================
+   SECTION 3: WHAT MAKES AMA KRUSHI DIFFERENT
+========================================== */
 .categories-section {
     padding-block: clamp(56px, 6vw, 92px);
     background: transparent;
@@ -1417,7 +1439,9 @@ html[lang="en"] .hero-subtitle {
     text-decoration: underline;
 }
 
-/* ========== SECTION 4: ODISHA FOCUS ========== */
+/* ==========================================
+   SECTION 4: ODISHA FOCUS
+========================================== */
 .odisha-focus {
     padding-block: clamp(56px, 6vw, 92px);
     background: rgba(41, 125, 25, 0.12);
@@ -1438,7 +1462,9 @@ html[lang="en"] .hero-subtitle {
     box-shadow: 0 20px 44px rgba(26, 36, 24, 0.18);
 }
 
-/* ========== SECTION 5: FARMING DATA PREVIEW ========== */
+/* ==========================================
+   SECTION 5: FARMING DATA PREVIEW
+========================================== */
 .data-preview {
     padding-block: clamp(56px, 6vw, 92px);
     background: transparent;
@@ -1500,7 +1526,9 @@ html[lang="en"] .hero-subtitle {
     opacity: 0.86;
 }
 
-/* ========== SECTION 6: FINAL CTA ========== */
+/* ==========================================
+   SECTION 6: FINAL CTA
+========================================== */
 .cta-section {
     position: relative;
     padding: 108px 0;
@@ -1544,7 +1572,9 @@ html[lang="en"] .hero-subtitle {
     margin-bottom: 30px;
 }
 
-/* ========== SECTION 7: FOOTER ========== */
+/* ==========================================
+   SECTION 7: FOOTER
+========================================== */
 .site-footer {
     background: var(--ink);
     color: var(--cream);
@@ -1640,7 +1670,9 @@ html[lang="en"] .hero-subtitle {
     opacity: 0.8;
 }
 
-/* ========== RESPONSIVE DESIGN ========== */
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
 @media (max-width: 1280px) {
     .nav-pill {
         padding: 8px 18px;
@@ -1735,7 +1767,9 @@ html[lang="en"] .hero-subtitle {
     }
 }
 
-/* ========== REDUCED MOTION ========== */
+/* ==========================================
+   REDUCED MOTION
+========================================== */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation: none !important;
@@ -2181,7 +2215,9 @@ html[lang="en"] .hero-subtitle {
     }
 }
 
-/* ========== PRECISION VIEWPORT, RAIL & LANGUAGE-LOCK OVERRIDES ========== */
+/* ==========================================
+   PRECISION VIEWPORT, RAIL & LANGUAGE-LOCK OVERRIDES
+========================================== */
 .top-bar {
     height: var(--topbar-height) !important;
     min-height: var(--topbar-height) !important;
@@ -2506,7 +2542,9 @@ html[lang="or"] .hero h1 {
     }
 }
 
-/* ========== NEWS, REAL-TIME FLOATS & LIGHT FOOTER ========== */
+/* ==========================================
+   NEWS, REAL-TIME FLOATS & LIGHT FOOTER
+========================================== */
 .agri-icon {
     animation-name: agriFloatRealTime !important;
     animation-duration: 10s;
@@ -2769,7 +2807,9 @@ html[lang="or"] .hero h1 {
 }
 
 
-/* ========== SECTION: ABOUT OUR PLATFORM ========== */
+/* ==========================================
+   SECTION: ABOUT OUR PLATFORM
+========================================== */
 .about-platform-section {
     background: transparent;
     position: relative;
@@ -3000,7 +3040,9 @@ html[lang="or"] .hero h1 {
 }
 
 
-/* ========== SECTION 2: FEATURES WE OFFER (INTERACTIVE TABBED SHOWCASE) ========== */
+/* ==========================================
+   SECTION 2: FEATURES WE OFFER (INTERACTIVE TABBED SHOWCASE)
+========================================== */
 .features-offer-section .section-header-center {
     margin-bottom: 32px;
 }
@@ -3174,3 +3216,5 @@ html[lang="or"] .hero h1 {
         min-height: 40px;
     }
 }
+
+
