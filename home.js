@@ -446,25 +446,64 @@ function initFarmersCounter() {
  * Targets: .features-tabs [data-feature-tab], .features-showcase-card [data-feature-panel]
  */
 function initFeaturesTabs() {
-    const tabButtons = document.querySelectorAll('.features-tabs [data-feature-tab]');
-    const panels = document.querySelectorAll('.features-showcase-card [data-feature-panel]');
+    const section = document.querySelector('.features-offer-section');
+    const tabButtons = Array.from(document.querySelectorAll('.features-tabs [data-feature-tab]'));
+    const panels = Array.from(document.querySelectorAll('.features-showcase-card [data-feature-panel]'));
     if (!tabButtons.length || !panels.length) return;
 
-    tabButtons.forEach(btn => {
+    let currentIndex = Math.max(0, tabButtons.findIndex(b => b.classList.contains('active')));
+    let timerId = null;
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function activateTab(index) {
+        currentIndex = (index + tabButtons.length) % tabButtons.length;
+        const targetId = tabButtons[currentIndex].getAttribute('data-feature-tab');
+
+        tabButtons.forEach((b, i) => {
+            const isSelected = i === currentIndex;
+            b.classList.toggle('active', isSelected);
+            b.setAttribute('aria-selected', String(isSelected));
+        });
+
+        panels.forEach(panel => {
+            panel.classList.toggle('is-active', panel.getAttribute('data-feature-panel') === targetId);
+        });
+    }
+
+    function stopAutoRotate() {
+        if (timerId) {
+            clearInterval(timerId);
+            timerId = null;
+        }
+        if (section) section.classList.add('is-paused');
+    }
+
+    function startAutoRotate() {
+        if (prefersReduced) return;
+        stopAutoRotate();
+        if (section) section.classList.remove('is-paused');
+        timerId = setInterval(() => {
+            activateTab(currentIndex + 1);
+        }, 4500);
+    }
+
+    tabButtons.forEach((btn, idx) => {
         btn.addEventListener('click', () => {
-            const targetId = btn.getAttribute('data-feature-tab');
-
-            tabButtons.forEach(b => {
-                const isSelected = b === btn;
-                b.classList.toggle('active', isSelected);
-                b.setAttribute('aria-selected', String(isSelected));
-            });
-
-            panels.forEach(panel => {
-                panel.classList.toggle('is-active', panel.getAttribute('data-feature-panel') === targetId);
-            });
+            activateTab(idx);
+            startAutoRotate();
         });
     });
+
+    if (section) {
+        section.addEventListener('mouseenter', stopAutoRotate);
+        section.addEventListener('mouseleave', startAutoRotate);
+        section.addEventListener('focusin', stopAutoRotate);
+        section.addEventListener('focusout', (e) => {
+            if (!section.contains(e.relatedTarget)) startAutoRotate();
+        });
+    }
+
+    startAutoRotate();
 }
 
 /* ==========================================

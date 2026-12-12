@@ -3088,16 +3088,42 @@ html[lang="or"] .hero h1 {
 }
 
 .feature-tab-btn.active {
+    position: relative;
+    overflow: hidden;
     background: var(--green-primary);
     border-color: var(--green-primary);
     color: #FFFFFF;
 }
 
+.feature-tab-btn.active::after {
+    content: "";
+    position: absolute;
+    left: 14%;
+    bottom: 3px;
+    width: 72%;
+    height: 2.5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.78);
+    transform-origin: left center;
+    animation: featureTabProgress 4.5s linear infinite;
+}
+
+.features-offer-section.is-paused .feature-tab-btn.active::after {
+    animation-play-state: paused;
+}
+
+@keyframes featureTabProgress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
 .features-showcase-card {
-    border-radius: 28px;
-    border: 1px solid rgba(41, 125, 25, 0.22);
-    background: transparent !important;
-    box-shadow: none !important;
+    border-radius: 24px;
+    border: 1px solid rgba(41, 125, 25, 0.14);
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 18px 42px rgba(26, 36, 24, 0.08);
     padding: 68px clamp(28px, 4vw, 56px) clamp(32px, 4vw, 52px);
 }
 
@@ -3168,20 +3194,21 @@ html[lang="or"] .hero h1 {
 }
 
 .feature-panel-visual {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(41, 125, 25, 0.14), rgba(41, 125, 25, 0.04));
+    border: 1px solid rgba(41, 125, 25, 0.14);
     display: flex;
     align-items: center;
     justify-content: center;
-    min-width: 160px;
-    min-height: 180px;
     color: var(--green-primary);
+    margin-inline: auto;
 }
 
 .feature-panel-visual svg {
-    width: clamp(110px, 11vw, 148px);
-    height: clamp(110px, 11vw, 148px);
+    width: 60px;
+    height: 60px;
 }
 
 @media (max-width: 1200px) {
@@ -3192,8 +3219,14 @@ html[lang="or"] .hero h1 {
         margin-bottom: 18px;
     }
     .features-showcase-card {
-        padding-top: clamp(28px, 4vw, 44px);
-    }
+    border-radius: 24px;
+    border: 1px solid rgba(41, 125, 25, 0.14);
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 18px 42px rgba(26, 36, 24, 0.08);
+    padding: 68px clamp(28px, 4vw, 56px) clamp(32px, 4vw, 52px);
+}
 }
 
 @media (max-width: 992px) {
@@ -3373,3 +3406,109 @@ html[lang="or"] .hero h1 {
         padding: 22px 20px;
     }
 }
+
+
+/* ==========================================
+   WHY CHOOSE AMA KRUSHI SECTION
+========================================== */
+.why-choose-section {
+    background: transparent;
+    position: relative;
+    z-index: 1;
+    padding-block: clamp(56px, 6vw, 92px);
+}
+
+.why-choose-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(32px, 5vw, 64px);
+}
+
+.why-choose-media {
+    position: relative;
+    padding-bottom: 36px;
+}
+
+.why-choose-photo-main {
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 44px rgba(26, 36, 24, 0.14);
+    aspect-ratio: 4 / 3;
+}
+
+.why-choose-photo-main img,
+.why-choose-photo-inset img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.why-choose-photo-inset {
+    position: absolute;
+    right: -14px;
+    bottom: 0;
+    width: 46%;
+    aspect-ratio: 16 / 10;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 4px solid var(--cream);
+    box-shadow: 0 14px 30px rgba(26, 36, 24, 0.18);
+}
+
+.why-choose-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.why-choose-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.why-choose-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(41, 125, 25, 0.12);
+    color: var(--green-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.why-choose-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.why-choose-item h3 {
+    font-size: 1.06rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 4px;
+}
+
+.why-choose-item p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--ink);
+    opacity: 0.84;
+}
+
+@media (max-width: 992px) {
+    .why-choose-grid {
+        grid-template-columns: 1fr;
+    }
+    .why-choose-photo-inset {
+        right: 12px;
+    }
+}
+
