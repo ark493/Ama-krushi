@@ -761,65 +761,69 @@
 
         <!-- Section 5: Farming Data Preview (4 Cards, No Fabricated Numbers) -->
         <!-- ==========================================
-     FARMING DATA PREVIEW
-     Purpose: Four-card preview of weather, soil, crop, and market data.
+     FARMER TESTIMONIALS SECTION
+     Purpose: Top-centered header, two-column farmer photo + box-free testimonial carousel, and animated rice-flower border.
      Used in: home.html
 ========================================== -->
-    <section class="data-preview reveal" id="farming-data">
+        <section class="testimonials-section reveal" id="testimonials">
             <div class="container">
-                <div class="section-header-center">
-                    <span class="section-kicker" data-or="ଚାଷ ତଥ୍ୟ" data-en="Farming Data">ଚାଷ ତଥ୍ୟ</span>
-                    <h2 class="section-heading" data-or="ଚାଷ ତଥ୍ୟର ସଂକ୍ଷିପ୍ତ ଝଲକ" data-en="Farming Data Preview">ଚାଷ ତଥ୍ୟର ସଂକ୍ଷିପ୍ତ ଝଲକ</h2>
+                <div class="testimonials-header">
+                    <span class="about-eyebrow">
+                        <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                        </svg>
+                        <span data-or="ଆମ ଚାଷୀଙ୍କ ମତାମତ" data-en="Our Farmers' Testimonials">ଆମ ଚାଷୀଙ୍କ ମତାମତ</span>
+                    </span>
+                    <h2 class="section-heading" data-or="ଆମ ଚାଷୀଙ୍କ ଅନୁଭୂତି, ଆମର ପ୍ରେରଣା।" data-en="Hear From the Farmers We Aim to Empower.">ଆମ ଚାଷୀଙ୍କ ଅନୁଭୂତି, ଆମର ପ୍ରେରଣା।</h2>
                 </div>
-                <div class="data-grid">
-                    <article class="data-card">
-                        <div class="data-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
-                            </svg>
-                        </div>
-                        <h3 data-or="ପାଣିପାଗ ସୂଚନା" data-en="Weather Updates">ପାଣିପାଗ ସୂଚନା</h3>
-                        <p data-or="ଆପଣଙ୍କ ଅଞ୍ଚଳ ପାଇଁ ଋତୁକାଳୀନ ପାଣିପାଗ ଏବଂ ବର୍ଷା ସମ୍ବନ୍ଧୀୟ ସୂଚନା।" data-en="Seasonal weather and rainfall guidance for your farming region.">ଆପଣଙ୍କ ଅଞ୍ଚଳ ପାଇଁ ଋତୁକାଳୀନ ପାଣିପାଗ ଏବଂ ବର୍ଷା ସମ୍ବନ୍ଧୀୟ ସୂଚନା।</p>
-                    </article>
 
-                    <article class="data-card">
-                        <div class="data-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
-                                <polyline points="16 7 22 7 22 13"></polyline>
-                            </svg>
-                        </div>
-                        <h3 data-or="ବଜାର ମୂଲ୍ୟ" data-en="Market Prices">ବଜାର ମୂଲ୍ୟ</h3>
-                        <p data-or="ବିଭିନ୍ନ ଫସଲ ପାଇଁ ମଣ୍ଡି ବଜାର ମୂଲ୍ୟ ସୂଚନା ଏବଂ ବିକ୍ରୟ ମାର୍ଗଦର୍ଶନ।" data-en="Crop mandi price information and market awareness for farmers.">ବିଭିନ୍ନ ଫସଲ ପାଇଁ ମଣ୍ଡି ବଜାର ମୂଲ୍ୟ ସୂଚନା ଏବଂ ବିକ୍ରୟ ମାର୍ଗଦର୍ଶନ।</p>
-                    </article>
+                <div class="testimonials-grid">
+                    <div class="testimonials-media">
+                        <img src="assets/images/coustmer.jpg" alt="Odisha farmer in field" loading="lazy" />
+                    </div>
 
-                    <article class="data-card">
-                        <div class="data-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 2v20"></path>
-                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-                            </svg>
-                        </div>
-                        <h3 data-or="ଫସଲ ସୂଚନା" data-en="Crop Information">ଫସଲ ସୂଚନା</h3>
-                        <p data-or="ଧାନ, ଡାଲି ଏବଂ ପନିପରିବା ଚାଷ ପାଇଁ ଋତୁ ଅନୁଯାୟୀ ସବିଶେଷ ତଥ୍ୟ।" data-en="Seasonal crop details for paddy, pulses, and regional produce.">ଧାନ, ଡାଲି ଏବଂ ପନିପରିବା ଚାଷ ପାଇଁ ଋତୁ ଅନୁଯାୟୀ ସବିଶେଷ ତଥ୍ୟ।</p>
-                    </article>
+                    <div class="testimonials-content">
+                        <div class="testimonial-carousel" id="testimonialCarousel" tabindex="0" aria-roledescription="carousel" aria-label="Farmer testimonials">
+                            <div class="testimonial-stage-row">
+                                <div class="testimonial-card" id="testimonialCard">
+                                    <div class="testimonial-card-top">
+                                        <div class="testimonial-stars" aria-label="5 out of 5 stars">
+                                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                        </div>
+                                        <span class="testimonial-demo-badge" data-or="ନମୁନା ମତାମତ" data-en="Sample Review">ନମୁନା ମତାମତ</span>
+                                    </div>
 
-                    <article class="data-card">
-                        <div class="data-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                                <polyline points="2 12 12 17 22 12"></polyline>
-                                <polyline points="2 17 12 22 22 17"></polyline>
-                            </svg>
+                                    <blockquote class="testimonial-quote" id="testimonialQuote"></blockquote>
+
+                                    <div class="testimonial-card-footer">
+                                        <span class="testimonial-category" id="testimonialCategory"></span>
+                                        <span class="testimonial-quote-mark" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="testimonial-arrows-col">
+                                    <button type="button" class="testimonial-nav-btn" id="testimonialPrev" aria-label="Previous testimonial">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                                    </button>
+                                    <button type="button" class="testimonial-nav-btn" id="testimonialNext" aria-label="Next testimonial">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="testimonial-dots" id="testimonialDots" role="tablist" aria-label="Testimonial slides"></div>
                         </div>
-                        <h3 data-or="ମାଟି ସୂଚନା" data-en="Soil Information">ମାଟି ସୂଚନା</h3>
-                        <p data-or="ମାଟିର ସ୍ୱାସ୍ଥ୍ୟ, ଗୁଣବତ୍ତା ଏବଂ ଉର୍ବରତା ବୃଦ୍ଧି ପାଇଁ ମାର୍ଗଦର୍ଶନ।" data-en="Soil type, health, and fertility management information.">ମାଟିର ସ୍ୱାସ୍ଥ୍ୟ, ଗୁଣବତ୍ତା ଏବଂ ଉର୍ବରତା ବୃଦ୍ଧି ପାଇଁ ମାର୍ଗଦର୍ଶନ।</p>
-                    </article>
-                </div>
-                <div class="section-cta-center">
-                    <a href="farming-data.html" class="btn btn-terracotta" data-or="ଚାଷ ତଥ୍ୟ ଦେଖନ୍ତୁ ↗" data-en="Explore Farming Data ↗">ଚାଷ ତଥ୍ୟ ଦେଖନ୍ତୁ ↗</a>
+                    </div>
                 </div>
             </div>
+            <div class="rice-flower-border" aria-hidden="true"></div>
         </section>
 
         <!-- Section 6: Final Call to Action -->
@@ -922,9 +926,13 @@
     </footer>
 
     <script src="odisha-districts.js"></script>
+    <script src="farmer-testimonials.js"></script>
     <script src="home.js"></script>
 </body>
 </html>
+
+
+
 
 
 

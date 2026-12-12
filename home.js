@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initFarmersCounter();
     initFeaturesTabs();
     initOdishaDistrictMap();
+    initTestimonials();
     initScrollReveal();
 });
 
@@ -33,7 +34,7 @@ function initPageBuffer() {
     }
 
     const startTime = Date.now();
-    const minDuration = 900;
+    const minDuration = 3000;
 
     function hideOverlay() {
         const elapsed = Date.now() - startTime;
@@ -123,6 +124,9 @@ function initLanguageSwitcher() {
         if (typeof window.updateOdishaMapLang === 'function') {
             window.updateOdishaMapLang(activeLang);
         }
+        if (typeof window.updateTestimonialsLang === 'function') {
+            window.updateTestimonialsLang(activeLang);
+        }
     }
 
     langButtons.forEach(btn => {
@@ -148,7 +152,9 @@ function initStickyHeader() {
     if (!header) return;
 
     function onScroll() {
-        header.classList.toggle('scrolled', window.scrollY > 24);
+        const isScrolled = window.scrollY > 20;
+        header.classList.toggle('scrolled', isScrolled);
+        header.classList.toggle('is-scrolled', isScrolled);
     }
 
     onScroll();
@@ -605,3 +611,150 @@ function initOdishaDistrictMap() {
 
     renderCard(null, getActiveLang());
 }
+
+/* ==========================================
+   FARMER TESTIMONIALS CAROUSEL
+========================================== */
+/**
+ * Renders the 5 demo farmer testimonials with fade transition, dots, keyboard, and touch swipe.
+ * Called: DOMContentLoaded | Triggers: click, keydown (ArrowLeft/ArrowRight), touchstart/touchend
+ * Targets: #testimonialCarousel, #testimonialCard, #testimonialQuote, #testimonialCategory, #testimonialDots
+ */
+function initTestimonials() {
+    const carousel = document.getElementById('testimonialCarousel');
+    const card = document.getElementById('testimonialCard');
+    const quoteEl = document.getElementById('testimonialQuote');
+    const categoryEl = document.getElementById('testimonialCategory');
+    const dotsWrap = document.getElementById('testimonialDots');
+    const prevBtn = document.getElementById('testimonialPrev');
+    const nextBtn = document.getElementById('testimonialNext');
+    const items = Array.isArray(window.FARMER_TESTIMONIALS) ? window.FARMER_TESTIMONIALS : [];
+
+    if (!carousel || !card || !quoteEl || !categoryEl || !dotsWrap || !items.length) return;
+
+    let currentIndex = 0;
+    let touchStartX = 0;
+    let timerId = null;
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function getActiveLang() {
+        return document.documentElement.lang === 'en' ? 'en' : 'or';
+    }
+
+    function render(index, animate, direction) {
+        const prevIndex = currentIndex;
+        currentIndex = (index + items.length) % items.length;
+        const item = items[currentIndex];
+        const lang = getActiveLang();
+
+        const applyText = () => {
+            quoteEl.textContent = lang === 'en' ? `"${item.quoteEn}"` : `“${item.quoteOr}”`;
+            categoryEl.textContent = lang === 'en' ? item.categoryEn : item.categoryOr;
+            dotsWrap.querySelectorAll('.testimonial-dot').forEach((dot, i) => {
+                const active = i === currentIndex;
+                dot.classList.toggle('active', active);
+                dot.setAttribute('aria-selected', String(active));
+            });
+        };
+
+        if (!animate || prefersReduced) {
+            applyText();
+            return;
+        }
+
+        const dir = direction || (index >= prevIndex ? 'next' : 'prev');
+        const exitClass = dir === 'prev' ? 'is-exit-right' : 'is-exit-left';
+        const enterClass = dir === 'prev' ? 'is-enter-left' : 'is-enter-right';
+
+        card.classList.add(exitClass);
+        setTimeout(() => {
+            applyText();
+            card.classList.remove(exitClass);
+            card.classList.add(enterClass);
+            void card.offsetWidth;
+            card.classList.remove(enterClass);
+        }, 220);
+    }
+
+    function stopAutoSlide() {
+        if (timerId) {
+            clearInterval(timerId);
+            timerId = null;
+        }
+    }
+
+    function startAutoSlide() {
+        if (prefersReduced) return;
+        stopAutoSlide();
+        timerId = setInterval(() => {
+            render(currentIndex + 1, true, 'next');
+        }, 10000);
+    }
+
+    dotsWrap.innerHTML = items.map((_, i) =>
+        `<button type="button" class="testimonial-dot${i === 0 ? ' active' : ''}" role="tab" aria-selected="${i === 0}" aria-label="Testimonial ${i + 1}"></button>`
+    ).join('');
+
+    dotsWrap.querySelectorAll('.testimonial-dot').forEach((dot, i) => {
+        dot.addEventListener('click', () => { render(i, true); startAutoSlide(); });
+    });
+
+    if (prevBtn) prevBtn.addEventListener('click', () => { render(currentIndex - 1, true, 'prev'); startAutoSlide(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { render(currentIndex + 1, true, 'next'); startAutoSlide(); });
+
+    carousel.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { render(currentIndex - 1, true, 'prev'); startAutoSlide(); }
+        if (e.key === 'ArrowRight') { render(currentIndex + 1, true, 'next'); startAutoSlide(); }
+    });
+
+    carousel.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+
+    carousel.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(diff) > 40) {
+            render(diff > 0 ? currentIndex - 1 : currentIndex + 1, true);
+            startAutoSlide();
+        }
+    }, { passive: true });
+
+    carousel.addEventListener('mouseenter', stopAutoSlide);
+    carousel.addEventListener('mouseleave', startAutoSlide);
+    carousel.addEventListener('focusin', stopAutoSlide);
+    carousel.addEventListener('focusout', (e) => {
+        if (!carousel.contains(e.relatedTarget)) startAutoSlide();
+    });
+
+    window.updateTestimonialsLang = function () {
+        render(currentIndex, false);
+    };
+
+    render(0, false);
+    startAutoSlide();
+}
+
+/* ==========================================
+   DESKTOP HERO PARALLAX (GPU-ONLY)
+========================================== */
+/**
+ * Applies subtle GPU-only vertical parallax to .hero-slider on desktop (>= 992px).
+ * Called: DOMContentLoaded | Triggers: passive scroll via requestAnimationFrame
+ */
+(function initHeroParallax() {
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || window.innerWidth < 992) return;
+    const slider = document.getElementById('heroSlider');
+    if (!slider) return;
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+        if (ticking || window.innerWidth < 992) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+            const offset = Math.min(window.scrollY * 0.14, 90);
+            slider.style.transform = `translate3d(0, ${offset}px, 0)`;
+            ticking = false;
+        });
+    }, { passive: true });
+})();
+
