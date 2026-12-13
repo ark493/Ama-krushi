@@ -9,8 +9,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="about.css">
 </head>
-<body class="inner-page">
+<body class="inner-page about-page">
     <!-- Page Buffering & Navigation Overlay (Ama Krushi Animation) -->
     <div id="pageBufferOverlay" class="page-buffer-overlay is-active" aria-hidden="true">
         <div class="buffer-orbit"></div>
@@ -96,7 +97,7 @@
     <header class="site-header" id="siteHeader">
         <div class="header-inner">
             <div class="header-brand-tab">
-                <a href="home.html" class="brand-lockup" aria-label="Ama Krushi Home"><img id="headerLogo" src="assets/images/logo.png" alt="Ama Krushi Logo" /><span class="brand-name" data-or="ଆମ କୃଷି" data-en="Ama Krushi">ଆମ କୃଷି</span></a>
+                <a href="home.html" class="brand-lockup" aria-label="ଆମ କୃଷି — Ama Krushi"><img id="headerLogo" src="assets/images/logo.png" alt="Ama Krushi Logo" /><span class="brand-name" data-or="ଆମ କୃଷି" data-en="Ama Krushi">ଆମ କୃଷି</span></a>
             </div>
 
             <div class="header-center">
@@ -275,11 +276,385 @@
     </div>
 
     <!-- ==========================================
-     INNER PAGE MAIN CONTENT
-     Purpose: Reserved empty main container for inner page content.
-     Used in: about.html, features.html, contact.html
+     ABOUT US PAGE CONTENT
+     Purpose: Eight-section About Us page (hero, who we are, mission & vision,
+     offerings, why choose us, core values, team, final CTA).
+     Used in: about.html only
 ========================================== -->
-    <main class="page-content-empty" style="min-height: 60vh;"></main>
+    <main class="about-main">
+
+        <!-- Section 1: Hero -->
+        <section class="about-hero" aria-labelledby="aboutHeroTitle">
+            <svg class="about-hero-deco about-hero-deco--left" data-parallax="0.05" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 54c2-18 12-32 28-42"></path>
+                <ellipse cx="32" cy="24" rx="4" ry="7" transform="rotate(-35 32 24)"></ellipse>
+                <ellipse cx="40" cy="18" rx="4" ry="7" transform="rotate(-25 40 18)"></ellipse>
+                <ellipse cx="26" cy="34" rx="4" ry="7" transform="rotate(-40 26 34)"></ellipse>
+                <ellipse cx="38" cy="32" rx="4" ry="7" transform="rotate(20 38 32)"></ellipse>
+            </svg>
+            <svg class="about-hero-deco about-hero-deco--right" data-parallax="-0.05" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M32 56V12"></path>
+                <path d="M32 22c-7-3-11-9-10-16 7 3 11 9 10 16Z"></path>
+                <path d="M32 22c7-3 11-9 10-16-7 3-11 9-10 16Z"></path>
+                <path d="M32 36c-8-3-12-10-11-17 8 3 12 10 11 17Z"></path>
+                <path d="M32 36c8-3 12-10 11-17-8 3-12 10-11 17Z"></path>
+            </svg>
+
+            <div class="about-hero-inner">
+                <nav class="about-breadcrumb" aria-label="Breadcrumb">
+                    <a href="home.html" data-or="ହୋମ୍" data-en="Home">ହୋମ୍</a>
+                    <span class="about-breadcrumb-sep" aria-hidden="true">›</span>
+                    <span aria-current="page" data-or="ଆମ ବିଷୟରେ" data-en="About Us">ଆମ ବିଷୟରେ</span>
+                </nav>
+
+                <p class="about-kicker about-kicker--light" data-or="ଆମ ବିଷୟରେ" data-en="About Ama Krushi">ଆମ ବିଷୟରେ</p>
+                <h1 class="about-hero-title" id="aboutHeroTitle" data-or="ଓଡ଼ିଶାର ଚାଷୀଙ୍କ ସହ ମିଶି ଜ୍ଞାନକୁ ଅମଳରେ ପରିଣତ କରୁଛୁ" data-en="Turning knowledge into harvests, together with Odisha's farmers">ଓଡ଼ିଶାର ଚାଷୀଙ୍କ ସହ ମିଶି ଜ୍ଞାନକୁ ଅମଳରେ ପରିଣତ କରୁଛୁ</h1>
+                <p class="about-hero-text" data-or="ଆମ କୃଷି ଏକ ଦ୍ୱିଭାଷୀ ଡିଜିଟାଲ୍ କୃଷି ମଞ୍ଚ — ଯାହା ଫସଲ ପରାମର୍ଶ, ପାଣିପାଗ ସୂଚନା, ବଜାର ଦର ଏବଂ ସରକାରୀ ଯୋଜନାର ତଥ୍ୟକୁ ସ୍ଥାନୀୟ ଭାଷାରେ ଏକ ସ୍ଥାନରେ ପହଞ୍ଚାଇବା ପାଇଁ ତିଆରି ହେଉଛି।" data-en="Ama Krushi is a bilingual digital agriculture platform, built to bring crop guidance, weather updates, market prices and government scheme information together in the local language.">ଆମ କୃଷି ଏକ ଦ୍ୱିଭାଷୀ ଡିଜିଟାଲ୍ କୃଷି ମଞ୍ଚ — ଯାହା ଫସଲ ପରାମର୍ଶ, ପାଣିପାଗ ସୂଚନା, ବଜାର ଦର ଏବଂ ସରକାରୀ ଯୋଜନାର ତଥ୍ୟକୁ ସ୍ଥାନୀୟ ଭାଷାରେ ଏକ ସ୍ଥାନରେ ପହଞ୍ଚାଇବା ପାଇଁ ତିଆରି ହେଉଛି।</p>
+
+                <ul class="about-hero-tags">
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"></path><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"></path></svg>
+                        <span data-or="ଓଡ଼ିଆ ଓ ଇଂରାଜୀ" data-en="Odia &amp; English">ଓଡ଼ିଆ ଓ ଇଂରାଜୀ</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <span data-or="ଓଡ଼ିଶା କେନ୍ଦ୍ରିତ" data-en="Odisha focused">ଓଡ଼ିଶା କେନ୍ଦ୍ରିତ</span>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+                        <span data-or="ଚାଷୀ ପ୍ରଥମ" data-en="Farmer first">ଚାଷୀ ପ୍ରଥମ</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 2: Who We Are -->
+        <section class="about-section about-section--white" aria-labelledby="aboutWhoTitle">
+            <div class="container">
+                <div class="about-who-grid">
+                    <div class="about-who-media about-reveal">
+                        <img class="about-who-photo" src="assets/images/about-farmer.jpg" alt="ଧାନ କ୍ଷେତରେ କାମ କରୁଥିବା ଓଡ଼ିଆ ଚାଷୀ | An Odisha farmer working in a paddy field" width="900" height="1008" loading="lazy" decoding="async" />
+                        <span class="about-who-badge">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.35-7-10a7 7 0 0 1 14 0c0 5.65-7 10-7 10Z"></path><circle cx="12" cy="11" r="2.6"></circle></svg>
+                            <span data-or="ଚାଷୀ ପ୍ରଥମ" data-en="Farmer first">ଚାଷୀ ପ୍ରଥମ</span>
+                        </span>
+                    </div>
+
+                    <div class="about-who-copy about-reveal">
+                        <p class="about-kicker" data-or="ଆମେ କିଏ" data-en="Who We Are">ଆମେ କିଏ</p>
+                        <h2 class="about-heading" id="aboutWhoTitle" data-or="ସ୍ଥାନୀୟ ସମସ୍ୟା ପାଇଁ ସ୍ଥାନୀୟ ସମାଧାନ" data-en="Local solutions for local challenges">ସ୍ଥାନୀୟ ସମସ୍ୟା ପାଇଁ ସ୍ଥାନୀୟ ସମାଧାନ</h2>
+                        <p class="about-text" data-or="ଓଡ଼ିଶାର ଅନେକ ଚାଷୀ ଆଜି ସ୍ମାର୍ଟଫୋନ୍ ବ୍ୟବହାର କରୁଛନ୍ତି, ହେଲେ ଆବଶ୍ୟକୀୟ କୃଷି ସୂଚନା ଏବେ ବି ଅନେକ ସ୍ଥାନରେ ବିଛିନ୍ନ ରହିଛି। କିଛି ଇଂରାଜୀରେ, କିଛି କାଗଜପତ୍ରରେ, ଆଉ କିଛି କେବଳ ମୌଖିକ ପରାମର୍ଶ ଭାବେ ରହିଯାଉଛି।" data-en="Many farmers in Odisha use smartphones today, yet the information they need is still scattered. Some of it is in English, some on paper, and some only passed on by word of mouth.">ଓଡ଼ିଶାର ଅନେକ ଚାଷୀ ଆଜି ସ୍ମାର୍ଟଫୋନ୍ ବ୍ୟବହାର କରୁଛନ୍ତି, ହେଲେ ଆବଶ୍ୟକୀୟ କୃଷି ସୂଚନା ଏବେ ବି ଅନେକ ସ୍ଥାନରେ ବିଛିନ୍ନ ରହିଛି। କିଛି ଇଂରାଜୀରେ, କିଛି କାଗଜପତ୍ରରେ, ଆଉ କିଛି କେବଳ ମୌଖିକ ପରାମର୍ଶ ଭାବେ ରହିଯାଉଛି।</p>
+                        <p class="about-text" data-or="ଆମ କୃଷି ସେହି ଅନ୍ତରକୁ ଭରିବାକୁ ଚେଷ୍ଟା କରେ। ଫସଲର ପ୍ରତ୍ୟେକ ପର୍ଯ୍ୟାୟ ପାଇଁ ସରଳ ଓଡ଼ିଆରେ ପରାମର୍ଶ, ପାଣିପାଗ ଉପରେ ନଜର, ମାଣ୍ଡି ଦର ଏବଂ ସରକାରୀ ସହାୟତାର ସୂଚନା — ସବୁ ଏକ ସ୍ଥାନରେ, ଯେପରି ଚାଷୀ ନିଜ ନିଷ୍ପତ୍ତି ସଚେତନ ଭାବେ ନେଇପାରିବେ।" data-en="Ama Krushi tries to close that gap. Guidance for every crop stage in simple Odia, a watch on the weather, mandi prices and government support — all in one place, so farmers can make informed decisions on their own.">ଆମ କୃଷି ସେହି ଅନ୍ତରକୁ ଭରିବାକୁ ଚେଷ୍ଟା କରେ। ଫସଲର ପ୍ରତ୍ୟେକ ପର୍ଯ୍ୟାୟ ପାଇଁ ସରଳ ଓଡ଼ିଆରେ ପରାମର୍ଶ, ପାଣିପାଗ ଉପରେ ନଜର, ମାଣ୍ଡି ଦର ଏବଂ ସରକାରୀ ସହାୟତାର ସୂଚନା — ସବୁ ଏକ ସ୍ଥାନରେ, ଯେପରି ଚାଷୀ ନିଜ ନିଷ୍ପତ୍ତି ସଚେତନ ଭାବେ ନେଇପାରିବେ।</p>
+
+                        <ul class="about-who-points">
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span data-or="ଦ୍ୱିଭାଷୀ ଅନୁଭୂତି" data-en="Bilingual experience">ଦ୍ୱିଭାଷୀ ଅନୁଭୂତି</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span data-or="ମୋବାଇଲ୍-ପ୍ରଥମ ଡିଜାଇନ୍" data-en="Mobile-first design">ମୋବାଇଲ୍-ପ୍ରଥମ ଡିଜାଇନ୍</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span data-or="ଓଡ଼ିଶା କେନ୍ଦ୍ରିତ ବିଷୟବସ୍ତୁ" data-en="Odisha-focused content">ଓଡ଼ିଶା କେନ୍ଦ୍ରିତ ବିଷୟବସ୍ତୁ</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Mission & Vision -->
+        <section class="about-section about-section--cream" aria-labelledby="aboutMvTitle">
+            <div class="container">
+                <div class="about-header-center about-reveal">
+                    <p class="about-kicker" data-or="ଆମର ଦିଗ" data-en="Our Direction">ଆମର ଦିଗ</p>
+                    <h2 class="about-heading" id="aboutMvTitle" data-or="ଲକ୍ଷ୍ୟ ଓ ଦୃଷ୍ଟିକୋଣ" data-en="Mission &amp; Vision">ଲକ୍ଷ୍ୟ ଓ ଦୃଷ୍ଟିକୋଣ</h2>
+                    <p class="about-text" data-or="ଆମେ କେଉଁଆଡ଼େ ଯାଉଛୁ ଏବଂ କାହିଁକି — ଏହା ଆମର ପ୍ରତ୍ୟେକ ନିଷ୍ପତ୍ତିର ଦିଗ ନିର୍ଦ୍ଦେଶ କରେ।" data-en="Where we are going, and why — this shapes the direction of every decision we make.">ଆମେ କେଉଁଆଡ଼େ ଯାଉଛୁ ଏବଂ କାହିଁକି — ଏହା ଆମର ପ୍ରତ୍ୟେକ ନିଷ୍ପତ୍ତିର ଦିଗ ନିର୍ଦ୍ଦେଶ କରେ।</p>
+                </div>
+
+                <div class="about-mv-grid" data-reveal-group>
+                    <article class="about-mv-card about-mv-card--mission about-reveal">
+                        <span class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"></circle></svg>
+                        </span>
+                        <h3 class="about-heading" data-or="ଆମର ଲକ୍ଷ୍ୟ" data-en="Our Mission">ଆମର ଲକ୍ଷ୍ୟ</h3>
+                        <p class="about-text" data-or="ପ୍ରତ୍ୟେକ ଓଡ଼ିଆ ଚାଷୀଙ୍କ ପାଖରେ ବିଶ୍ୱସ୍ତ, ସମୟୋପଯୋଗୀ ଓ ସହଜରେ ବୁଝାଯାଉଥିବା କୃଷି ସୂଚନା ପହଞ୍ଚାଇବା — ଯାହାଫଳରେ ସେ ଅଧିକ ସଚେତନ ନିଷ୍ପତ୍ତି ନେଇ ଫସଲ ଉତ୍ପାଦନ ଓ ପରିବାରର ଆୟ ବଢ଼ାଇପାରିବେ।" data-en="To bring trusted, timely and easy-to-understand farming information to every Odia farmer, so they can make informed decisions and improve both crop output and household income.">ପ୍ରତ୍ୟେକ ଓଡ଼ିଆ ଚାଷୀଙ୍କ ପାଖରେ ବିଶ୍ୱସ୍ତ, ସମୟୋପଯୋଗୀ ଓ ସହଜରେ ବୁଝାଯାଉଥିବା କୃଷି ସୂଚନା ପହଞ୍ଚାଇବା — ଯାହାଫଳରେ ସେ ଅଧିକ ସଚେତନ ନିଷ୍ପତ୍ତି ନେଇ ଫସଲ ଉତ୍ପାଦନ ଓ ପରିବାରର ଆୟ ବଢ଼ାଇପାରିବେ।</p>
+                    </article>
+
+                    <article class="about-mv-card about-mv-card--vision about-reveal">
+                        <span class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </span>
+                        <h3 class="about-heading" data-or="ଆମର ଦୃଷ୍ଟିକୋଣ" data-en="Our Vision">ଆମର ଦୃଷ୍ଟିକୋଣ</h3>
+                        <p class="about-text" data-or="ଏକ ଏପରି ଓଡ଼ିଶା, ଯେଉଁଠି ଭାଷା, ପ୍ରଯୁକ୍ତି କିମ୍ବା ଦୂରତା କୃଷି ଜ୍ଞାନର ପହଞ୍ଚକୁ ରୋକିବ ନାହିଁ — ଏବଂ ପ୍ରତ୍ୟେକ ଗାଁର ଚାଷୀ ସଠିକ୍ ସମୟରେ ସଠିକ୍ ସୂଚନା ପାଇ ନିଜ ଜମିରୁ ସର୍ବାଧିକ ଲାଭ ପାଇପାରିବେ।" data-en="An Odisha where language, technology or distance never stand between a farmer and good agricultural knowledge — and where every village farmer can get the right information at the right time.">ଏକ ଏପରି ଓଡ଼ିଶା, ଯେଉଁଠି ଭାଷା, ପ୍ରଯୁକ୍ତି କିମ୍ବା ଦୂରତା କୃଷି ଜ୍ଞାନର ପହଞ୍ଚକୁ ରୋକିବ ନାହିଁ — ଏବଂ ପ୍ରତ୍ୟେକ ଗାଁର ଚାଷୀ ସଠିକ୍ ସମୟରେ ସଠିକ୍ ସୂଚନା ପାଇ ନିଜ ଜମିରୁ ସର୍ବାଧିକ ଲାଭ ପାଇପାରିବେ।</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: What We Offer -->
+        <section class="about-section about-section--white" aria-labelledby="aboutOfferTitle">
+            <div class="container">
+                <div class="about-header-center about-reveal">
+                    <p class="about-kicker" data-or="ଆମେ ଯାହା ଯୋଗାଇଦେଉଛୁ" data-en="What We Offer">ଆମେ ଯାହା ଯୋଗାଇଦେଉଛୁ</p>
+                    <h2 class="about-heading" id="aboutOfferTitle" data-or="ଚାଷର ପ୍ରତ୍ୟେକ ପର୍ଯ୍ୟାୟ ପାଇଁ ସହାୟକ ସାଧନ" data-en="Support for every stage of farming">ଚାଷର ପ୍ରତ୍ୟେକ ପର୍ଯ୍ୟାୟ ପାଇଁ ସହାୟକ ସାଧନ</h2>
+                    <p class="about-text" data-or="ବିହନ ଚୟନରୁ ଆରମ୍ଭ କରି ଅମଳ ଓ ବିକ୍ରୟ ପର୍ଯ୍ୟନ୍ତ — ଆମ ମଞ୍ଚ ଆବଶ୍ୟକୀୟ ସୂଚନାକୁ ସହଜ କରିବାକୁ ଲକ୍ଷ୍ୟ ରଖେ।" data-en="From choosing seeds through to harvest and sale, the platform aims to make essential information easier to reach.">ବିହନ ଚୟନରୁ ଆରମ୍ଭ କରି ଅମଳ ଓ ବିକ୍ରୟ ପର୍ଯ୍ୟନ୍ତ — ଆମ ମଞ୍ଚ ଆବଶ୍ୟକୀୟ ସୂଚନାକୁ ସହଜ କରିବାକୁ ଲକ୍ଷ୍ୟ ରଖେ।</p>
+                </div>
+
+                <div class="about-offer-grid" data-reveal-group>
+                    <article class="about-offer-card about-reveal">
+                        <span class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c8 0 14-6 14-14"></path><path d="M4 20c0-7 4-11 10-12"></path><path d="M13 5c3 0 5 2 5 5"></path></svg>
+                        </span>
+                        <h3 class="about-offer-title" data-or="ଫସଲ ପରାମର୍ଶ" data-en="Crop Advisory">ଫସଲ ପରାମର୍ଶ</h3>
+                        <p class="about-offer-text" data-or="ଧାନ, ମାଣ୍ଡିଆ, ଡାଲି ଓ ପନିପରିବା ପାଇଁ ଋତୁ ଅନୁସାରେ ବିହନ, ରୋପଣ ଓ ଯତ୍ନ ସମ୍ବନ୍ଧୀୟ ପରାମର୍ଶ।" data-en="Season-wise guidance on seeds, transplanting and care for paddy, millets, pulses and vegetables.">ଧାନ, ମାଣ୍ଡିଆ, ଡାଲି ଓ ପନିପରିବା ପାଇଁ ଋତୁ ଅନୁସାରେ ବିହନ, ରୋପଣ ଓ ଯତ୍ନ ସମ୍ବନ୍ଧୀୟ ପରାମର୍ଶ।</p>
+                    </article>
+
+                    <article class="about-offer-card about-reveal">
+                        <span class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15a4 4 0 1 1 .9-7.9A5.5 5.5 0 0 1 17.6 9 3.5 3.5 0 0 1 18 16H6Z"></path><path d="M8 20l1.2-2M12 20l1.2-2M16 20l1.2-2"></path></svg>
+                        </span>
+                        <h3 class="about-offer-title" data-or="ପାଣିପାଗ ସୂଚନା" data-en="Weather Updates">ପାଣିପାଗ ସୂଚନା</h3>
+                        <p class="about-offer-text" data-or="ବର୍ଷା, ତାପମାତ୍ରା ଓ ସ୍ଥାନୀୟ ପାଣିପାଗର ସୂଚନା, ଯେପରି ସିଞ୍ଚନ ଓ ସ୍ପ୍ରେ କାର୍ଯ୍ୟ ସଠିକ୍ ସମୟରେ ହୋଇପାରିବ।" data-en="Information on rainfall, temperature and local conditions, so irrigation and spraying happen at the right time.">ବର୍ଷା, ତାପମାତ୍ରା ଓ ସ୍ଥାନୀୟ ପାଣିପାଗର ସୂଚନା, ଯେପରି ସିଞ୍ଚନ ଓ ସ୍ପ୍ରେ କାର୍ଯ୍ୟ ସଠିକ୍ ସମୟରେ ହୋଇପାରିବ।</p>
+                    </article>
+
+                    <article class="about-offer-card about-reveal">
+                        <span class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"></path><path d="m4 6 5-2 6 3 5-2"></path></svg>
+                        </span>
+                        <h3 class="about-offer-title" data-or="ମାଣ୍ଡି ଓ ବଜାର ଦର" data-en="Market &amp; Mandi Prices">ମାଣ୍ଡି ଓ ବଜାର ଦର</h3>
+                        <p class="about-offer-text" data-or="ଫସଲର ବଜାର ଦର ଓ ବିକ୍ରୟ ସମ୍ବନ୍ଧୀୟ ସୂଚନା, ଯାହାଫଳରେ ଚାଷୀ ଉଚିତ୍ ମୂଲ୍ୟରେ ବିକ୍ରୟ କରିପାରିବେ।" data-en="Market price and selling information for crops, helping farmers aim for a fair price.">ଫସଲର ବଜାର ଦର ଓ ବିକ୍ରୟ ସମ୍ବନ୍ଧୀୟ ସୂଚନା, ଯାହାଫଳରେ ଚାଷୀ ଉଚିତ୍ ମୂଲ୍ୟରେ ବିକ୍ରୟ କରିପାରିବେ।</p>
+                    </article>
+
+                    <article class="about-offer-card about-reveal">
+                        <span class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18M5 17V9M9 17V9M15 17V9M19 17V9"></path><path d="M4 9h16M7 9V6h10v3"></path></svg>
+                        </span>
+                        <h3 class="about-offer-title" data-or="ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ" data-en="Soil Health">ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ</h3>
+                        <p class="about-offer-text" data-or="ମୃତ୍ତିକା ପରୀକ୍ଷା, ଜୈବିକ ପଦାର୍ଥ ଓ ସନ୍ତୁଳିତ ସାର ବ୍ୟବହାର ଉପରେ ମାର୍ଗଦର୍ଶନ।" data-en="Guidance on soil testing, organic matter and balanced fertiliser use.">ମୃତ୍ତିକା ପରୀକ୍ଷା, ଜୈବିକ ପଦାର୍ଥ ଓ ସନ୍ତୁଳିତ ସାର ବ୍ୟବହାର ଉପରେ ମାର୍ଗଦର୍ଶନ।</p>
+                    </article>
+
+                    <article class="about-offer-card about-reveal">
+                        <span class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a4 4 0 0 1 4 4v3a4 4 0 0 1-8 0v-3a4 4 0 0 1 4-4Z"></path><path d="M12 8V4M9 4l3 1 3-1M8 15h8M6.5 19.5 9 17M17.5 19.5 15 17"></path></svg>
+                        </span>
+                        <h3 class="about-offer-title" data-or="ପୋକ ଓ ରୋଗ ସହାୟତା" data-en="Pest &amp; Disease Help">ପୋକ ଓ ରୋଗ ସହାୟତା</h3>
+                        <p class="about-offer-text" data-or="ଫସଲରେ ଦେଖାଯାଉଥିବା ଲକ୍ଷଣ ଅନୁସାରେ ପୋକ ଓ ରୋଗ ଚିହ୍ନଟ ଓ ପ୍ରତିକାରର ସୂଚନା।" data-en="Information on identifying pests and diseases from visible symptoms, along with treatment guidance.">ଫସଲରେ ଦେଖାଯାଉଥିବା ଲକ୍ଷଣ ଅନୁସାରେ ପୋକ ଓ ରୋଗ ଚିହ୍ନଟ ଓ ପ୍ରତିକାରର ସୂଚନା।</p>
+                    </article>
+
+                    <article class="about-offer-card about-reveal">
+                        <span class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"></path><path d="M9 7h6M9 11h6M9 15h4"></path></svg>
+                        </span>
+                        <h3 class="about-offer-title" data-or="ସରକାରୀ ଯୋଜନା" data-en="Government Schemes">ସରକାରୀ ଯୋଜନା</h3>
+                        <p class="about-offer-text" data-or="ଚାଷୀଙ୍କ ପାଇଁ ଉପଲବ୍ଧ ଯୋଜନା, ସବସିଡି ଓ ଆବେଦନ ପ୍ରକ୍ରିୟାର ସରଳ ସୂଚନା।" data-en="Clear information on schemes, subsidies and application steps available to farmers.">ଚାଷୀଙ୍କ ପାଇଁ ଉପଲବ୍ଧ ଯୋଜନା, ସବସିଡି ଓ ଆବେଦନ ପ୍ରକ୍ରିୟାର ସରଳ ସୂଚନା।</p>
+                    </article>
+
+                    <article class="about-offer-card about-reveal">
+                        <span class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 21h8M12 18v3M7 12l3 3 6-6"></path></svg>
+                        </span>
+                        <h3 class="about-offer-title" data-or="ଚାଷ ତଥ୍ୟ" data-en="Farming Data">ଚାଷ ତଥ୍ୟ</h3>
+                        <p class="about-offer-text" data-or="ଜିଲ୍ଲା, ଫସଲ ଓ ଋତୁ ଅନୁସାରେ କୃଷି ତଥ୍ୟକୁ ଏକ ସ୍ଥାନରେ ଦେଖିବାର ସୁବିଧା।" data-en="A single place to explore agricultural data by district, crop and season.">ଜିଲ୍ଲା, ଫସଲ ଓ ଋତୁ ଅନୁସାରେ କୃଷି ତଥ୍ୟକୁ ଏକ ସ୍ଥାନରେ ଦେଖିବାର ସୁବିଧା।</p>
+                    </article>
+
+                    <article class="about-offer-card about-reveal">
+                        <span class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3V5Z"></path><path d="M8 9h8M8 13h5"></path></svg>
+                        </span>
+                        <h3 class="about-offer-title" data-or="ସମ୍ବାଦ ଓ ମାର୍ଗଦର୍ଶିକା" data-en="News &amp; Guides">ସମ୍ବାଦ ଓ ମାର୍ଗଦର୍ଶିକା</h3>
+                        <p class="about-offer-text" data-or="ସ୍ଥାନୀୟ କୃଷି ସମ୍ବାଦ, ନୂଆ ପଦ୍ଧତି ଓ ଚାଷୀଙ୍କ ଅନୁଭୂତି ଉପରେ ଛୋଟ ପାଠ।" data-en="Short reads on local agriculture news, new practices and farmers' experiences.">ସ୍ଥାନୀୟ କୃଷି ସମ୍ବାଦ, ନୂଆ ପଦ୍ଧତି ଓ ଚାଷୀଙ୍କ ଅନୁଭୂତି ଉପରେ ଛୋଟ ପାଠ।</p>
+                    </article>
+
+                    <article class="about-offer-card about-reveal">
+                        <span class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"></path><path d="M4 13v3a2 2 0 0 0 2 2h1v-5H6a2 2 0 0 0-2 2Zm16 0v3a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2Z"></path><path d="M18 18v1a2 2 0 0 1-2 2h-3"></path></svg>
+                        </span>
+                        <h3 class="about-offer-title" data-or="ବିଶେଷଜ୍ଞ ସହାୟତା" data-en="Expert Support">ବିଶେଷଜ୍ଞ ସହାୟତା</h3>
+                        <p class="about-offer-text" data-or="ପ୍ରଶ୍ନ ପଚାରିବା ଓ କୃଷି ବିଶେଷଜ୍ଞଙ୍କ ମାର୍ଗଦର୍ଶନ ପାଇବା ପାଇଁ ସହଜ ମାଧ୍ୟମ।" data-en="A simple way to ask questions and reach out for guidance from agriculture experts.">ପ୍ରଶ୍ନ ପଚାରିବା ଓ କୃଷି ବିଶେଷଜ୍ଞଙ୍କ ମାର୍ଗଦର୍ଶନ ପାଇବା ପାଇଁ ସହଜ ମାଧ୍ୟମ।</p>
+                    </article>
+                </div>
+
+                <p class="about-offer-note" data-or="ଲକ୍ଷ୍ୟ ରଖନ୍ତୁ: କେତେକ ସେବା ଏବେ ସକ୍ରିୟ ଭାବେ ଉପଲବ୍ଧ ଅଛି, ଆଉ କେତେକ ପର୍ଯ୍ୟାୟକ୍ରମେ ବିକଶିତ ଓ ଉନ୍ମୋଚିତ ହେଉଛି।" data-en="Please note: some services are available today, while others are being developed and released in phases.">ଲକ୍ଷ୍ୟ ରଖନ୍ତୁ: କେତେକ ସେବା ଏବେ ସକ୍ରିୟ ଭାବେ ଉପଲବ୍ଧ ଅଛି, ଆଉ କେତେକ ପର୍ଯ୍ୟାୟକ୍ରମେ ବିକଶିତ ଓ ଉନ୍ମୋଚିତ ହେଉଛି।</p>
+            </div>
+        </section>
+
+        <!-- Section 5: Why Choose Us -->
+        <section class="about-section about-section--cream" aria-labelledby="aboutWhyTitle">
+            <div class="container">
+                <div class="about-why-grid">
+                    <div class="about-why-media about-reveal">
+                        <img class="about-why-photo" src="assets/images/odisha-focus.jpg" alt="ଓଡ଼ିଶାର ଚାଷ ଜମି | Farmland in Odisha" width="800" height="920" loading="lazy" decoding="async" />
+                    </div>
+
+                    <div class="about-why-copy about-reveal">
+                        <p class="about-kicker" data-or="କାହିଁକି ଆମ କୃଷି?" data-en="Why Choose Us">କାହିଁକି ଆମ କୃଷି?</p>
+                        <h2 class="about-heading" id="aboutWhyTitle" data-or="ଯାହା ଆମକୁ ଅଲଗା କରେ" data-en="What sets us apart">ଯାହା ଆମକୁ ଅଲଗା କରେ</h2>
+                        <p class="about-text" data-or="ଆମେ ବଡ଼ ପ୍ରତିଶ୍ରୁତି ଦେଉନାହୁଁ — ଛୋଟ, ସ୍ପଷ୍ଟ ଓ ଉପଯୋଗୀ ପଦକ୍ଷେପ ଉପରେ ଧ୍ୟାନ ଦେଉଛୁ।" data-en="We are not here to make big promises — we focus on small, clear and useful steps.">ଆମେ ବଡ଼ ପ୍ରତିଶ୍ରୁତି ଦେଉନାହୁଁ — ଛୋଟ, ସ୍ପଷ୍ଟ ଓ ଉପଯୋଗୀ ପଦକ୍ଷେପ ଉପରେ ଧ୍ୟାନ ଦେଉଛୁ।</p>
+
+                        <ul class="about-why-list">
+                            <li class="about-why-item">
+                                <span class="about-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h9a4 4 0 0 1 0 8H5"></path><path d="M8 5 5 8l3 3"></path><path d="M19 16h-4"></path></svg>
+                                </span>
+                                <div>
+                                    <h3 data-or="ସ୍ଥାନୀୟ ଭାଷା ପ୍ରଥମେ" data-en="Local language first">ସ୍ଥାନୀୟ ଭାଷା ପ୍ରଥମେ</h3>
+                                    <p data-or="ସବୁ ବିଷୟବସ୍ତୁ ଓଡ଼ିଆରେ, ଆବଶ୍ୟକ ହେଲେ ଇଂରାଜୀରେ — ଯିଏ ଯେଉଁ ଭାଷାରେ ସହଜ ଅନୁଭବ କରନ୍ତି, ସେ ସେହି ଭାଷାରେ ପଢ଼ିପାରିବେ।" data-en="Everything in Odia, with English when needed — so readers can use whichever language feels easier.">ସବୁ ବିଷୟବସ୍ତୁ ଓଡ଼ିଆରେ, ଆବଶ୍ୟକ ହେଲେ ଇଂରାଜୀରେ — ଯିଏ ଯେଉଁ ଭାଷାରେ ସହଜ ଅନୁଭବ କରନ୍ତି, ସେ ସେହି ଭାଷାରେ ପଢ଼ିପାରିବେ।</p>
+                                </div>
+                            </li>
+
+                            <li class="about-why-item">
+                                <span class="about-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                </span>
+                                <div>
+                                    <h3 data-or="ଓଡ଼ିଶା ପାଇଁ ତିଆରି" data-en="Built for Odisha">ଓଡ଼ିଶା ପାଇଁ ତିଆରି</h3>
+                                    <p data-or="ଆମର ଉଦାହରଣ, ଫସଲ ଓ ଋତୁ ସ୍ଥାନୀୟ ପରିସ୍ଥିତିକୁ ଧ୍ୟାନରେ ରଖି ବଛାଯାଇଛି।" data-en="Our examples, crops and seasons are chosen with local conditions in mind.">ଆମର ଉଦାହରଣ, ଫସଲ ଓ ଋତୁ ସ୍ଥାନୀୟ ପରିସ୍ଥିତିକୁ ଧ୍ୟାନରେ ରଖି ବଛାଯାଇଛି।</p>
+                                </div>
+                            </li>
+
+                            <li class="about-why-item">
+                                <span class="about-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+                                </span>
+                                <div>
+                                    <h3 data-or="ଏକ ସ୍ଥାନରେ ଅନେକ ଉତ୍ତର" data-en="One place, many answers">ଏକ ସ୍ଥାନରେ ଅନେକ ଉତ୍ତର</h3>
+                                    <p data-or="ପାଣିପାଗ, ବଜାର ଦର, ଯୋଜନା ଓ ପରାମର୍ଶ — ଅନେକ ୱେବସାଇଟ୍ ଖୋଜିବାର ଆବଶ୍ୟକତା କମ୍ କରିବାକୁ ଚେଷ୍ଟା।" data-en="Weather, market prices, schemes and guidance — an attempt to reduce the need to search many different websites.">ପାଣିପାଗ, ବଜାର ଦର, ଯୋଜନା ଓ ପରାମର୍ଶ — ଅନେକ ୱେବସାଇଟ୍ ଖୋଜିବାର ଆବଶ୍ୟକତା କମ୍ କରିବାକୁ ଚେଷ୍ଟା।</p>
+                                </div>
+                            </li>
+
+                            <li class="about-why-item">
+                                <span class="about-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+                                </span>
+                                <div>
+                                    <h3 data-or="ସରଳ ଓ ପ୍ରାୟୋଗିକ" data-en="Simple and practical">ସରଳ ଓ ପ୍ରାୟୋଗିକ</h3>
+                                    <p data-or="କଠିନ ପାରିଭାଷିକ ଭାଷା ବଦଳେ, ପାଦ-ପାଦ କାର୍ଯ୍ୟକାରୀ ପରାମର୍ଶ ଉପରେ ଗୁରୁତ୍ୱ।" data-en="Instead of heavy jargon, the emphasis is on practical, step-by-step advice.">କଠିନ ପାରିଭାଷିକ ଭାଷା ବଦଳେ, ପାଦ-ପାଦ କାର୍ଯ୍ୟକାରୀ ପରାମର୍ଶ ଉପରେ ଗୁରୁତ୍ୱ।</p>
+                                </div>
+                            </li>
+
+                            <li class="about-why-item">
+                                <span class="about-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.6 3.4 8.1 8 9 4.6-.9 8-4.4 8-9V6l-8-3Z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+                                </span>
+                                <div>
+                                    <h3 data-or="ସ୍ୱଚ୍ଛ ଓ ସତ୍ୟନିଷ୍ଠ" data-en="Transparent and honest">ସ୍ୱଚ୍ଛ ଓ ସତ୍ୟନିଷ୍ଠ</h3>
+                                    <p data-or="ଆମେ ଯାହା ଜାଣୁ ତାହା ସ୍ପଷ୍ଟ କରୁ; ଯେଉଁ ତଥ୍ୟ ଅସମ୍ପୂର୍ଣ୍ଣ କିମ୍ବା ଅପେକ୍ଷାରତ, ସେଥିବିଷୟରେ ମଧ୍ୟ ଖୋଲାଖୋଲି କହୁ।" data-en="We are clear about what we know, and equally clear when information is incomplete or still being prepared.">ଆମେ ଯାହା ଜାଣୁ ତାହା ସ୍ପଷ୍ଟ କରୁ; ଯେଉଁ ତଥ୍ୟ ଅସମ୍ପୂର୍ଣ୍ଣ କିମ୍ବା ଅପେକ୍ଷାରତ, ସେଥିବିଷୟରେ ମଧ୍ୟ ଖୋଲାଖୋଲି କହୁ।</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Core Values -->
+        <section class="about-section about-section--white about-values-section" aria-labelledby="aboutValuesTitle">
+            <div class="container">
+                <div class="about-header-center about-reveal">
+                    <p class="about-kicker" data-or="ଆମର ମୂଲ୍ୟବୋଧ" data-en="Our Core Values">ଆମର ମୂଲ୍ୟବୋଧ</p>
+                    <h2 class="about-heading" id="aboutValuesTitle" data-or="ଯେଉଁ ନୀତି ଆମକୁ ଚଳାଏ" data-en="The principles that guide us">ଯେଉଁ ନୀତି ଆମକୁ ଚଳାଏ</h2>
+                </div>
+
+                <div class="about-values-grid" data-reveal-group>
+                    <article class="about-value-card about-reveal">
+                        <span class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+                        </span>
+                        <h3 class="about-value-title" data-or="ଚାଷୀ ପ୍ରଥମ" data-en="Farmer First">ଚାଷୀ ପ୍ରଥମ</h3>
+                        <p class="about-value-text" data-or="ପ୍ରତ୍ୟେକ ନିଷ୍ପତ୍ତି ପଛରେ ଗୋଟିଏ ପ୍ରଶ୍ନ — ଏହା ଚାଷୀଙ୍କ ପାଇଁ ପ୍ରକୃତରେ ଉପଯୋଗୀ କି?" data-en="Behind every decision sits one question — is this genuinely useful for a farmer?">ପ୍ରତ୍ୟେକ ନିଷ୍ପତ୍ତି ପଛରେ ଗୋଟିଏ ପ୍ରଶ୍ନ — ଏହା ଚାଷୀଙ୍କ ପାଇଁ ପ୍ରକୃତରେ ଉପଯୋଗୀ କି?</p>
+                    </article>
+
+                    <article class="about-value-card about-reveal">
+                        <span class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.6 3.4 8.1 8 9 4.6-.9 8-4.4 8-9V6l-8-3Z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+                        </span>
+                        <h3 class="about-value-title" data-or="ବିଶ୍ୱାସ ଓ ସ୍ୱଚ୍ଛତା" data-en="Trust &amp; Transparency">ବିଶ୍ୱାସ ଓ ସ୍ୱଚ୍ଛତା</h3>
+                        <p class="about-value-text" data-or="ଆମର ଉତ୍ସ, ସୀମା ଓ ଅପଡେଟ୍ ସମୟ ସ୍ପଷ୍ଟ ରଖୁ, ଯେପରି ଆପଣ ସୂଚନା ଉପରେ ଭରସା କରିପାରିବେ।" data-en="We keep sources, limits and update timing clear, so the information can be trusted.">ଆମର ଉତ୍ସ, ସୀମା ଓ ଅପଡେଟ୍ ସମୟ ସ୍ପଷ୍ଟ ରଖୁ, ଯେପରି ଆପଣ ସୂଚନା ଉପରେ ଭରସା କରିପାରିବେ।</p>
+                    </article>
+
+                    <article class="about-value-card about-reveal">
+                        <span class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8a5 5 0 0 0-10 0c0 2 1 3 1 5H9a2 2 0 0 0-2 2v3h10v-3a2 2 0 0 0-2-2h-1c0-2 1-3 1-5Z"></path><path d="M7 12H5M19 12h-2M12 21v-3"></path></svg>
+                        </span>
+                        <h3 class="about-value-title" data-or="ସ୍ଥାନୀୟ ଜ୍ଞାନର ସମ୍ମାନ" data-en="Respect for Local Knowledge">ସ୍ଥାନୀୟ ଜ୍ଞାନର ସମ୍ମାନ</h3>
+                        <p class="about-value-text" data-or="ଚାଷୀଙ୍କ ଅନୁଭୂତି ଓ ପରମ୍ପରା ଆମ ପାଇଁ ମୂଲ୍ୟବାନ ଉତ୍ସ — ଆମେ ତାହାକୁ ଆଧୁନିକ ତଥ୍ୟ ସହ ଯୋଡ଼ୁ।" data-en="Farmers' experience and tradition are valuable sources for us — we connect them with modern data.">ଚାଷୀଙ୍କ ଅନୁଭୂତି ଓ ପରମ୍ପରା ଆମ ପାଇଁ ମୂଲ୍ୟବାନ ଉତ୍ସ — ଆମେ ତାହାକୁ ଆଧୁନିକ ତଥ୍ୟ ସହ ଯୋଡ଼ୁ।</p>
+                    </article>
+
+                    <article class="about-value-card about-reveal">
+                        <span class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18"></path><path d="M6 17V9M12 17V5M18 17v-6"></path><circle cx="6" cy="20" r="1.4"></circle><circle cx="12" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg>
+                        </span>
+                        <h3 class="about-value-title" data-or="ପ୍ରାୟୋଗିକ ପ୍ରଭାବ" data-en="Practical Impact">ପ୍ରାୟୋଗିକ ପ୍ରଭାବ</h3>
+                        <p class="about-value-text" data-or="ଆମର ସଫଳତା ମାପ ହେଉଛି ଚାଷୀଙ୍କ ଜମିରେ ଦେଖାଯାଉଥିବା ଛୋଟ ଉନ୍ନତି, କେବଳ ପୃଷ୍ଠା ସଂଖ୍ୟା ନୁହେଁ।" data-en="Our success is measured by small improvements on farmers' land, not by page views alone.">ଆମର ସଫଳତା ମାପ ହେଉଛି ଚାଷୀଙ୍କ ଜମିରେ ଦେଖାଯାଉଥିବା ଛୋଟ ଉନ୍ନତି, କେବଳ ପୃଷ୍ଠା ସଂଖ୍ୟା ନୁହେଁ।</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Team -->
+        <section class="about-section about-section--cream" aria-labelledby="aboutTeamTitle">
+            <div class="container">
+                <div class="about-header-center about-reveal">
+                    <p class="about-kicker" data-or="ଆମ ଟିମ୍" data-en="Our Team">ଆମ ଟିମ୍</p>
+                    <h2 class="about-heading" id="aboutTeamTitle" data-or="ମଞ୍ଚ ପଛରେ ଥିବା ଲୋକ" data-en="The people behind the platform">ମଞ୍ଚ ପଛରେ ଥିବା ଲୋକ</h2>
+                    <p class="about-text" data-or="ଆମର ଟିମ୍ ଛୋଟ, କିନ୍ତୁ ଲକ୍ଷ୍ୟ ସ୍ପଷ୍ଟ — ଓଡ଼ିଶାର ଚାଷୀଙ୍କ ପାଇଁ ଏକ ସରଳ ଓ ବିଶ୍ୱସ୍ତ ଡିଜିଟାଲ୍ ସହାୟକ ତିଆରି କରିବା।" data-en="Our team is small, but the goal is clear — building a simple, trustworthy digital companion for Odisha's farmers.">ଆମର ଟିମ୍ ଛୋଟ, କିନ୍ତୁ ଲକ୍ଷ୍ୟ ସ୍ପଷ୍ଟ — ଓଡ଼ିଶାର ଚାଷୀଙ୍କ ପାଇଁ ଏକ ସରଳ ଓ ବିଶ୍ୱସ୍ତ ଡିଜିଟାଲ୍ ସହାୟକ ତିଆରି କରିବା।</p>
+                </div>
+
+                <div class="about-team-grid" data-reveal-group>
+                    <article class="about-team-card about-reveal">
+                        <span class="about-team-avatar" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.4" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg>
+                        </span>
+                        <h3 class="about-team-name">Sumit Padhi</h3>
+                        <p class="about-team-role" data-or="ଲିଡ୍ ଡେଭଲପର୍" data-en="Lead Developer">ଲିଡ୍ ଡେଭଲପର୍</p>
+                    </article>
+
+                    <article class="about-team-card about-reveal">
+                        <span class="about-team-avatar" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.4" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg>
+                        </span>
+                        <h3 class="about-team-name">Alazizur Rehman Khan</h3>
+                        <p class="about-team-role" data-or="ଡେଭଲପର୍" data-en="Developer">ଡେଭଲପର୍</p>
+                    </article>
+
+                    <article class="about-team-card about-reveal">
+                        <span class="about-team-avatar" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.4" r="4"></circle><path d="M4.5 21a7.5 7.5 0 0 1 15 0"></path></svg>
+                        </span>
+                        <h3 class="about-team-name">Sumit Kumar Panda</h3>
+                        <p class="about-team-role" data-or="ମେଣ୍ଟର୍" data-en="Mentor">ମେଣ୍ଟର୍</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Final CTA -->
+        <section class="about-cta" aria-labelledby="aboutCtaTitle">
+            <svg class="about-cta-deco about-cta-deco--left" data-parallax="0.04" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 48C18 28 30 14 48 14c0 18-14 34-30 34Z"></path>
+                <path d="M16 50c8-10 18-20 30-30"></path>
+            </svg>
+            <svg class="about-cta-deco about-cta-deco--right" data-parallax="-0.04" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M32 10c7 0 12 9 12 22s-5 20-12 20-12-7-12-20 5-22 12-22Z"></path>
+                <path d="M22 36c-6 4-10 12-8 18 8 0 14-4 18-10"></path>
+                <path d="M42 36c6 4 10 12 8 18-8 0-14-4-18-10"></path>
+            </svg>
+
+            <div class="about-cta-inner about-reveal">
+                <p class="about-kicker about-kicker--light" data-or="ଆମ ସହ ଯୋଡ଼ନ୍ତୁ" data-en="Join Us">ଆମ ସହ ଯୋଡ଼ନ୍ତୁ</p>
+                <h2 class="about-cta-title" id="aboutCtaTitle" data-or="ଆମର ଯାତ୍ରାର ଅଂଶ ହୁଅନ୍ତୁ" data-en="Be part of the journey">ଆମର ଯାତ୍ରାର ଅଂଶ ହୁଅନ୍ତୁ</h2>
+                <p class="about-cta-text" data-or="ଚାଷୀ, ଛାତ୍ର, ଗବେଷକ କିମ୍ବା ସହଯୋଗୀ ସଂସ୍ଥା — ଯଦି ଆପଣ ଓଡ଼ିଶାର କୃଷି ପାଇଁ କିଛି ଗଢ଼ିବାକୁ ଚାହାନ୍ତି, ଆମେ ଆପଣଙ୍କୁ ସ୍ୱାଗତ କରୁ।" data-en="Farmer, student, researcher or partner organisation — if you want to build something for Odisha's agriculture, you are welcome.">ଚାଷୀ, ଛାତ୍ର, ଗବେଷକ କିମ୍ବା ସହଯୋଗୀ ସଂସ୍ଥା — ଯଦି ଆପଣ ଓଡ଼ିଶାର କୃଷି ପାଇଁ କିଛି ଗଢ଼ିବାକୁ ଚାହାନ୍ତି, ଆମେ ଆପଣଙ୍କୁ ସ୍ୱାଗତ କରୁ।</p>
+                <a class="about-cta-btn" href="features.html">
+                    <span data-or="ଆମ ସେବା ଦେଖନ୍ତୁ" data-en="Explore our tools">ଆମ ସେବା ଦେଖନ୍ତୁ</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg>
+                </a>
+            </div>
+        </section>
+
+    </main>
 
     <!-- Section 7: Footer -->
     <!-- ==========================================
@@ -292,7 +667,7 @@
         <svg class="footer-botanical footer-botanical-right" viewBox="0 0 180 180" aria-hidden="true"><path d="M162 16C128 90 86 133 14 164M133 48c16 25 13 53-12 68-8-28-1-52 12-68ZM97 86c3 28-12 49-40 57-1-28 13-48 40-57ZM69 119c-4 24-22 38-45 39 3-22 19-37 45-39Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
         <div class="container footer-grid">
             <div class="footer-col footer-brand-col">
-                <a class="footer-brand-lockup" href="home.html" aria-label="Ama Krushi Home"><img src="assets/images/logo.png" alt="ଆମ କୃଷି | Ama Krushi" class="footer-logo" id="footerLogo"><strong data-or="ଆମ କୃଷି" data-en="Ama Krushi">ଆମ କୃଷି</strong></a>
+                <a class="footer-brand-lockup" href="home.html" aria-label="ଆମ କୃଷି — Ama Krushi"><img src="assets/images/logo.png" alt="ଆମ କୃଷି | Ama Krushi" class="footer-logo" id="footerLogo"><strong data-or="ଆମ କୃଷି" data-en="Ama Krushi">ଆମ କୃଷି</strong></a>
                 <p class="footer-intro" data-or="ଚାଷୀଙ୍କ ପାଇଁ ସ୍ଥାନୀୟ ଭାଷାରେ ବିଶ୍ୱସ୍ତ କୃଷି ଜ୍ଞାନ, ତଥ୍ୟ ଏବଂ ଡିଜିଟାଲ୍ ସହାୟତା।" data-en="Trusted agricultural knowledge, data, and digital support in the local language for Odisha's farmers.">ଚାଷୀଙ୍କ ପାଇଁ ସ୍ଥାନୀୟ ଭାଷାରେ ବିଶ୍ୱସ୍ତ କୃଷି ଜ୍ଞାନ, ତଥ୍ୟ ଏବଂ ଡିଜିଟାଲ୍ ସହାୟତା।</p>
                 <form class="footer-subscribe" action="#footer" aria-label="Newsletter subscription">
                     <input type="email" placeholder="ଆପଣଙ୍କ ଇମେଲ୍ ଲେଖନ୍ତୁ" data-or-placeholder="ଆପଣଙ୍କ ଇମେଲ୍ ଲେଖନ୍ତୁ" data-en-placeholder="Enter your email" aria-label="Enter your email">
@@ -364,6 +739,7 @@
     </footer>
 
     <script src="home.js"></script>
+    <script src="about.js"></script>
 </body>
 </html>
 

@@ -1,0 +1,1102 @@
+/* ==========================================
+   ABOUT US PAGE
+   Scoped under body.about-page so nothing
+   here can leak into the other pages.
+   Builds on the design tokens in home.css.
+========================================== */
+
+.about-page {
+    --about-radius: 28px;
+    --about-radius-sm: 20px;
+    --about-orange: #d9772b;
+    --about-cream-soft: #f8f2e6;
+    --about-line: rgba(26, 36, 24, 0.10);
+    --about-shadow-sm: 0 10px 26px rgba(26, 36, 24, 0.07);
+    --about-shadow-md: 0 20px 48px rgba(26, 36, 24, 0.10);
+    --about-header-clear: calc(var(--header-tab-height) + 72px);
+}
+
+.about-page .about-main {
+    position: relative;
+    z-index: 1;
+}
+
+/* Navbar contrast fix.
+   The shared header is transparent and overlays the first 92px of <main>,
+   with cream-coloured nav links meant to sit on the dark home hero.
+   Inner pages previously had a cream background behind it, so the links
+   vanished. This scoped scrim keeps the shared markup untouched while
+   guaranteeing contrast above whatever hero image is used. */
+.about-page .about-main::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(var(--header-tab-height) + 4px);
+    z-index: 2;
+    background: linear-gradient(180deg, rgba(9, 32, 11, 0.52) 0%, rgba(9, 32, 11, 0.22) 62%, transparent 100%);
+    pointer-events: none;
+}
+
+@media (max-width: 992px) {
+    /* Mobile/tablet header is a solid cream bar with a hamburger,
+       so the scrim is neither needed nor visible. */
+    .about-page .about-main::before {
+        display: none;
+    }
+}
+
+/* Shared header/footer contrast nudges.
+   The shared chrome is tuned for the homepage; on the About page these
+   two spots fell just below WCAG AA. Scoped to .about-page so no other
+   page changes, and the hue stays the same. */
+.about-page .brand-name {
+    color: #247212 !important; /* home.css sets this with !important */
+}
+
+.about-page .footer-intro,
+.about-page .footer-contact-item small {
+    color: rgba(26, 36, 24, 0.82);
+}
+
+.about-page .about-main p,
+.about-page .about-main li {
+    line-height: 1.8;
+}
+
+.about-page .about-section {
+    position: relative;
+    padding-block: clamp(60px, 7vw, 104px);
+}
+
+.about-page .about-section--white {
+    background: rgba(255, 255, 255, 0.74);
+}
+
+.about-page .about-section--cream {
+    background: rgba(248, 242, 230, 0.84);
+}
+
+/* ---------- Shared typography ---------- */
+
+.about-page .about-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(41, 125, 25, 0.10);
+    border: 1px solid rgba(41, 125, 25, 0.18);
+    color: var(--green-deep);
+    font-size: 0.86rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+    margin-bottom: 14px;
+}
+
+.about-page .about-kicker::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--about-orange);
+    flex-shrink: 0;
+}
+
+.about-page .about-kicker--light {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #ffffff;
+}
+
+.about-page .about-heading {
+    color: var(--ink);
+    font-size: clamp(1.8rem, 3.2vw, 2.75rem);
+    font-weight: 800;
+    line-height: 1.36;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+}
+
+.about-page .about-text {
+    color: var(--ink);
+    font-size: 1.02rem;
+    line-height: 1.8;
+    opacity: 0.88;
+    margin-bottom: 16px;
+}
+
+.about-page .about-text:last-child {
+    margin-bottom: 0;
+}
+
+.about-page .about-header-center {
+    max-width: 760px;
+    margin: 0 auto clamp(38px, 5vw, 56px);
+    text-align: center;
+}
+
+/* ---------- Icon badge ---------- */
+
+.about-page .about-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: rgba(41, 125, 25, 0.10);
+    color: var(--green-primary);
+    flex-shrink: 0;
+    transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.about-page .about-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+/* ==========================================
+   SECTION 1 — HERO
+========================================== */
+
+.about-page .about-hero {
+    position: relative;
+    z-index: 1;
+    width: calc(100% - 94px);
+    max-width: 1380px;
+    min-height: clamp(500px, 64vh, 640px);
+    margin: 0 auto clamp(40px, 5vw, 60px);
+    padding: var(--about-header-clear) 24px clamp(56px, 6vw, 84px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 34px;
+    text-align: center;
+    color: #ffffff;
+    background: #123f16 url("assets/images/hero-paddy.jpg") center / cover no-repeat;
+    isolation: isolate;
+}
+
+.about-page .about-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        linear-gradient(180deg, rgba(9, 34, 12, 0.80) 0%, rgba(13, 48, 16, 0.58) 45%, rgba(21, 68, 15, 0.80) 100%);
+    pointer-events: none;
+}
+
+.about-page .about-hero-inner {
+    position: relative;
+    z-index: 3;
+    max-width: 860px;
+    margin: 0 auto;
+    animation: aboutHeroRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.about-page .about-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 16px;
+    margin-bottom: 22px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    color: rgba(255, 255, 255, 0.94);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.about-page .about-breadcrumb a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.about-page .about-breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.about-page .about-breadcrumb .about-breadcrumb-sep {
+    opacity: 0.65;
+}
+
+.about-page .about-hero-title {
+    margin: 0 0 18px;
+    color: #ffffff;
+    font-size: clamp(2.35rem, 5vw, 4.15rem);
+    font-weight: 800;
+    line-height: 1.32;
+    letter-spacing: -0.02em;
+    text-shadow: 0 6px 30px rgba(0, 0, 0, 0.28);
+}
+
+.about-page .about-hero-text {
+    max-width: 740px;
+    margin: 0 auto;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: clamp(1rem, 1.4vw, 1.16rem);
+    font-weight: 500;
+    line-height: 1.9;
+}
+
+.about-page .about-hero-tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 26px 0 0;
+    padding: 0;
+}
+
+.about-page .about-hero-tags li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 0.86rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.about-page .about-hero-tags svg {
+    width: 15px;
+    height: 15px;
+    color: var(--wheat-gold);
+    flex-shrink: 0;
+}
+
+.about-page .about-hero-deco {
+    position: absolute;
+    z-index: 2;
+    color: rgba(255, 255, 255, 0.36);
+    pointer-events: none;
+}
+
+.about-page .about-hero-deco--left {
+    width: clamp(86px, 11vw, 140px);
+    left: clamp(14px, 3vw, 48px);
+    bottom: clamp(16px, 3vw, 44px);
+}
+
+.about-page .about-hero-deco--right {
+    width: clamp(92px, 12vw, 154px);
+    right: clamp(14px, 3vw, 48px);
+    bottom: clamp(14px, 3vw, 40px);
+    color: rgba(246, 189, 0, 0.42);
+}
+
+@keyframes aboutHeroRise {
+    from {
+        opacity: 0;
+        transform: translateY(26px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   SECTION 2 — WHO WE ARE
+========================================== */
+
+.about-page .about-who-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: clamp(34px, 5vw, 76px);
+}
+
+.about-page .about-who-media {
+    position: relative;
+}
+
+.about-page .about-who-media::before {
+    content: "";
+    position: absolute;
+    inset: auto -18px -18px auto;
+    width: 62%;
+    height: 62%;
+    border-radius: 26px;
+    background: linear-gradient(135deg, rgba(246, 189, 0, 0.22), rgba(41, 125, 25, 0.14));
+    z-index: 0;
+}
+
+.about-page .about-who-photo {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 5 / 5.6;
+    object-fit: cover;
+    border-radius: var(--about-radius);
+    box-shadow: var(--about-shadow-md);
+}
+
+.about-page .about-who-badge {
+    position: absolute;
+    z-index: 2;
+    left: clamp(14px, 2.5vw, 24px);
+    bottom: clamp(14px, 2.5vw, 24px);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--green-deep);
+    font-size: 0.9rem;
+    font-weight: 800;
+    box-shadow: var(--about-shadow-sm);
+}
+
+.about-page .about-who-badge svg {
+    width: 18px;
+    height: 18px;
+    color: var(--about-orange);
+}
+
+.about-page .about-who-copy .about-text {
+    font-size: 1.03rem;
+}
+
+.about-page .about-who-points {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+}
+
+.about-page .about-who-points li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid var(--about-line);
+    color: var(--green-deep);
+    font-size: 0.88rem;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(26, 36, 24, 0.04);
+}
+
+.about-page .about-who-points svg {
+    width: 15px;
+    height: 15px;
+    color: var(--about-orange);
+}
+
+/* ==========================================
+   SECTION 3 — MISSION & VISION
+========================================== */
+
+.about-page .about-mv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(22px, 3vw, 36px);
+}
+
+.about-page .about-mv-card {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(28px, 3.6vw, 46px);
+    border-radius: var(--about-radius);
+    border: 1px solid var(--about-line);
+    background: #ffffff;
+    box-shadow: var(--about-shadow-sm);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+}
+
+.about-page .about-mv-card::after {
+    content: "";
+    position: absolute;
+    right: -48px;
+    bottom: -58px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(41, 125, 25, 0.06);
+    pointer-events: none;
+}
+
+.about-page .about-mv-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--about-shadow-md);
+    border-color: rgba(41, 125, 25, 0.26);
+}
+
+.about-page .about-mv-card--mission {
+    background: linear-gradient(160deg, #ffffff 0%, rgba(246, 189, 0, 0.10) 100%);
+}
+
+.about-page .about-mv-card--vision {
+    background: linear-gradient(160deg, var(--green-deep) 0%, #123f16 100%);
+    border-color: rgba(255, 255, 255, 0.12);
+    color: var(--cream);
+}
+
+.about-page .about-mv-card--vision::after {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.about-page .about-mv-card--vision .about-icon {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--wheat-gold);
+}
+
+.about-page .about-mv-card--vision .about-heading,
+.about-page .about-mv-card--vision .about-text {
+    color: var(--cream);
+}
+
+.about-page .about-mv-card--vision .about-text {
+    opacity: 0.9;
+}
+
+.about-page .about-mv-card .about-icon {
+    margin-bottom: 22px;
+}
+
+.about-page .about-mv-card:hover .about-icon {
+    transform: translateY(-3px) scale(1.04);
+}
+
+/* ==========================================
+   SECTION 4 — WHAT WE OFFER
+========================================== */
+
+.about-page .about-offer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 24px);
+}
+
+.about-page .about-offer-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: clamp(22px, 2.4vw, 30px);
+    border-radius: var(--about-radius-sm);
+    border: 1px solid var(--about-line);
+    background: #ffffff;
+    box-shadow: 0 6px 18px rgba(26, 36, 24, 0.05);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.about-page .about-offer-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 22px;
+    right: 22px;
+    height: 3px;
+    border-radius: 0 0 999px 999px;
+    background: linear-gradient(90deg, var(--green-primary), var(--wheat-gold));
+    opacity: 0;
+    transform: scaleX(0.4);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.about-page .about-offer-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(41, 125, 25, 0.22);
+    box-shadow: var(--about-shadow-md);
+}
+
+.about-page .about-offer-card:hover::before {
+    opacity: 1;
+    transform: scaleX(1);
+}
+
+.about-page .about-offer-card:hover .about-icon {
+    transform: translateY(-3px);
+    background: var(--green-primary);
+    color: #ffffff;
+}
+
+.about-page .about-offer-title {
+    color: var(--ink);
+    font-size: 1.08rem;
+    font-weight: 800;
+    line-height: 1.45;
+    margin: 0;
+}
+
+.about-page .about-offer-text {
+    color: var(--ink);
+    font-size: 0.94rem;
+    line-height: 1.7;
+    opacity: 0.82;
+    margin: 0;
+}
+
+.about-page .about-offer-note {
+    max-width: 760px;
+    margin: 30px auto 0;
+    padding: 14px 20px;
+    border-radius: 14px;
+    border: 1px dashed rgba(41, 125, 25, 0.3);
+    background: rgba(41, 125, 25, 0.045);
+    color: var(--ink);
+    font-size: 0.88rem;
+    line-height: 1.65;
+    text-align: center;
+    opacity: 0.85;
+}
+
+/* ==========================================
+   SECTION 5 — WHY CHOOSE US
+========================================== */
+
+.about-page .about-why-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: clamp(34px, 5vw, 72px);
+}
+
+.about-page .about-why-media {
+    position: relative;
+}
+
+.about-page .about-why-media::before {
+    content: "";
+    position: absolute;
+    inset: -16px -16px auto auto;
+    width: 58%;
+    height: 58%;
+    border-radius: 28px;
+    border: 2px solid rgba(246, 189, 0, 0.38);
+    z-index: 0;
+}
+
+.about-page .about-why-photo {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 4 / 4.6;
+    object-fit: cover;
+    border-radius: var(--about-radius);
+    box-shadow: var(--about-shadow-md);
+}
+
+.about-page .about-why-list {
+    list-style: none;
+    display: grid;
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.about-page .about-why-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid var(--about-line);
+    box-shadow: 0 4px 14px rgba(26, 36, 24, 0.04);
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.about-page .about-why-item:hover {
+    transform: translateX(4px);
+    box-shadow: var(--about-shadow-sm);
+}
+
+.about-page .about-why-item .about-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(246, 189, 0, 0.16);
+    color: var(--soil-brown);
+}
+
+.about-page .about-why-item .about-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.about-page .about-why-item h3 {
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 4px;
+}
+
+.about-page .about-why-item p {
+    color: var(--ink);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    opacity: 0.8;
+    margin: 0;
+}
+
+/* ==========================================
+   SECTION 6 — CORE VALUES
+========================================== */
+
+.about-page .about-values-section {
+    overflow: hidden;
+}
+
+.about-page .about-values-section::before {
+    content: "";
+    position: absolute;
+    top: -120px;
+    left: -120px;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(246, 189, 0, 0.14), transparent 70%);
+    pointer-events: none;
+}
+
+.about-page .about-values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(14px, 1.8vw, 22px);
+}
+
+.about-page .about-value-card {
+    position: relative;
+    z-index: 1;
+    padding: clamp(22px, 2.4vw, 30px);
+    border-radius: var(--about-radius-sm);
+    border: 1px solid rgba(41, 125, 25, 0.12);
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow: 0 6px 18px rgba(26, 36, 24, 0.05);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.about-page .about-value-card:hover {
+    transform: translateY(-6px);
+    background: #ffffff;
+    box-shadow: var(--about-shadow-md);
+}
+
+.about-page .about-value-card .about-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+    background: rgba(41, 125, 25, 0.10);
+    color: var(--green-primary);
+}
+
+.about-page .about-value-card:nth-child(even) .about-icon {
+    background: rgba(246, 189, 0, 0.18);
+    color: var(--soil-brown);
+}
+
+.about-page .about-value-card:hover .about-icon {
+    transform: scale(1.06) rotate(-3deg);
+}
+
+.about-page .about-value-title {
+    color: var(--ink);
+    font-size: 1.02rem;
+    font-weight: 800;
+    line-height: 1.4;
+    margin: 0 0 8px;
+}
+
+.about-page .about-value-text {
+    color: var(--ink);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    opacity: 0.8;
+    margin: 0;
+}
+
+/* ==========================================
+   SECTION 7 — TEAM
+========================================== */
+
+.about-page .about-team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 2.6vw, 30px);
+}
+
+.about-page .about-team-card {
+    position: relative;
+    padding: clamp(26px, 3vw, 36px) clamp(20px, 2.4vw, 30px);
+    border-radius: var(--about-radius);
+    border: 1px solid var(--about-line);
+    background: #ffffff;
+    box-shadow: var(--about-shadow-sm);
+    text-align: center;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.about-page .about-team-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(41, 125, 25, 0.22);
+    box-shadow: var(--about-shadow-md);
+}
+
+.about-page .about-team-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 118px;
+    height: 118px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.85), transparent 58%),
+        linear-gradient(140deg, rgba(41, 125, 25, 0.16), rgba(246, 189, 0, 0.24));
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 0 1px rgba(41, 125, 25, 0.14), 0 14px 26px rgba(26, 36, 24, 0.10);
+    color: var(--green-deep);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.about-page .about-team-card:hover .about-team-avatar {
+    transform: scale(1.04);
+}
+
+.about-page .about-team-avatar svg {
+    width: 46px;
+    height: 46px;
+    opacity: 0.7;
+}
+
+.about-page .about-team-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about-page .about-team-name {
+    color: var(--ink);
+    font-size: 1.16rem;
+    font-weight: 800;
+    line-height: 1.35;
+    margin: 0 0 6px;
+    overflow-wrap: break-word;
+}
+
+.about-page .about-team-role {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(41, 125, 25, 0.08);
+    color: var(--green-deep);
+    font-size: 0.84rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* ==========================================
+   SECTION 8 — FINAL CALL TO ACTION
+========================================== */
+
+.about-page .about-cta {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(64px, 8vw, 108px);
+    background: linear-gradient(140deg, #0e3a12 0%, var(--green-deep) 55%, #1d6112 100%);
+    color: #ffffff;
+    text-align: center;
+}
+
+.about-page .about-cta::before,
+.about-page .about-cta::after {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.about-page .about-cta::before {
+    top: -180px;
+    left: -120px;
+    background: radial-gradient(circle, rgba(246, 189, 0, 0.16), transparent 68%);
+}
+
+.about-page .about-cta::after {
+    right: -140px;
+    bottom: -200px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.10), transparent 68%);
+}
+
+.about-page .about-cta-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+    margin: 0 auto;
+    padding-inline: 24px;
+}
+
+.about-page .about-cta-title {
+    color: #ffffff;
+    font-size: clamp(1.9rem, 3.8vw, 3.05rem);
+    font-weight: 800;
+    line-height: 1.32;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+}
+
+.about-page .about-cta-text {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.04rem;
+    line-height: 1.85;
+    margin: 0 auto 30px;
+    max-width: 640px;
+}
+
+.about-page .about-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 58px;
+    padding: 0 34px;
+    border-radius: 999px;
+    background: var(--wheat-gold);
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1;
+    text-decoration: none;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.22);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.about-page .about-cta-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.about-page .about-cta-btn:hover {
+    transform: translateY(-3px);
+    background: #ffc928;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+}
+
+.about-page .about-cta-deco {
+    position: absolute;
+    z-index: 1;
+    color: rgba(255, 255, 255, 0.16);
+    pointer-events: none;
+}
+
+.about-page .about-cta-deco--left {
+    left: clamp(12px, 3vw, 56px);
+    bottom: clamp(12px, 3vw, 40px);
+    width: clamp(84px, 10vw, 132px);
+}
+
+.about-page .about-cta-deco--right {
+    right: clamp(12px, 3vw, 56px);
+    top: clamp(12px, 3vw, 40px);
+    width: clamp(76px, 9vw, 120px);
+    color: rgba(246, 189, 0, 0.22);
+}
+
+/* ==========================================
+   SCROLL REVEAL (progressive enhancement)
+   Content stays visible when JS is absent.
+========================================== */
+
+.about-js .about-page .about-reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--d, 0ms);
+    will-change: opacity, transform;
+}
+
+.about-js .about-page .about-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1180px) {
+    .about-page .about-values-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1024px) {
+    .about-page .about-offer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-page .about-team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 992px) {
+    .about-page {
+        --about-radius: 24px;
+    }
+
+    .about-page .about-hero {
+        width: calc(100% - 32px);
+        min-height: 440px;
+        margin-bottom: 34px;
+        border-radius: 26px;
+        padding-top: 46px;
+        padding-bottom: 56px;
+    }
+
+    .about-page .about-who-grid,
+    .about-page .about-why-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 38px;
+    }
+
+    .about-page .about-who-media,
+    .about-page .about-why-media {
+        max-width: 560px;
+        margin-inline: auto;
+        width: 100%;
+    }
+
+    .about-page .about-who-photo {
+        aspect-ratio: 16 / 12;
+    }
+
+    .about-page .about-why-photo {
+        aspect-ratio: 16 / 12;
+    }
+
+    .about-page .about-why-copy {
+        max-width: 640px;
+        margin-inline: auto;
+    }
+
+    .about-page .about-mv-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .about-page .about-section {
+        padding-block: 54px;
+    }
+
+    .about-page .about-hero-title {
+        font-size: clamp(1.75rem, 7.4vw, 2.15rem);
+        line-height: 1.38;
+    }
+
+    .about-page .about-hero {
+        min-height: 400px;
+        padding-top: 42px;
+        padding-inline: 18px;
+        border-radius: 22px;
+    }
+
+    .about-page .about-hero-deco {
+        opacity: 0.5;
+    }
+
+    .about-page .about-hero-deco--left {
+        width: 72px;
+        left: 8px;
+        bottom: 10px;
+    }
+
+    .about-page .about-hero-deco--right {
+        width: 80px;
+        right: 8px;
+        bottom: 8px;
+    }
+
+    .about-page .about-breadcrumb {
+        font-size: 0.8rem;
+        padding: 6px 13px;
+        margin-bottom: 18px;
+    }
+
+    .about-page .about-offer-grid,
+    .about-page .about-values-grid,
+    .about-page .about-team-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-page .about-cta {
+        padding-inline: 0;
+    }
+
+    .about-page .about-cta-deco {
+        opacity: 0.5;
+    }
+}
+
+@media (max-width: 390px) {
+    .about-page .about-hero {
+        width: calc(100% - 24px);
+        padding-inline: 14px;
+    }
+
+    .about-page .about-hero-title {
+        font-size: 1.85rem;
+    }
+
+    .about-page .about-mv-card,
+    .about-page .about-offer-card,
+    .about-page .about-value-card {
+        padding: 22px;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .about-js .about-page .about-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .about-page .about-hero-inner {
+        animation: none;
+    }
+
+    .about-page .about-hero-deco,
+    .about-page .about-cta-deco {
+        transform: none !important;
+    }
+
+    .about-page .about-mv-card,
+    .about-page .about-offer-card,
+    .about-page .about-team-card,
+    .about-page .about-value-card,
+    .about-page .about-why-item,
+    .about-page .about-icon,
+    .about-page .about-team-avatar {
+        transition: none;
+    }
+}
