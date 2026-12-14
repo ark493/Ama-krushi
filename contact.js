@@ -42,7 +42,7 @@
             }
             var lang = getActiveLang();
             statusEl.textContent = lang === 'en'
-                ? 'Thank you! Our Ama Krushi team in Jeypore will get back to you shortly.'
+                ? 'Thank you! Our Ama Krushi team in Jayapur will get back to you shortly.'
                 : 'ଧନ୍ୟବାଦ! ଜୟପୁରରେ ଥିବା ଆମର ଆମ କୃଷି ଦଳ ଶୀଘ୍ର ଆପଣଙ୍କ ସହିତ ଯୋଗାଯୋଗ କରିବେ।';
             statusEl.hidden = false;
             form.reset();

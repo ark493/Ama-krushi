@@ -1,4 +1,4 @@
-﻿// Ama Krushi Homepage Script
+// Ama Krushi Homepage Script
 
 document.addEventListener('DOMContentLoaded', () => {
     initPageBuffer();
@@ -249,7 +249,7 @@ function initNavSearch() {
         { keys: ['about', 'intro', 'ଆମ ବିଷୟରେ'], target: '#intro' },
         { keys: ['vision', 'smart', 'digital', 'ଦୃଷ୍ଟିକୋଣ', 'ସ୍ମାର୍ଟ'], target: '#vision' },
         { keys: ['feature', 'service', 'tool', 'resource', 'crop', 'soil', 'ବୈଶିଷ୍ଟ୍ୟ', 'ସେବା', 'ଫସଲ', 'ମାଟି'], target: '#categories' },
-        { keys: ['odisha', 'focus', 'jeypore', 'ଓଡ଼ିଶା', 'ଜୟପୁର'], target: '#odisha-focus' },
+        { keys: ['odisha', 'focus', 'jayapur', 'ଓଡ଼ିଶା', 'ଜୟପୁର'], target: '#odisha-focus' },
         { keys: ['weather', 'data', 'price', 'mandi', 'market', 'ପାଣିପାଗ', 'ତଥ୍ୟ', 'ମୂଲ୍ୟ', 'ବଜାର'], target: '#farming-data' },
         { keys: ['contact', 'help', 'phone', 'email', 'ଯୋଗାଯୋଗ'], target: '#footer' }
     ];
