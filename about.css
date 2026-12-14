@@ -1342,3 +1342,31 @@ html body .footer-brand-name::after {
   margin: 0 !important;
   background: transparent !important;
 }
+
+/* Who We Are image aspect ratio (595.06 x 446.3) */
+img.about-who-photo,
+.about-who-media,
+.about-reveal {
+  width: 100% !important;
+  max-width: 595.06px !important;
+  aspect-ratio: 595.06 / 446.3 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  background-size: cover !important;
+  background-position: center !important;
+  overflow: hidden;
+}
+.about-who-media img,
+.about-reveal img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 595.06px !important;
+  aspect-ratio: 595.06 / 446.3 !important;
+  object-fit: cover !important;
+  display: block;
+}
+@media (max-width: 992px) {
+  img.about-who-photo, .about-who-media, .about-who-media img, .about-reveal, .about-reveal img {
+    max-width: 100% !important;
+  }
+}
