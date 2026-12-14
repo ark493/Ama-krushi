@@ -1,4 +1,4 @@
-﻿/* Ama Krushi About Us — page enhancements.
+/* Ama Krushi About Us — page enhancements.
    Kept separate from home.js so the shared script stays untouched.
 
    Progressive enhancement rules:
@@ -215,4 +215,3 @@
         }
     }, true);
 })();
-

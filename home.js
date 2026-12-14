@@ -1,15 +1,46 @@
 // Ama Krushi Homepage Script
 
+// Keep the full address and controls visible when the translated row runs out of space.
+function initTopBarFit() {
+    const row = document.querySelector('.top-bar-inner');
+    const message = row?.querySelector('.top-message');
+    if (!message) return;
+    const items = [message, ...row.querySelectorAll('.top-meta > *')];
+    function fit() {
+        if (!row.clientWidth) return;
+        message.hidden = false;
+        const gap = parseFloat(getComputedStyle(row).columnGap);
+        const required = items.reduce((sum, item) => sum + item.getBoundingClientRect().width, 0);
+        message.hidden = required + gap * (items.length - 1) > row.getBoundingClientRect().width;
+    }
+    new ResizeObserver(fit).observe(row);
+    new MutationObserver(fit).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    document.fonts.ready.then(fit);
+    fit();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initPageBuffer();
+    const border = document.querySelector('.rice-flower-border');
+    if (border && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            border.classList.add('is-near');
+            observer.disconnect();
+        }, { rootMargin: '1500px 0px' });
+        observer.observe(border);
+    } else if (border) {
+        border.classList.add('is-near');
+    }
     initLanguageSwitcher();
+    initTopBarFit();
     initStickyHeader();
     initMobileMenu();
     initNavSearch();
     initHeroSlider();
     initNewsFilters();
     initFarmersCounter();
-    initFeaturesTabs();
+    initFeatureMorph();
     initOdishaDistrictMap();
     initTestimonials();
     initScrollReveal();
@@ -94,6 +125,29 @@ function initPageBuffer() {
  */
 function initLanguageSwitcher() {
     const langButtons = document.querySelectorAll('.lang-btn[data-lang]');
+    const heroLabels = document.querySelectorAll('.home-page .hero-content [data-en][data-or]');
+    const mobileHero = window.matchMedia('(max-width: 992px)');
+
+    // Both translations share a grid cell so the taller one sizes each row.
+    function syncHeroLabels() {
+        const active = document.documentElement.lang;
+        heroLabels.forEach(label => {
+            if (!mobileHero.matches) {
+                label.textContent = label.dataset[active];
+                return;
+            }
+            const versions = ['en', 'or'].map(lang => {
+                const span = document.createElement('span');
+                span.lang = lang;
+                span.textContent = label.dataset[lang];
+                if (lang !== active) span.setAttribute('aria-hidden', 'true');
+                return span;
+            });
+            label.replaceChildren(...versions);
+        });
+    }
+
+    if (heroLabels.length) mobileHero.addEventListener('change', syncHeroLabels);
 
     /**
      * Wraps the word named by data-accent-or / data-accent-en in a span so the
@@ -150,6 +204,7 @@ function initLanguageSwitcher() {
 
         localStorage.setItem('amaKrushiHomeLang', activeLang);
         markHeadingAccents();
+        if (mobileHero.matches) syncHeroLabels();
         if (typeof window.updateFarmersCounterLang === 'function') {
             window.updateFarmersCounterLang(activeLang);
         }
@@ -245,12 +300,12 @@ function initNavSearch() {
 
     const routeMap = [
         { keys: ['home', 'top', 'hero', 'ହୋମ୍'], target: '#hero' },
-        { keys: ['news', 'sambad', 'scheme', 'mandi', 'ଖବର', 'ସମ୍ବାଦ', 'ମଣ୍ଡି'], target: '#news' },
-        { keys: ['about', 'intro', 'ଆମ ବିଷୟରେ'], target: '#intro' },
-        { keys: ['vision', 'smart', 'digital', 'ଦୃଷ୍ଟିକୋଣ', 'ସ୍ମାର୍ଟ'], target: '#vision' },
-        { keys: ['feature', 'service', 'tool', 'resource', 'crop', 'soil', 'ବୈଶିଷ୍ଟ୍ୟ', 'ସେବା', 'ଫସଲ', 'ମାଟି'], target: '#categories' },
-        { keys: ['odisha', 'focus', 'jayapur', 'ଓଡ଼ିଶା', 'ଜୟପୁର'], target: '#odisha-focus' },
-        { keys: ['weather', 'data', 'price', 'mandi', 'market', 'ପାଣିପାଗ', 'ତଥ୍ୟ', 'ମୂଲ୍ୟ', 'ବଜାର'], target: '#farming-data' },
+        { keys: ['news', 'sambad', 'scheme', 'mandi', 'ଖବର', 'ସମ୍ବାଦ', 'ମଣ୍ଡି'], target: 'news.html' },
+        { keys: ['about', 'intro', 'ଆମ ବିଷୟରେ'], target: '#about' },
+        { keys: ['vision', 'smart', 'digital', 'ଦୃଷ୍ଟିକୋଣ', 'ସ୍ମାର୍ଟ'], target: '#features' },
+        { keys: ['feature', 'service', 'tool', 'resource', 'crop', 'soil', 'ବୈଶିଷ୍ଟ୍ୟ', 'ସେବା', 'ଫସଲ', 'ମାଟି'], target: '#features' },
+        { keys: ['odisha', 'focus', 'jayapur', 'ଓଡ଼ିଶା', 'ଜୟପୁର'], target: '#odisha-map' },
+        { keys: ['weather', 'data', 'price', 'mandi', 'market', 'ପାଣିପାଗ', 'ତଥ୍ୟ', 'ମୂଲ୍ୟ', 'ବଜାର'], target: 'farming-data.html' },
         { keys: ['contact', 'help', 'phone', 'email', 'ଯୋଗାଯୋଗ'], target: '#footer' }
     ];
 
@@ -266,9 +321,13 @@ function initNavSearch() {
             if (!query) return;
 
             const match = routeMap.find(item => item.keys.some(k => query.includes(k)));
-            const targetEl = document.querySelector(match ? match.target : '#categories');
+            const target = match ? match.target : '#features';
+            const targetEl = target.startsWith('#') && document.querySelector(target);
             if (targetEl) {
                 targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                const pages = { '#hero': 'home.html', '#about': 'about.html', '#features': 'features.html', '#odisha-map': 'home.html#odisha-map' };
+                window.location.assign(pages[target] || target);
             }
 
             if (drawer && drawer.classList.contains('open')) {
@@ -475,73 +534,167 @@ function initFarmersCounter() {
     observer.observe(sectionEl);
 }
 
-/* ==========================================
-   FEATURES WE OFFER (INTERACTIVE TABS)
-========================================== */
-/**
- * Switches the active tab pill and matching feature panel in the Features We Offer section.
- * Called: DOMContentLoaded | Triggers: click on .features-tabs [data-feature-tab]
- * Targets: .features-tabs [data-feature-tab], .features-showcase-card [data-feature-panel]
- */
-function initFeaturesTabs() {
-    const section = document.querySelector('.features-offer-section');
-    const tabButtons = Array.from(document.querySelectorAll('.features-tabs [data-feature-tab]'));
-    const panels = Array.from(document.querySelectorAll('.features-showcase-card [data-feature-panel]'));
-    if (!tabButtons.length || !panels.length) return;
+function initFeatureMorph() {
+    const card = document.querySelector('.feature-morph');
+    if (!card) return;
 
-    let currentIndex = Math.max(0, tabButtons.findIndex(b => b.classList.contains('active')));
-    let timerId = null;
-    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const trigger = card.querySelector('.morph-trigger');
+    const slides = Array.from(card.querySelectorAll('.morph-slide'));
+    const controls = card.querySelector('.morph-controls');
+    const dots = card.querySelector('.morph-dots');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const count = slides.length;
+    let index = 0;
+    let expanded = false;
+    let hovering = false;
+    let touch = null;
+    let swiped = false;
 
-    function activateTab(index) {
-        currentIndex = (index + tabButtons.length) % tabButtons.length;
-        const targetId = tabButtons[currentIndex].getAttribute('data-feature-tab');
-
-        tabButtons.forEach((b, i) => {
-            const isSelected = i === currentIndex;
-            b.classList.toggle('active', isSelected);
-            b.setAttribute('aria-selected', String(isSelected));
+    // Measure both translations in the same cell without duplicating live content.
+    slides.forEach((slide, i) => {
+        slide.querySelectorAll('h3, p').forEach(label => {
+            for (const lang of ['en', 'or']) {
+                const measure = document.createElement('span');
+                measure.className = 'morph-measure';
+                measure.setAttribute('aria-hidden', 'true');
+                measure.lang = lang;
+                measure.textContent = label.dataset[lang];
+                label.after(measure);
+            }
         });
-
-        panels.forEach(panel => {
-            panel.classList.toggle('is-active', panel.getAttribute('data-feature-panel') === targetId);
-        });
-    }
-
-    function stopAutoRotate() {
-        if (timerId) {
-            clearInterval(timerId);
-            timerId = null;
-        }
-        if (section) section.classList.add('is-paused');
-    }
-
-    function startAutoRotate() {
-        if (prefersReduced) return;
-        stopAutoRotate();
-        if (section) section.classList.remove('is-paused');
-        timerId = setInterval(() => {
-            activateTab(currentIndex + 1);
-        }, 4500);
-    }
-
-    tabButtons.forEach((btn, idx) => {
-        btn.addEventListener('click', () => {
-            activateTab(idx);
-            startAutoRotate();
-        });
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-labelledby', slide.querySelector('h3').id);
+        dot.addEventListener('click', () => select(i));
+        dots.append(dot);
     });
 
-    if (section) {
-        section.addEventListener('mouseenter', stopAutoRotate);
-        section.addEventListener('mouseleave', startAutoRotate);
-        section.addEventListener('focusin', stopAutoRotate);
-        section.addEventListener('focusout', (e) => {
-            if (!section.contains(e.relatedTarget)) startAutoRotate();
+    // Continuous position and velocity allow either spring to reverse mid-flight.
+    const morph = { value: 0, velocity: 0, target: 0 };
+    const track = { value: 0, velocity: 0, target: 0 };
+    let frame = 0;
+    let last = 0;
+    const clamp = n => Math.min(1, Math.max(0, n));
+    const wrap = n => n - count * Math.round(n / count);
+
+    function advance(spring, dt, damping) {
+        spring.velocity += ((spring.target - spring.value) * 270 - damping * spring.velocity) * dt;
+        spring.value += spring.velocity * dt;
+        if (reduced.matches || (Math.abs(spring.target - spring.value) < 0.0005 &&
+                                Math.abs(spring.velocity) < 0.005)) {
+            spring.value = spring.target;
+            spring.velocity = 0;
+        }
+    }
+
+    function paint() {
+        const progress = morph.value;
+        card.style.setProperty('--open', progress);
+        // Tuck the frame away before lifting the title through its former space.
+        card.style.setProperty('--inset', 1 - (1 - progress) ** 3);
+        card.style.setProperty('--details', clamp((progress - 0.78) / 0.17));
+        card.style.setProperty('--action', clamp((progress - 0.88) / 0.12));
+        slides.forEach((slide, i) => {
+            const offset = wrap(i - track.value);
+            slide.style.visibility = Math.abs(offset) < 1 ? 'visible' : 'hidden';
+            slide.style.transform = 'translateX(' + (offset * 100) + '%)';
         });
     }
 
-    startAutoRotate();
+    function tick(now) {
+        const dt = Math.min((now - last) / 1000, 0.032);
+        last = now;
+        advance(morph, dt, 23);
+        advance(track, dt, 30);
+        paint();
+        frame = [morph, track].some(s => s.value !== s.target || s.velocity !== 0)
+            ? requestAnimationFrame(tick) : 0;
+    }
+
+    function animate() {
+        if (frame) return;
+        last = performance.now();
+        tick(last);
+    }
+
+    function setExpanded(open) {
+        if (expanded === open) return;
+        expanded = open;
+        trigger.setAttribute('aria-expanded', String(open));
+        controls.inert = !open;
+        card.querySelectorAll('.morph-description, .morph-link').forEach(el => el.inert = !open);
+        morph.target = Number(open);
+        animate();
+    }
+
+    function select(next) {
+        if (slides[index].contains(document.activeElement)) trigger.focus({ preventScroll: true });
+        track.target += wrap(next - index);
+        index = (next + count) % count;
+        slides.forEach((slide, i) => {
+            slide.inert = i !== index;
+            dots.children[i].setAttribute('aria-current', String(i === index));
+        });
+        trigger.setAttribute('aria-labelledby', slides[index].querySelector('h3').id);
+        animate();
+    }
+
+    controls.querySelectorAll('[data-step]').forEach(button => {
+        button.addEventListener('click', () => select(index + Number(button.dataset.step)));
+    });
+    card.addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'mouse') return;
+        hovering = true;
+        setExpanded(true);
+    });
+    card.addEventListener('pointerleave', event => {
+        if (event.pointerType !== 'mouse') return;
+        hovering = false;
+        if (!card.querySelector(':focus-visible')) setExpanded(false);
+    });
+    trigger.addEventListener('click', () => setExpanded(true));
+    trigger.addEventListener('focus', () => setExpanded(true));
+    card.addEventListener('focusout', event => {
+        if (!hovering && event.relatedTarget && !card.contains(event.relatedTarget)) setExpanded(false);
+    });
+    document.addEventListener('pointerdown', event => {
+        if (!card.contains(event.target)) setExpanded(false);
+    });
+    document.addEventListener('keydown', event => {
+        const inside = card.contains(event.target);
+        if (expanded && event.key === 'Escape') {
+            if (inside) trigger.focus({ preventScroll: true });
+            setExpanded(false);
+        } else if (inside && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+            event.preventDefault();
+            setExpanded(true);
+            select(index + (event.key === 'ArrowRight' ? 1 : -1));
+        }
+    });
+
+    card.addEventListener('pointerdown', event => {
+        swiped = false;
+        if (event.pointerType === 'touch' && event.isPrimary) touch = event;
+    });
+    card.addEventListener('click', event => {
+        if (swiped && event.detail) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+    }, true);
+    card.addEventListener('pointercancel', () => { touch = null; });
+    card.addEventListener('pointerup', event => {
+        if (!touch || touch.pointerId !== event.pointerId) return;
+        const dx = event.clientX - touch.clientX;
+        const dy = event.clientY - touch.clientY;
+        touch = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            setExpanded(true);
+            swiped = true;
+            select(index + (dx < 0 ? 1 : -1));
+        }
+    });
+    select(0);
 }
 
 /* ==========================================
@@ -789,4 +942,3 @@ function initTestimonials() {
         });
     }, { passive: true });
 })();
-

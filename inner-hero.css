@@ -1,10 +1,21 @@
-﻿/* ==========================================
+/* ==========================================
    SHARED INNER PAGE HERO & NOTCHED HEADER
    Used in: features.html, farming-data.html, news.html, contact.html
 ========================================== */
 
 .inner-hero-page .site-header {
     z-index: 50;
+}
+
+/* On unfinished pages reserve just the space left above the footer. */
+.inner-hero-page:has(> .page-content-empty) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+}
+
+.page-content-empty {
+    flex-grow: 1;
 }
 
 .inner-hero {
@@ -134,7 +145,7 @@
     .inner-hero {
         width: auto;
         min-height: 360px;
-        margin: 0 16px 34px;
+        margin: 0 16px 0;
         border-radius: 26px;
         padding: 112px 20px 56px;
     }
@@ -143,7 +154,7 @@
 @media (max-width: 700px) {
     .inner-hero {
         min-height: 320px;
-        margin: 0 16px 28px;
+        margin: 0 16px 0;
         padding: 104px 18px 48px;
         border-radius: 22px;
     }
@@ -151,7 +162,7 @@
 
 @media (max-width: 390px) {
     .inner-hero {
-        margin: 0 12px 24px;
+        margin: 0 12px 0;
         padding-inline: 14px;
     }
 }
@@ -168,11 +179,11 @@
     }
 }
 
-/* PROPORTIONAL INNER HERO & CONTAINER */
+/* UNIVERSAL ALIGNMENT SYSTEM (MATCHING HOME.CSS) */
 @media (min-width: 993px) {
     .inner-hero-page .site-header,
     .inner-hero {
-        width: calc(100% - clamp(24px, 3.2vw, 56px));
+        width: calc(100% - var(--frame-gutter-desktop, 48px));
         max-width: none;
         margin-left: auto;
         margin-right: auto;
@@ -180,51 +191,37 @@
     .inner-hero {
         height: clamp(320px, 27vw, 460px);
         min-height: 320px;
+        margin-bottom: 0;
+        border-radius: var(--radius-hero, 36px);
     }
     .inner-hero-bg {
         background-position: center 22%;
     }
     .inner-hero-inner {
-        max-width: none;
+        max-width: 820px;
         width: 100%;
-        padding: clamp(96px, 7.8vw, 140px) clamp(44px, 6.2vw, 118px) clamp(44px, 4vw, 72px);
+        padding: clamp(96px, 7.8vw, 140px) clamp(24px, 4vw, 64px) clamp(44px, 4vw, 72px);
     }
 }
 
 @media (max-width: 992px) {
+    .inner-hero-page .site-header,
     .inner-hero {
-        width: calc(100% - 24px);
+        width: calc(100% - var(--frame-gutter-tablet, 24px));
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .inner-hero {
+        border-radius: 26px;
     }
 }
 
 @media (max-width: 640px) {
+    .inner-hero-page .site-header,
     .inner-hero {
-        width: calc(100% - 16px);
+        width: calc(100% - var(--frame-gutter-mobile, 16px));
     }
-}
-
-/* Force-remove brand yellow dot everywhere */
-html body .brand-name::after,
-html body span.brand-name::after {
-  content: none !important;
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
-  margin: 0 !important;
-  background: transparent !important;
-}
-
-/* Force-remove footer logo yellow dot everywhere */
-html body footer .brand-name::after,
-html body footer .footer-brand-name::after,
-html body footer .footer-brand-lockup::after,
-html body footer .footer-brand span::after,
-html body footer .footer-logo-text::after,
-html body .footer-brand-name::after {
-  content: none !important;
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
-  margin: 0 !important;
-  background: transparent !important;
+    .inner-hero {
+        border-radius: 22px;
+    }
 }
