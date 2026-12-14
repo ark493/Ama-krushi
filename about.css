@@ -1,4 +1,4 @@
-﻿/* ==========================================
+/* ==========================================
    ABOUT US PAGE
    Scoped under body.about-page so nothing
    here can leak into the other pages.
@@ -27,12 +27,18 @@
    Inner pages previously had a cream background behind it, so the links
    vanished. This scoped scrim keeps the shared markup untouched while
    guaranteeing contrast above whatever hero image is used. */
-/* Scrim moved onto .about-hero::after for full-bleed edge-to-edge alignment */\r\n.about-page .site-header {\r\n    z-index: 50;\r\n}
+/* Scrim moved onto .about-hero::after for full-bleed edge-to-edge alignment */
+.about-page .site-header {
+    z-index: 50;
+}
 
 @media (max-width: 992px) {
     /* Mobile/tablet header is a solid cream bar with a hamburger,
        so the scrim is neither needed nor visible. */
-    /* Scrim moved onto .about-hero::after for full-bleed edge-to-edge alignment */\r\n.about-page .site-header {\r\n    z-index: 50;\r\n}
+    /* Scrim moved onto .about-hero::after for full-bleed edge-to-edge alignment */
+.about-page .site-header {
+    z-index: 50;
+}
 }
 
 /* Shared header/footer contrast nudges.
