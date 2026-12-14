@@ -1252,3 +1252,51 @@
         padding: clamp(104px, 11vw, 138px) clamp(36px, 5.5vw, 88px) clamp(64px, 7vw, 96px);
     }
 }
+
+/* ==========================================
+   ABOUT ENHANCEMENTS — additive only
+   Scoped to .about-page. No existing
+   selector or declaration is replaced.
+========================================== */
+
+/* In-content brand mentions only. The span is created by about.js
+   inside .about-main; the header/footer wordmark is untouched. */
+.about-page .about-brand-mention {
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+/* Editorial photo hover lift. */
+.about-page .about-who-photo,
+.about-page .about-why-photo {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.about-page .about-who-photo:hover,
+.about-page .about-why-photo:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 26px 54px rgba(26, 36, 24, 0.16);
+}
+
+/* CTA arrow follows the button's existing hover lift. */
+.about-page .about-cta-btn svg {
+    transition: transform 0.25s ease;
+}
+
+.about-page .about-cta-btn:hover svg {
+    transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-page .about-who-photo,
+    .about-page .about-why-photo,
+    .about-page .about-cta-btn svg {
+        transition: none;
+    }
+
+    .about-page .about-who-photo:hover,
+    .about-page .about-why-photo:hover,
+    .about-page .about-cta-btn:hover svg {
+        transform: none;
+    }
+}
