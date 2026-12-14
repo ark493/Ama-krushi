@@ -95,6 +95,37 @@ function initPageBuffer() {
 function initLanguageSwitcher() {
     const langButtons = document.querySelectorAll('.lang-btn[data-lang]');
 
+    /**
+     * Wraps the word named by data-accent-or / data-accent-en in a span so the
+     * homepage can colour it. The bilingual swap replaces textContent, so the
+     * mark is rebuilt every time the language changes. Elements without the
+     * attributes (every other page) are ignored.
+     */
+    function markHeadingAccents() {
+        const activeLang = document.documentElement.lang === 'en' ? 'en' : 'or';
+
+        document.querySelectorAll('[data-accent-or][data-accent-en]').forEach(el => {
+            const word = el.getAttribute(`data-accent-${activeLang}`);
+            const text = el.textContent;
+            if (!word || !text) return;
+
+            const start = text.indexOf(word);
+            if (start === -1) return;
+
+            const accent = document.createElement('span');
+            accent.className = 'heading-accent';
+            accent.textContent = word;
+
+            const fragment = document.createDocumentFragment();
+            if (start > 0) fragment.appendChild(document.createTextNode(text.slice(0, start)));
+            fragment.appendChild(accent);
+            const rest = text.slice(start + word.length);
+            if (rest) fragment.appendChild(document.createTextNode(rest));
+
+            el.replaceChildren(fragment);
+        });
+    }
+
     function setLanguage(lang) {
         const activeLang = lang === 'en' ? 'en' : 'or';
         document.documentElement.lang = activeLang;
@@ -118,6 +149,7 @@ function initLanguageSwitcher() {
         });
 
         localStorage.setItem('amaKrushiHomeLang', activeLang);
+        markHeadingAccents();
         if (typeof window.updateFarmersCounterLang === 'function') {
             window.updateFarmersCounterLang(activeLang);
         }

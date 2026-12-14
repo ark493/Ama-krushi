@@ -4010,3 +4010,208 @@ html[lang="or"] .hero h1 {
         clip-path: none !important;
     }
 }
+
+/* ==========================================
+   HOMEPAGE LAYOUT LOCK
+   Scoped to body.home-page so every other
+   page keeps its current layout untouched.
+   One shared rail keeps the top bar, header,
+   hero and all sections on the same vertical
+   edges at every screen size, including very
+   wide monitors where the old header/hero
+   stretched past the centred content.
+========================================== */
+
+.home-page {
+    --home-rail: 1440px;
+}
+
+/* Top bar content sat inset from the section rail because it received
+   the page gutter twice. Keep its full-width background, align the inner. */
+.home-page .top-bar-inner {
+    width: 100% !important;
+    max-width: var(--home-rail) !important;
+    margin-inline: auto !important;
+}
+
+/* Below the full rail the meta row (language, socials, contact) plus the
+   marketing line no longer fit on one 44px row - English needs ~1320px of
+   content width. The line is repeated in the hero, so drop it and keep the
+   utility row on a single, un-clipped line. */
+@media (max-width: 1439px) {
+    .home-page .top-message {
+        display: none !important;
+    }
+
+    .home-page .top-bar-inner {
+        justify-content: flex-end !important;
+    }
+}
+
+@media (min-width: 993px) {
+    .home-page .container,
+    .home-page .site-header,
+    .home-page .hero {
+        width: calc(100% - (var(--page-gutter) * 2)) !important;
+        max-width: var(--home-rail) !important;
+        margin-inline: auto !important;
+    }
+}
+
+/* ==========================================
+   HOMEPAGE BRAND & HEADING SIGNATURE
+   Typography only: no panels, bands, pills,
+   glows or containers are drawn behind text.
+========================================== */
+
+/* ---------- Brand wordmark ----------
+   Deeper green ink, a tighter English wordmark and a small
+   wheat-gold dot give the name a signature without any
+   background shape. The same mark is used in the footer. */
+
+.home-page .brand-name,
+.home-page .footer-brand-lockup strong {
+    color: var(--green-deep) !important;
+    font-weight: 800;
+    transition: color 0.3s ease;
+}
+
+.home-page:lang(en) .brand-name,
+.home-page:lang(en) .footer-brand-lockup strong {
+    letter-spacing: -0.012em;
+}
+
+.home-page:lang(or) .brand-name,
+.home-page:lang(or) .footer-brand-lockup strong {
+    letter-spacing: 0.008em;
+}
+
+.home-page .footer-brand-lockup strong {
+    display: inline-flex;
+    align-items: center;
+}
+
+.home-page .brand-name::after,
+.home-page .footer-brand-lockup strong::after {
+    content: "";
+    flex: 0 0 auto;
+    width: 5px;
+    height: 5px;
+    margin-left: 6px;
+    border-radius: 50%;
+    background: var(--wheat-gold);
+    transition: transform 0.3s var(--motion-ease);
+}
+
+.home-page .brand-lockup:hover .brand-name,
+.home-page .footer-brand-lockup:hover strong {
+    color: var(--green-primary) !important;
+}
+
+.home-page .brand-lockup:hover .brand-name::after,
+.home-page .footer-brand-lockup:hover strong::after {
+    transform: scale(1.4);
+}
+
+/* The mobile brand tab is only 112px wide, so the signature
+   dot shrinks instead of squeezing the wordmark. */
+@media (max-width: 992px) {
+    .home-page .brand-name::after {
+        width: 3px;
+        height: 3px;
+        margin-left: 4px;
+    }
+}
+
+/* ---------- Heading typography ----------
+   Ink stays dominant. One word per heading is marked by the
+   language switcher, coloured green and underlined in gold. */
+
+.home-page .section-heading,
+.home-page .about-platform-heading,
+.home-page .cta-heading {
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.14;
+}
+
+.home-page .section-heading {
+    font-size: clamp(1.95rem, 3.2vw, 3rem);
+}
+
+.home-page .about-platform-heading {
+    font-size: clamp(1.9rem, 3vw, 2.8rem);
+}
+
+.home-page .cta-heading {
+    font-size: clamp(2rem, 3.5vw, 3.05rem);
+    line-height: 1.16;
+}
+
+/* Odia matras need more leading and no negative tracking. */
+.home-page:lang(or) .section-heading,
+.home-page:lang(or) .about-platform-heading,
+.home-page:lang(or) .cta-heading {
+    letter-spacing: 0;
+    line-height: 1.36;
+}
+
+.home-page:lang(or) .cta-heading {
+    line-height: 1.32;
+}
+
+/* ---------- Selective word emphasis ----------
+   .heading-accent is injected into one word per heading and
+   re-injected after every language switch. The gold underline
+   uses text-decoration so descenders stay legible. */
+
+.home-page .heading-accent {
+    color: var(--green-primary);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--wheat-gold);
+    text-decoration-skip-ink: auto;
+    text-underline-offset: 0.16em;
+    transition: color 0.6s ease 0.12s, text-decoration-color 0.6s ease 0.2s;
+}
+
+.home-page .cta-heading .heading-accent {
+    color: var(--wheat-gold);
+    text-decoration-color: rgba(243, 237, 224, 0.72);
+}
+
+/* Let the highlighted word settle into its colour as the section
+   fades in, then keep it once revealed. */
+.home-page .reveal:not(.is-visible) .heading-accent {
+    color: var(--ink);
+    text-decoration-color: transparent;
+}
+
+.home-page .reveal:not(.is-visible) .cta-heading .heading-accent {
+    color: var(--cream);
+}
+
+/* The district-map heading already owns a centred green rule,
+   so its highlighted word stays uncluttered. */
+.home-page .odisha-map-heading .heading-accent {
+    text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-page .heading-accent {
+        color: var(--green-primary);
+        text-decoration-color: var(--wheat-gold);
+    }
+
+    .home-page .cta-heading .heading-accent {
+        color: var(--wheat-gold);
+        text-decoration-color: rgba(243, 237, 224, 0.72);
+    }
+}
+
+/* Equal vertical rhythm: these two capped at 88px while the other
+   sections capped at 92px, which showed up on very wide monitors. */
+.home-page .vision-section,
+.home-page .cta-section {
+    padding-block: clamp(56px, 6vw, 92px);
+}
