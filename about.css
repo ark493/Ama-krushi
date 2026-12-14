@@ -417,12 +417,30 @@
 .about-page .about-mv-card {
     position: relative;
     overflow: hidden;
+    isolation: isolate;
     padding: clamp(28px, 3.6vw, 46px);
     border-radius: var(--about-radius);
     border: 1px solid var(--about-line);
-    background: #ffffff;
+    background: linear-gradient(160deg, #ffffff 0%, rgba(246, 189, 0, 0.10) 100%);
     box-shadow: var(--about-shadow-sm);
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.about-page .about-mv-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.about-page .about-mv-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(160deg, var(--green-deep) 0%, #123f16 100%);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
 }
 
 .about-page .about-mv-card::after {
@@ -434,49 +452,77 @@
     height: 180px;
     border-radius: 50%;
     background: rgba(41, 125, 25, 0.06);
+    z-index: 0;
+    transition: background-color 0.35s ease;
     pointer-events: none;
 }
 
-.about-page .about-mv-card:hover {
-    transform: translateY(-6px);
+.about-page .about-mv-card:hover,
+.about-page .about-mv-card:focus-within {
+    transform: translateY(-4px);
     box-shadow: var(--about-shadow-md);
-    border-color: rgba(41, 125, 25, 0.26);
+    border-color: #123f16;
 }
 
-.about-page .about-mv-card--mission {
-    background: linear-gradient(160deg, #ffffff 0%, rgba(246, 189, 0, 0.10) 100%);
+.about-page .about-mv-card:hover::before,
+.about-page .about-mv-card:focus-within::before {
+    transform: scaleX(1);
 }
 
-.about-page .about-mv-card--vision {
-    background: linear-gradient(160deg, var(--green-deep) 0%, #123f16 100%);
-    border-color: rgba(255, 255, 255, 0.12);
-    color: var(--cream);
-}
-
-.about-page .about-mv-card--vision::after {
+.about-page .about-mv-card:hover::after,
+.about-page .about-mv-card:focus-within::after {
     background: rgba(255, 255, 255, 0.06);
 }
 
-.about-page .about-mv-card--vision .about-icon {
-    background: rgba(255, 255, 255, 0.14);
-    color: var(--wheat-gold);
-}
-
-.about-page .about-mv-card--vision .about-heading,
-.about-page .about-mv-card--vision .about-text {
-    color: var(--cream);
-}
-
-.about-page .about-mv-card--vision .about-text {
-    opacity: 0.9;
+.about-page .about-mv-card--mission,
+.about-page .about-mv-card--vision {
+    background: linear-gradient(160deg, #ffffff 0%, rgba(246, 189, 0, 0.10) 100%);
 }
 
 .about-page .about-mv-card .about-icon {
     margin-bottom: 22px;
+    transition: transform 0.35s ease, color 0.35s ease, background-color 0.35s ease;
 }
 
-.about-page .about-mv-card:hover .about-icon {
+.about-page .about-mv-card .about-heading,
+.about-page .about-mv-card .about-text {
+    transition: color 0.35s ease, opacity 0.35s ease;
+}
+
+.about-page .about-mv-card:hover .about-icon,
+.about-page .about-mv-card:focus-within .about-icon {
     transform: translateY(-3px) scale(1.04);
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--wheat-gold);
+}
+
+.about-page .about-mv-card:hover .about-heading,
+.about-page .about-mv-card:focus-within .about-heading {
+    color: #FFFFFF;
+}
+
+.about-page .about-mv-card:hover .about-text,
+.about-page .about-mv-card:focus-within .about-text {
+    color: rgba(255, 255, 255, 0.88);
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-page .about-mv-card::before {
+        transform: none;
+        opacity: 0;
+        transition: none;
+    }
+    .about-page .about-mv-card:hover::before,
+    .about-page .about-mv-card:focus-within::before {
+        opacity: 1;
+    }
+    .about-page .about-mv-card,
+    .about-page .about-mv-card .about-icon,
+    .about-page .about-mv-card .about-heading,
+    .about-page .about-mv-card .about-text {
+        transition: none;
+    }
 }
 
 /* ==========================================
@@ -1341,4 +1387,32 @@ html body .footer-brand-name::after {
   height: 0 !important;
   margin: 0 !important;
   background: transparent !important;
+}
+
+/* Who We Are image aspect ratio (595.06 x 446.3) */
+img.about-who-photo,
+.about-who-media,
+.about-reveal {
+  width: 100% !important;
+  max-width: 595.06px !important;
+  aspect-ratio: 595.06 / 446.3 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  background-size: cover !important;
+  background-position: center !important;
+  overflow: hidden;
+}
+.about-who-media img,
+.about-reveal img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 595.06px !important;
+  aspect-ratio: 595.06 / 446.3 !important;
+  object-fit: cover !important;
+  display: block;
+}
+@media (max-width: 992px) {
+  img.about-who-photo, .about-who-media, .about-who-media img, .about-reveal, .about-reveal img {
+    max-width: 100% !important;
+  }
 }

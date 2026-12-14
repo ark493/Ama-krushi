@@ -4459,3 +4459,26 @@ html body .footer-brand-name::after {
   margin: 0 !important;
   background: transparent !important;
 }
+
+/* Clickable 3-line STPI footer map link */
+footer .footer-map-link {
+  color: inherit;
+  text-decoration: none;
+  line-height: 1.55;
+  display: inline-block;
+  transition: color 0.25s ease;
+}
+footer .footer-map-link:hover {
+  color: #f4a900;
+  text-decoration: underline;
+}
+footer li:has(.footer-map-link),
+footer div:has(> .footer-map-link),
+footer p:has(> .footer-map-link) {
+  align-items: flex-start !important;
+}
+footer li:has(.footer-map-link) svg,
+footer li:has(.footer-map-link) i {
+  margin-top: 4px;
+  flex-shrink: 0;
+}
