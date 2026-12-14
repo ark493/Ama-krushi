@@ -168,23 +168,48 @@
     }
 }
 
-/* CROSS-DESKTOP INNER HERO FRAMING */
+/* PROPORTIONAL INNER HERO & CONTAINER */
 @media (min-width: 993px) {
     .inner-hero-page .site-header,
     .inner-hero {
-        max-width: 1480px;
+        width: calc(100% - clamp(24px, 3.2vw, 56px));
+        max-width: none;
         margin-left: auto;
         margin-right: auto;
     }
     .inner-hero {
-        min-height: clamp(340px, 28vw, 450px);
+        height: clamp(320px, 27vw, 460px);
+        min-height: 320px;
     }
     .inner-hero-bg {
         background-position: center 22%;
     }
     .inner-hero-inner {
-        max-width: 1240px;
-        margin-inline: auto;
-        padding: clamp(104px, 11vw, 138px) clamp(36px, 5.5vw, 88px) clamp(64px, 7vw, 96px);
+        max-width: none;
+        width: 100%;
+        padding: clamp(96px, 7.8vw, 140px) clamp(44px, 6.2vw, 118px) clamp(44px, 4vw, 72px);
     }
+}
+
+@media (max-width: 992px) {
+    .inner-hero {
+        width: calc(100% - 24px);
+    }
+}
+
+@media (max-width: 640px) {
+    .inner-hero {
+        width: calc(100% - 16px);
+    }
+}
+
+/* Force-remove brand yellow dot everywhere */
+html body .brand-name::after,
+html body span.brand-name::after {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
 }
