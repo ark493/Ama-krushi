@@ -436,3 +436,18 @@ html body span.brand-name::after {
   margin: 0 !important;
   background: transparent !important;
 }
+
+/* Force-remove footer logo yellow dot everywhere */
+html body footer .brand-name::after,
+html body footer .footer-brand-name::after,
+html body footer .footer-brand-lockup::after,
+html body footer .footer-brand span::after,
+html body footer .footer-logo-text::after,
+html body .footer-brand-name::after {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+}

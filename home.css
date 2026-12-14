@@ -4089,25 +4089,12 @@ html[lang="or"] .hero h1 {
 .home-page .footer-brand-lockup strong {
     display: inline-flex;
     align-items: center;
-}
-.home-page .footer-brand-lockup strong::after {
-    content: "";
-    flex: 0 0 auto;
-    width: 5px;
-    height: 5px;
-    margin-left: 6px;
-    border-radius: 50%;
-    background: var(--wheat-gold);
-    transition: transform 0.3s var(--motion-ease);
-}
+}/* removed footer yellow dot */
 
 .home-page .brand-lockup:hover .brand-name,
 .home-page .footer-brand-lockup:hover strong {
     color: var(--green-primary) !important;
-}
-.home-page .footer-brand-lockup:hover strong::after {
-    transform: scale(1.4);
-}
+}/* removed footer yellow dot */
 
 /* The mobile brand tab is only 112px wide, so the signature
    dot shrinks instead of squeezing the wordmark. */
@@ -4390,6 +4377,81 @@ body {
 /* Force-remove brand yellow dot everywhere */
 html body .brand-name::after,
 html body span.brand-name::after {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+
+/* ==========================================
+   RESTORE HERO FARMER CUTOUT & FULL-SCREEN WIDTH
+========================================== */
+@media (min-width: 993px) {
+    .home-page .top-bar-inner,
+    .home-page .site-header,
+    .home-page .hero,
+    .top-bar-inner,
+    .site-header,
+    .hero {
+        width: calc(100% - 48px) !important;
+        max-width: none !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    .home-page .container,
+    .container {
+        width: calc(100% - 96px) !important;
+        max-width: 1440px !important;
+        margin-inline: auto !important;
+    }
+
+    .home-page .hero,
+    .hero {
+        height: clamp(540px, 45vw, 780px) !important;
+        min-height: 540px !important;
+    }
+
+    .hero-content {
+        position: relative !important;
+        z-index: 4 !important;
+        max-width: min(55%, 760px) !important;
+        padding: clamp(104px, 8vw, 148px) clamp(44px, 5vw, 88px) clamp(56px, 4.5vw, 84px) !important;
+    }
+
+    .hero-farmer-wrap {
+        position: absolute !important;
+        right: clamp(28px, 4.5vw, 84px) !important;
+        bottom: 0 !important;
+        width: clamp(320px, 34vw, 560px) !important;
+        height: 86% !important;
+        max-width: none !important;
+        display: flex !important;
+        align-items: flex-end !important;
+        justify-content: flex-end !important;
+        pointer-events: none !important;
+        z-index: 3 !important;
+    }
+
+    .hero-farmer-img {
+        width: 100% !important;
+        height: 100% !important;
+        max-height: 100% !important;
+        object-fit: contain !important;
+        object-position: bottom right !important;
+        display: block !important;
+    }
+}
+
+/* Force-remove footer logo yellow dot everywhere */
+html body footer .brand-name::after,
+html body footer .footer-brand-name::after,
+html body footer .footer-brand-lockup::after,
+html body footer .footer-brand span::after,
+html body footer .footer-logo-text::after,
+html body .footer-brand-name::after {
   content: none !important;
   display: none !important;
   width: 0 !important;

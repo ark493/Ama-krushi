@@ -1327,3 +1327,18 @@ html body span.brand-name::after {
   background: transparent !important;
 }
 >>>>>>> 5de0babba6a26fc6a35eebea326b345fe25ca803
+
+/* Force-remove footer logo yellow dot everywhere */
+html body footer .brand-name::after,
+html body footer .footer-brand-name::after,
+html body footer .footer-brand-lockup::after,
+html body footer .footer-brand span::after,
+html body footer .footer-logo-text::after,
+html body .footer-brand-name::after {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
