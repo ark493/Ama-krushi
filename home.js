@@ -44,7 +44,53 @@ document.addEventListener('DOMContentLoaded', () => {
     initOdishaDistrictMap();
     initTestimonials();
     initScrollReveal();
+    initBackToTop();
 });
+
+function initBackToTop() {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'back-to-top';
+    button.innerHTML = `
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20V4 M5 11l7-7 7 7"/>
+        </svg>`;
+    document.body.append(button);
+
+    let visible = false;
+    let pending = false;
+
+    function update() {
+        pending = false;
+        const next = window.scrollY > 300;
+        if (next === visible) return;
+        visible = next;
+        button.inert = !visible;
+        button.classList.toggle('is-visible', visible);
+    }
+
+    function schedule() {
+        if (pending) return;
+        pending = true;
+        requestAnimationFrame(update);
+    }
+
+    button.addEventListener('click', () => {
+        document.querySelector('.site-header .brand-lockup')?.focus({ preventScroll: true });
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' });
+    });
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('pageshow', schedule);
+    function syncLabel() {
+        button.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Back To Top' : 'ଉପରକୁ ଫେରନ୍ତୁ');
+    }
+    new MutationObserver(syncLabel).observe(document.documentElement, { attributeFilter: ['lang'] });
+    button.inert = true;
+    syncLabel();
+    update();
+}
 
 /* ==========================================
    PAGE BUFFER & NAVIGATION OVERLAY
