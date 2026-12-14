@@ -1,0 +1,393 @@
+/* ==========================================
+   CONTACT PAGE STYLES (Scoped under .contact-main)
+========================================== */
+
+.contact-main {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- Section A: 3 Floating Contact Info Cards ---------- */
+.contact-cards-section {
+    padding-block: clamp(44px, 5vw, 72px);
+    background: transparent;
+}
+
+.contact-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(18px, 2.5vw, 28px);
+}
+
+.contact-info-card {
+    position: relative;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid rgba(26, 36, 24, 0.08);
+    border-radius: 18px;
+    padding: clamp(24px, 3vw, 32px);
+    box-shadow: 0 14px 36px rgba(20, 42, 24, 0.07);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-info-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 44px rgba(20, 42, 24, 0.11);
+}
+
+.contact-card-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.contact-card-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #e5d54c;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.contact-card-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.contact-card-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.25;
+}
+
+.contact-card-lines {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: rgba(26, 36, 24, 0.82);
+}
+
+.contact-card-lines a {
+    color: rgba(26, 36, 24, 0.86);
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.contact-card-lines a:hover {
+    color: var(--green-primary);
+    text-decoration: underline;
+}
+
+.contact-card-watermark {
+    position: absolute;
+    right: -12px;
+    bottom: -14px;
+    width: 112px;
+    height: 112px;
+    opacity: 0.08;
+    pointer-events: none;
+    color: var(--green-primary);
+}
+
+/* ---------- Section B: Full-Width Split Contact Form + Farmer Photo ---------- */
+.contact-split-section {
+    width: 100%;
+    background: #edf2eb;
+}
+
+.contact-split-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 580px;
+}
+
+.contact-form-panel {
+    position: relative;
+    overflow: hidden;
+    background: #edf2eb;
+    padding: clamp(44px, 6vw, 80px) clamp(24px, 5vw, 72px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.contact-form-header {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 28px;
+}
+
+.contact-form-watermark {
+    position: absolute;
+    top: -10px;
+    right: 0;
+    width: 110px;
+    height: auto;
+    opacity: 0.14;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    user-select: none;
+}
+
+.contact-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--green-primary);
+    font-weight: 700;
+    font-size: 0.94rem;
+    margin-bottom: 10px;
+}
+
+.contact-eyebrow svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.contact-form-heading {
+    color: var(--ink);
+    font-size: clamp(1.75rem, 2.8vw, 2.45rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    max-width: 540px;
+}
+
+.contact-form-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.contact-field-full {
+    grid-column: 1 / -1;
+}
+
+.contact-input {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid rgba(26, 36, 24, 0.08);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-family: var(--font-main);
+    font-size: 0.96rem;
+    color: var(--ink);
+    box-shadow: 0 4px 14px rgba(20, 42, 24, 0.04);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-input::placeholder {
+    color: rgba(26, 36, 24, 0.54);
+}
+
+.contact-input:focus {
+    border-color: var(--green-primary);
+    box-shadow: 0 0 0 3px rgba(41, 125, 25, 0.14);
+}
+
+textarea.contact-input {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.contact-submit-row {
+    grid-column: 1 / -1;
+    margin-top: 6px;
+}
+
+.contact-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 50px;
+    padding: 0 28px;
+    border: none;
+    border-radius: 999px;
+    background: #4e873a;
+    color: #ffffff;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.22s ease, transform 0.2s ease;
+}
+
+.contact-submit-btn:hover {
+    background: #3b6c2a;
+    transform: translateY(-2px);
+}
+
+.contact-form-status {
+    grid-column: 1 / -1;
+    margin-top: 6px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: rgba(41, 125, 25, 0.12);
+    border: 1px solid rgba(41, 125, 25, 0.28);
+    color: var(--green-deep);
+    font-weight: 700;
+    font-size: 0.94rem;
+}
+
+.contact-form-status[hidden] {
+    display: none;
+}
+
+.contact-photo-panel {
+    position: relative;
+    min-height: 560px;
+    overflow: hidden;
+}
+
+.contact-photo-panel img {
+    width: 100%;
+    height: 100%;
+    min-height: 560px;
+    object-fit: cover;
+    display: block;
+}
+
+/* ---------- Section C: Find Us Office Card & Google Map ---------- */
+.contact-findus-section {
+    padding-block: clamp(56px, 6vw, 92px);
+    background: var(--cream);
+}
+
+.contact-findus-header {
+    max-width: 780px;
+    margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.contact-findus-heading {
+    color: var(--ink);
+    font-size: clamp(1.75rem, 3vw, 2.55rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+}
+
+.contact-findus-desc {
+    color: var(--ink);
+    opacity: 0.86;
+    font-size: 1.02rem;
+    line-height: 1.72;
+}
+
+.contact-findus-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: clamp(24px, 3vw, 36px);
+    align-items: stretch;
+}
+
+.contact-office-card {
+    background: #ffffff;
+    border: 1px solid rgba(26, 36, 24, 0.08);
+    border-radius: 20px;
+    padding: clamp(26px, 3vw, 36px);
+    box-shadow: 0 14px 36px rgba(20, 42, 24, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.contact-office-label {
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--green-primary);
+    margin-top: 14px;
+    margin-bottom: 4px;
+}
+
+.contact-office-name {
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 12px;
+}
+
+.contact-office-address {
+    font-style: normal;
+    color: rgba(26, 36, 24, 0.84);
+    font-size: 0.98rem;
+    line-height: 1.7;
+    margin-bottom: 14px;
+}
+
+.contact-office-hours {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--green-deep);
+}
+
+.contact-map-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: var(--green-primary);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-map-btn:hover {
+    background: var(--green-deep);
+    transform: translateY(-2px);
+}
+
+.contact-map-frame {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 14px 36px rgba(20, 42, 24, 0.08);
+    min-height: 380px;
+    background: #e5ebe3;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 992px) {
+    .contact-cards-grid {
+        grid-template-columns: 1fr;
+    }
+    .contact-split-grid,
+    .contact-findus-grid {
+        grid-template-columns: 1fr;
+    }
+    .contact-photo-panel,
+    .contact-photo-panel img {
+        min-height: 380px;
+    }
+}
+
+@media (max-width: 600px) {
+    .contact-form-grid {
+        grid-template-columns: 1fr;
+    }
+    .contact-photo-panel,
+    .contact-photo-panel img {
+        min-height: 300px;
+    }
+}

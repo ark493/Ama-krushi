@@ -1,0 +1,115 @@
+/* ==========================================
+   BACKGROUND DOODLE WATERMARKS & FLOAT MOTION (133x129)
+   Shared across: home.html, about.html, features.html,
+   farming-data.html, news.html, contact.html
+========================================== */
+
+.has-doodles {
+    position: relative;
+    overflow: hidden;
+}
+
+.has-doodles > .container,
+.has-doodles > div:not(.bg-doodle):not(.hero-slider):not(.hero-overlay):not(.hero-scallop):not(.hero-dots):not(.about-hero-bg):not(.inner-hero-bg):not(.cta-bg):not(.cta-overlay):not(.rice-flower-border),
+.has-doodles > header,
+.has-doodles > main,
+.has-doodles > form,
+.has-doodles > .hero-inner,
+.has-doodles > .about-hero-inner,
+.has-doodles > .inner-hero-inner {
+    position: relative;
+    z-index: 2;
+}
+
+.bg-doodle {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    user-select: none;
+    width: 133px;
+    height: 129px;
+    object-fit: contain;
+    opacity: var(--doodle-op, 0.25);
+    filter: contrast(1.15);
+    mix-blend-mode: multiply;
+    animation: doodleFloat var(--float-dur, 5.4s) ease-in-out var(--float-delay, 0s) infinite alternate !important;
+    will-change: transform;
+}
+
+.doodle-soft {
+    --doodle-op: 0.20;
+}
+
+/* Light vs. Dark Section Blending Modifiers */
+.doodle-invert {
+    filter: invert(1) contrast(1.18);
+    mix-blend-mode: multiply;
+}
+
+.doodle-on-dark {
+    filter: invert(1) contrast(1.15);
+    mix-blend-mode: screen;
+    opacity: 0.20;
+}
+
+.doodle-wheat-dark {
+    filter: contrast(1.15);
+    mix-blend-mode: screen;
+    opacity: 0.20;
+}
+
+/* Corner & Mid-Edge Positions */
+.doodle-tl { top: 22px; left: clamp(12px, 2vw, 32px); --doodle-rot: -10deg; }
+.doodle-tr { top: 22px; right: clamp(12px, 2vw, 32px); --doodle-rot: 11deg; }
+.doodle-bl { bottom: 22px; left: clamp(12px, 2vw, 32px); --doodle-rot: 8deg; }
+.doodle-br { bottom: 22px; right: clamp(12px, 2vw, 32px); --doodle-rot: -9deg; }
+.doodle-ml { top: 45%; left: clamp(8px, 1.5vw, 24px); --doodle-rot: -6deg; }
+.doodle-mr { top: 48%; right: clamp(8px, 1.5vw, 24px); --doodle-rot: 7deg; }
+
+.doodle-flip {
+    --doodle-flip: -1;
+}
+
+/* Noticeable Smooth Floating Animation */
+@keyframes doodleFloat {
+    0% {
+        transform: scaleX(var(--doodle-flip, 1)) rotate(var(--doodle-rot, 0deg)) translate3d(0px, 0px, 0);
+    }
+    50% {
+        transform: scaleX(var(--doodle-flip, 1)) rotate(calc(var(--doodle-rot, 0deg) + 4deg)) translate3d(6px, -16px, 0);
+    }
+    100% {
+        transform: scaleX(var(--doodle-flip, 1)) rotate(calc(var(--doodle-rot, 0deg) - 3deg)) translate3d(-4px, -7px, 0);
+    }
+}
+
+.float-1 { --float-dur: 4.8s; --float-delay: 0s; }
+.float-2 { --float-dur: 5.6s; --float-delay: -1.4s; }
+.float-3 { --float-dur: 6.2s; --float-delay: -2.8s; }
+.float-4 { --float-dur: 5.1s; --float-delay: -3.7s; }
+
+/* Responsive Rules */
+@media (max-width: 900px) {
+    .bg-doodle {
+        width: 96px;
+        height: 93px;
+    }
+    .doodle-ml,
+    .doodle-mr {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .bg-doodle {
+        width: 72px;
+        height: 70px;
+        opacity: 0.16;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bg-doodle {
+        animation: none !important;
+    }
+}

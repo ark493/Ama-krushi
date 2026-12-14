@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="doodles.css">
     <link rel="stylesheet" href="about.css">
 </head>
 <body class="inner-page about-page">
@@ -168,112 +169,6 @@
     </header>
 
     <!-- Universal Floating Crop & Veggie Background (Visible Behind Non-Hero Sections) -->
-    <!-- ==========================================
-     FLOATING AGRICULTURAL BACKGROUND
-     Purpose: Ambient animated crop & vegetable SVG background layer.
-     Used in: home.html, about.html, features.html, farming-data.html, contact.html
-========================================== -->
-    <div class="agri-float-bg" aria-hidden="true">
-        <!-- Corn -->
-        <svg class="agri-icon agri-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M32 10c7 0 12 9 12 22s-5 20-12 20-12-7-12-20 5-22 12-22Z"></path>
-            <path d="M22 36c-6 4-10 12-8 18 8 0 14-4 18-10"></path>
-            <path d="M42 36c6 4 10 12 8 18-8 0-14-4-18-10"></path>
-            <path d="M26 20h12M24 28h16M25 36h14"></path>
-        </svg>
-        <!-- Paddy -->
-        <svg class="agri-icon agri-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 54c2-18 12-32 28-42"></path>
-            <ellipse cx="32" cy="24" rx="4" ry="7" transform="rotate(-35 32 24)"></ellipse>
-            <ellipse cx="40" cy="18" rx="4" ry="7" transform="rotate(-25 40 18)"></ellipse>
-            <ellipse cx="26" cy="34" rx="4" ry="7" transform="rotate(-40 26 34)"></ellipse>
-            <ellipse cx="38" cy="32" rx="4" ry="7" transform="rotate(20 38 32)"></ellipse>
-        </svg>
-        <!-- Wheat -->
-        <svg class="agri-icon agri-3" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M32 56V12"></path>
-            <path d="M32 22c-7-3-11-9-10-16 7 3 11 9 10 16Z"></path>
-            <path d="M32 22c7-3 11-9 10-16-7 3-11 9-10 16Z"></path>
-            <path d="M32 36c-8-3-12-10-11-17 8 3 12 10 11 17Z"></path>
-            <path d="M32 36c8-3 12-10 11-17-8 3-12 10-11 17Z"></path>
-        </svg>
-        <!-- Millet -->
-        <svg class="agri-icon agri-4" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M32 56V26"></path>
-            <circle cx="32" cy="16" r="4"></circle>
-            <circle cx="24" cy="22" r="3.5"></circle>
-            <circle cx="40" cy="22" r="3.5"></circle>
-            <circle cx="26" cy="31" r="3.5"></circle>
-            <circle cx="38" cy="31" r="3.5"></circle>
-        </svg>
-        <!-- Tomato -->
-        <svg class="agri-icon agri-5" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="32" cy="36" r="16"></circle>
-            <path d="M32 14v8M24 20l8 2 8-2"></path>
-        </svg>
-        <!-- Leafy Greens -->
-        <svg class="agri-icon agri-6" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 48C18 28 30 14 48 14c0 18-14 34-30 34Z"></path>
-            <path d="M16 50c8-10 18-20 30-30"></path>
-        </svg>
-        <!-- Brinjal -->
-        <svg class="agri-icon agri-7" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M36 16c8 4 12 16 8 28-4 10-16 12-22 6-6-6-2-18 6-26 3-3 5-6 8-8Z"></path>
-            <path d="M34 14l4-4M30 18l8-2"></path>
-        </svg>
-        <!-- Chili -->
-        <svg class="agri-icon agri-8" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M44 14c2 14-4 28-24 36 8-10 12-20 12-32"></path>
-            <path d="M38 14c2-4 5-6 8-6"></path>
-        </svg>
-        <!-- Corn 2 -->
-        <svg class="agri-icon agri-9" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M32 10c7 0 12 9 12 22s-5 20-12 20-12-7-12-20 5-22 12-22Z"></path>
-            <path d="M22 36c-6 4-10 12-8 18 8 0 14-4 18-10"></path>
-            <path d="M42 36c6 4 10 12 8 18-8 0-14-4-18-10"></path>
-        </svg>
-        <!-- Paddy 2 -->
-        <svg class="agri-icon agri-10" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 54c2-18 12-32 28-42"></path>
-            <ellipse cx="32" cy="24" rx="4" ry="7" transform="rotate(-35 32 24)"></ellipse>
-            <ellipse cx="40" cy="18" rx="4" ry="7" transform="rotate(-25 40 18)"></ellipse>
-            <ellipse cx="26" cy="34" rx="4" ry="7" transform="rotate(-40 26 34)"></ellipse>
-        </svg>
-        <!-- Wheat 2 -->
-        <svg class="agri-icon agri-11" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M32 56V12"></path>
-            <path d="M32 22c-7-3-11-9-10-16 7 3 11 9 10 16Z"></path>
-            <path d="M32 22c7-3 11-9 10-16-7 3-11 9-10 16Z"></path>
-            <path d="M32 36c-8-3-12-10-11-17 8 3 12 10 11 17Z"></path>
-        </svg>
-        <!-- Millet 2 -->
-        <svg class="agri-icon agri-12" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M32 56V26"></path>
-            <circle cx="32" cy="16" r="4"></circle>
-            <circle cx="24" cy="22" r="3.5"></circle>
-            <circle cx="40" cy="22" r="3.5"></circle>
-        </svg>
-        <!-- Tomato 2 -->
-        <svg class="agri-icon agri-13" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="32" cy="36" r="16"></circle>
-            <path d="M32 14v8M24 20l8 2 8-2"></path>
-        </svg>
-        <!-- Leafy Greens 2 -->
-        <svg class="agri-icon agri-14" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 48C18 28 30 14 48 14c0 18-14 34-30 34Z"></path>
-            <path d="M16 50c8-10 18-20 30-30"></path>
-        </svg>
-        <!-- Brinjal 2 -->
-        <svg class="agri-icon agri-15" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M36 16c8 4 12 16 8 28-4 10-16 12-22 6-6-6-2-18 6-26 3-3 5-6 8-8Z"></path>
-            <path d="M34 14l4-4"></path>
-        </svg>
-        <!-- Chili 2 -->
-        <svg class="agri-icon agri-16" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M44 14c2 14-4 28-24 36 8-10 12-20 12-32"></path>
-            <path d="M38 14c2-4 5-6 8-6"></path>
-        </svg>
-    </div>
 
     <!-- ==========================================
      ABOUT US PAGE CONTENT
@@ -284,23 +179,11 @@
     <main class="about-main">
 
         <!-- Section 1: Hero -->
-        <section class="about-hero" aria-labelledby="aboutHeroTitle">
+        <section class="about-hero has-doodles" aria-labelledby="aboutHeroTitle">
+            <img src="assets/images/doodle-paddy.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-bl doodle-on-dark float-1" />
+            <img src="assets/images/doodle-wheat.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-br doodle-wheat-dark doodle-flip float-2" />
             <!-- Single Static Hero Image (Swap assets/images/about-hero.jpg anytime) -->
             <div class="about-hero-bg" aria-hidden="true"></div>
-            <svg class="about-hero-deco about-hero-deco--left" data-parallax="0.05" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 54c2-18 12-32 28-42"></path>
-                <ellipse cx="32" cy="24" rx="4" ry="7" transform="rotate(-35 32 24)"></ellipse>
-                <ellipse cx="40" cy="18" rx="4" ry="7" transform="rotate(-25 40 18)"></ellipse>
-                <ellipse cx="26" cy="34" rx="4" ry="7" transform="rotate(-40 26 34)"></ellipse>
-                <ellipse cx="38" cy="32" rx="4" ry="7" transform="rotate(20 38 32)"></ellipse>
-            </svg>
-            <svg class="about-hero-deco about-hero-deco--right" data-parallax="-0.05" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M32 56V12"></path>
-                <path d="M32 22c-7-3-11-9-10-16 7 3 11 9 10 16Z"></path>
-                <path d="M32 22c7-3 11-9 10-16-7 3-11 9-10 16Z"></path>
-                <path d="M32 36c-8-3-12-10-11-17 8 3 12 10 11 17Z"></path>
-                <path d="M32 36c8-3 12-10 11-17-8 3-12 10-11 17Z"></path>
-            </svg>
 
             <div class="about-hero-inner">
         <h1 class="about-hero-title" id="aboutHeroTitle" data-or="ଓଡ଼ିଶାର ଚାଷୀଙ୍କ ସହ ମିଶି ଜ୍ଞାନକୁ ଅମଳରେ ପରିଣତ କରୁଛୁ" data-en="Turning knowledge into harvests, together with Odisha's farmers">ଓଡ଼ିଶାର ଚାଷୀଙ୍କ ସହ ମିଶି ଜ୍ଞାନକୁ ଅମଳରେ ପରିଣତ କରୁଛୁ</h1>
@@ -310,7 +193,11 @@
         </section>
 
         <!-- Section 2: Who We Are -->
-        <section class="about-section about-section--white" aria-labelledby="aboutWhoTitle">
+        <section class="about-section about-section--white has-doodles" aria-labelledby="aboutWhoTitle">
+            <img src="assets/images/doodle-corn.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-tl float-1" />
+            <img src="assets/images/doodle-paddy.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-tr doodle-flip float-2" />
+            <img src="assets/images/doodle-farmer.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-bl float-3" />
+            <img src="assets/images/doodle-wheat.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-invert doodle-br float-4" />
             <div class="container">
                 <div class="about-who-grid">
                     <div class="about-who-media about-reveal">
@@ -347,7 +234,11 @@
         </section>
 
         <!-- Section 3: Mission & Vision -->
-        <section class="about-section about-section--cream" aria-labelledby="aboutMvTitle">
+        <section class="about-section about-section--cream has-doodles" aria-labelledby="aboutMvTitle">
+            <img src="assets/images/doodle-wheat.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-invert doodle-tl float-2" />
+            <img src="assets/images/doodle-farmer.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-tr doodle-flip float-3" />
+            <img src="assets/images/doodle-corn.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-bl float-4" />
+            <img src="assets/images/doodle-paddy.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-br doodle-flip float-1" />
             <div class="container">
                 <div class="about-header-center about-reveal">
                     <p class="about-kicker" data-or="ଆମର ଦିଗ" data-en="Our Direction">ଆମର ଦିଗ</p>
@@ -376,7 +267,11 @@
         </section>
 
         <!-- Section 4: What We Offer -->
-        <section class="about-section about-section--white" aria-labelledby="aboutOfferTitle">
+        <section class="about-section about-section--white has-doodles" aria-labelledby="aboutOfferTitle">
+            <img src="assets/images/doodle-paddy.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-tl float-3" />
+            <img src="assets/images/doodle-corn.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-tr doodle-flip float-4" />
+            <img src="assets/images/doodle-wheat.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-invert doodle-ml float-1" />
+            <img src="assets/images/doodle-farmer.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-br float-2" />
             <div class="container">
                 <div class="about-header-center about-reveal">
                     <p class="about-kicker" data-or="ଆମେ ଯାହା ଯୋଗାଇଦେଉଛୁ" data-en="What We Offer">ଆମେ ଯାହା ଯୋଗାଇଦେଉଛୁ</p>
@@ -463,7 +358,11 @@
         </section>
 
         <!-- Section 5: Why Choose Us -->
-        <section class="about-section about-section--cream" aria-labelledby="aboutWhyTitle">
+        <section class="about-section about-section--cream has-doodles" aria-labelledby="aboutWhyTitle">
+            <img src="assets/images/doodle-farmer.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-tl doodle-flip float-1" />
+            <img src="assets/images/doodle-wheat.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-invert doodle-tr float-2" />
+            <img src="assets/images/doodle-paddy.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-bl float-3" />
+            <img src="assets/images/doodle-corn.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-br doodle-flip float-4" />
             <div class="container">
                 <div class="about-why-grid">
                     <div class="about-why-media about-reveal">
@@ -532,7 +431,11 @@
         </section>
 
         <!-- Section 6: Core Values -->
-        <section class="about-section about-section--white about-values-section" aria-labelledby="aboutValuesTitle">
+        <section class="about-section about-section--white about-values-section has-doodles" aria-labelledby="aboutValuesTitle">
+            <img src="assets/images/doodle-corn.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-tl float-2" />
+            <img src="assets/images/doodle-paddy.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-tr doodle-flip float-3" />
+            <img src="assets/images/doodle-farmer.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-mr float-4" />
+            <img src="assets/images/doodle-wheat.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-invert doodle-bl float-1" />
             <div class="container">
                 <div class="about-header-center about-reveal">
                     <p class="about-kicker" data-or="ଆମର ମୂଲ୍ୟବୋଧ" data-en="Our Core Values">ଆମର ମୂଲ୍ୟବୋଧ</p>
@@ -576,7 +479,11 @@
         </section>
 
         <!-- Section 7: Team -->
-        <section class="about-section about-section--cream" aria-labelledby="aboutTeamTitle">
+        <section class="about-section about-section--cream has-doodles" aria-labelledby="aboutTeamTitle">
+            <img src="assets/images/doodle-wheat.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-invert doodle-tl float-3" />
+            <img src="assets/images/doodle-farmer.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-tr doodle-flip float-4" />
+            <img src="assets/images/doodle-corn.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-bl float-1" />
+            <img src="assets/images/doodle-paddy.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-br doodle-flip float-2" />
             <div class="container">
                 <div class="about-header-center about-reveal">
                     <p class="about-kicker" data-or="ଆମ ଟିମ୍" data-en="Our Team">ଆମ ଟିମ୍</p>
@@ -613,16 +520,10 @@
         </section>
 
         <!-- Section 8: Final CTA -->
-        <section class="about-cta" aria-labelledby="aboutCtaTitle">
-            <svg class="about-cta-deco about-cta-deco--left" data-parallax="0.04" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M18 48C18 28 30 14 48 14c0 18-14 34-30 34Z"></path>
-                <path d="M16 50c8-10 18-20 30-30"></path>
-            </svg>
-            <svg class="about-cta-deco about-cta-deco--right" data-parallax="-0.04" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M32 10c7 0 12 9 12 22s-5 20-12 20-12-7-12-20 5-22 12-22Z"></path>
-                <path d="M22 36c-6 4-10 12-8 18 8 0 14-4 18-10"></path>
-                <path d="M42 36c6 4 10 12 8 18-8 0-14-4-18-10"></path>
-            </svg>
+        <section class="about-cta has-doodles" aria-labelledby="aboutCtaTitle">
+            <img src="assets/images/doodle-paddy.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-tl doodle-on-dark float-1" />
+            <img src="assets/images/doodle-wheat.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-tr doodle-wheat-dark doodle-flip float-2" />
+            <img src="assets/images/doodle-corn.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-br doodle-on-dark float-3" />
 
             <div class="about-cta-inner about-reveal">
                 <p class="about-kicker about-kicker--light" data-or="ଆମ ସହ ଯୋଡ଼ନ୍ତୁ" data-en="Join Us">ଆମ ସହ ଯୋଡ଼ନ୍ତୁ</p>
@@ -723,6 +624,9 @@
     <script src="about.js"></script>
 </body>
 </html>
+
+
+
 
 
 

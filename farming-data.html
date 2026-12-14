@@ -11,6 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="doodles.css">
     <link rel="stylesheet" href="inner-hero.css">
     </head>
 <body class="inner-page inner-hero-page">
@@ -173,7 +174,9 @@
          INNER PAGE HERO
          Hero Image: assets/images/farming-data-hero.jpg (Upload to assets/images/)
     ========================================== -->
-    <section class="inner-hero" style="--inner-hero-bg: url('assets/images/farming-data-hero.jpg');">
+    <section class="inner-hero has-doodles" style="--inner-hero-bg: url('assets/images/farming-data-hero.jpg');">
+            <img src="assets/images/doodle-corn.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-bl doodle-on-dark float-1" />
+            <img src="assets/images/doodle-wheat.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-br doodle-wheat-dark doodle-flip float-2" />
         <div class="inner-hero-bg" aria-hidden="true"></div>
         <div class="inner-hero-inner">
             <h1 class="inner-hero-title" data-or="ଚାଷ ତଥ୍ୟ" data-en="Farming Data">ଚାଷ ତଥ୍ୟ</h1>
@@ -181,7 +184,13 @@
         </div>
     </section>
 
-    <main class="page-content-empty" style="min-height: 60vh;"></main>
+    <main class="page-content-empty has-doodles" style="min-height: 60vh;">
+            <img src="assets/images/doodle-paddy.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-tl float-1" />
+            <img src="assets/images/doodle-wheat.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-invert doodle-tr doodle-flip float-2" />
+            <img src="assets/images/doodle-farmer.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-ml float-3" />
+            <img src="assets/images/doodle-corn.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-mr doodle-flip float-4" />
+            <img src="assets/images/doodle-wheat.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-invert doodle-bl float-2" />
+            <img src="assets/images/doodle-farmer.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-br doodle-flip float-1" /></main>
 
 <footer class="site-footer" id="footer">
         <svg class="footer-botanical footer-botanical-left" viewBox="0 0 180 180" aria-hidden="true"><path d="M18 164C52 90 94 47 166 16M47 132C31 107 34 79 59 64c8 28 1 52-12 68ZM83 94c-3-28 12-49 40-57 1 28-13 48-40 57ZM111 61c4-24 22-38 45-39-3 22-19 37-45 39Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
@@ -263,6 +272,9 @@
     <script src="inner-hero.js"></script>
 </body>
 </html>
+
+
+
 
 
 

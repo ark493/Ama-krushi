@@ -11,6 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="doodles.css">
     <link rel="stylesheet" href="inner-hero.css">
         <style id="newsCardStyles">
         body.news-page main.news-main { width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: 0 0 100px; }
@@ -196,7 +197,9 @@
          INNER PAGE HERO
          Hero Image: assets/images/news-hero.jpg (Upload to assets/images/)
     ========================================== -->
-    <section class="inner-hero" style="--inner-hero-bg: url('assets/images/news-hero.jpg');">
+    <section class="inner-hero has-doodles" style="--inner-hero-bg: url('assets/images/news-hero.jpg');">
+            <img src="assets/images/doodle-paddy.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-bl doodle-on-dark float-1" />
+            <img src="assets/images/doodle-wheat.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-br doodle-wheat-dark doodle-flip float-2" />
         <div class="inner-hero-bg" aria-hidden="true"></div>
         <div class="inner-hero-inner">
             <h1 class="inner-hero-title" data-or="କୃଷି ଖବର" data-en="Agriculture News">କୃଷି ଖବର</h1>
@@ -204,7 +207,13 @@
         </div>
     </section>
 
-    <main class="news-main">
+    <main class="news-main has-doodles">
+            <img src="assets/images/doodle-corn.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-tl float-1" />
+            <img src="assets/images/doodle-wheat.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-invert doodle-tr doodle-flip float-2" />
+            <img src="assets/images/doodle-farmer.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-ml float-3" />
+            <img src="assets/images/doodle-paddy.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-mr doodle-flip float-4" />
+            <img src="assets/images/doodle-wheat.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-invert doodle-bl float-2" />
+            <img src="assets/images/doodle-corn.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-br doodle-flip float-1" />
         <section class="featured-post" aria-labelledby="featured-title">
             <div class="featured-image"><img src="assets/images/intro-farmer.jpg" alt="Farmer standing in an Odisha paddy field"></div>
             <article class="featured-copy">
@@ -302,6 +311,9 @@
     <script src="inner-hero.js"></script>
 </body>
 </html>
+
+
+
 
 
 

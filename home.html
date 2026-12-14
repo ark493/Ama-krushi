@@ -11,6 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="doodles.css">
 </head>
 <body>
     <!-- Page Buffering & Navigation Overlay (Ama Krushi Animation) -->
@@ -169,112 +170,6 @@
     </header>
 
     <!-- Universal Floating Crop & Veggie Background (Visible Behind Non-Hero Sections) -->
-    <!-- ==========================================
-     FLOATING AGRICULTURAL BACKGROUND
-     Purpose: Ambient animated crop & vegetable SVG background layer.
-     Used in: home.html, about.html, features.html, farming-data.html, contact.html
-========================================== -->
-    <div class="agri-float-bg" aria-hidden="true">
-        <!-- Corn -->
-        <svg class="agri-icon agri-1" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M32 10c7 0 12 9 12 22s-5 20-12 20-12-7-12-20 5-22 12-22Z"></path>
-            <path d="M22 36c-6 4-10 12-8 18 8 0 14-4 18-10"></path>
-            <path d="M42 36c6 4 10 12 8 18-8 0-14-4-18-10"></path>
-            <path d="M26 20h12M24 28h16M25 36h14"></path>
-        </svg>
-        <!-- Paddy -->
-        <svg class="agri-icon agri-2" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 54c2-18 12-32 28-42"></path>
-            <ellipse cx="32" cy="24" rx="4" ry="7" transform="rotate(-35 32 24)"></ellipse>
-            <ellipse cx="40" cy="18" rx="4" ry="7" transform="rotate(-25 40 18)"></ellipse>
-            <ellipse cx="26" cy="34" rx="4" ry="7" transform="rotate(-40 26 34)"></ellipse>
-            <ellipse cx="38" cy="32" rx="4" ry="7" transform="rotate(20 38 32)"></ellipse>
-        </svg>
-        <!-- Wheat -->
-        <svg class="agri-icon agri-3" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M32 56V12"></path>
-            <path d="M32 22c-7-3-11-9-10-16 7 3 11 9 10 16Z"></path>
-            <path d="M32 22c7-3 11-9 10-16-7 3-11 9-10 16Z"></path>
-            <path d="M32 36c-8-3-12-10-11-17 8 3 12 10 11 17Z"></path>
-            <path d="M32 36c8-3 12-10 11-17-8 3-12 10-11 17Z"></path>
-        </svg>
-        <!-- Millet -->
-        <svg class="agri-icon agri-4" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M32 56V26"></path>
-            <circle cx="32" cy="16" r="4"></circle>
-            <circle cx="24" cy="22" r="3.5"></circle>
-            <circle cx="40" cy="22" r="3.5"></circle>
-            <circle cx="26" cy="31" r="3.5"></circle>
-            <circle cx="38" cy="31" r="3.5"></circle>
-        </svg>
-        <!-- Tomato -->
-        <svg class="agri-icon agri-5" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="32" cy="36" r="16"></circle>
-            <path d="M32 14v8M24 20l8 2 8-2"></path>
-        </svg>
-        <!-- Leafy Greens -->
-        <svg class="agri-icon agri-6" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 48C18 28 30 14 48 14c0 18-14 34-30 34Z"></path>
-            <path d="M16 50c8-10 18-20 30-30"></path>
-        </svg>
-        <!-- Brinjal -->
-        <svg class="agri-icon agri-7" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M36 16c8 4 12 16 8 28-4 10-16 12-22 6-6-6-2-18 6-26 3-3 5-6 8-8Z"></path>
-            <path d="M34 14l4-4M30 18l8-2"></path>
-        </svg>
-        <!-- Chili -->
-        <svg class="agri-icon agri-8" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M44 14c2 14-4 28-24 36 8-10 12-20 12-32"></path>
-            <path d="M38 14c2-4 5-6 8-6"></path>
-        </svg>
-        <!-- Corn 2 -->
-        <svg class="agri-icon agri-9" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M32 10c7 0 12 9 12 22s-5 20-12 20-12-7-12-20 5-22 12-22Z"></path>
-            <path d="M22 36c-6 4-10 12-8 18 8 0 14-4 18-10"></path>
-            <path d="M42 36c6 4 10 12 8 18-8 0-14-4-18-10"></path>
-        </svg>
-        <!-- Paddy 2 -->
-        <svg class="agri-icon agri-10" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 54c2-18 12-32 28-42"></path>
-            <ellipse cx="32" cy="24" rx="4" ry="7" transform="rotate(-35 32 24)"></ellipse>
-            <ellipse cx="40" cy="18" rx="4" ry="7" transform="rotate(-25 40 18)"></ellipse>
-            <ellipse cx="26" cy="34" rx="4" ry="7" transform="rotate(-40 26 34)"></ellipse>
-        </svg>
-        <!-- Wheat 2 -->
-        <svg class="agri-icon agri-11" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M32 56V12"></path>
-            <path d="M32 22c-7-3-11-9-10-16 7 3 11 9 10 16Z"></path>
-            <path d="M32 22c7-3 11-9 10-16-7 3-11 9-10 16Z"></path>
-            <path d="M32 36c-8-3-12-10-11-17 8 3 12 10 11 17Z"></path>
-        </svg>
-        <!-- Millet 2 -->
-        <svg class="agri-icon agri-12" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M32 56V26"></path>
-            <circle cx="32" cy="16" r="4"></circle>
-            <circle cx="24" cy="22" r="3.5"></circle>
-            <circle cx="40" cy="22" r="3.5"></circle>
-        </svg>
-        <!-- Tomato 2 -->
-        <svg class="agri-icon agri-13" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="32" cy="36" r="16"></circle>
-            <path d="M32 14v8M24 20l8 2 8-2"></path>
-        </svg>
-        <!-- Leafy Greens 2 -->
-        <svg class="agri-icon agri-14" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 48C18 28 30 14 48 14c0 18-14 34-30 34Z"></path>
-            <path d="M16 50c8-10 18-20 30-30"></path>
-        </svg>
-        <!-- Brinjal 2 -->
-        <svg class="agri-icon agri-15" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M36 16c8 4 12 16 8 28-4 10-16 12-22 6-6-6-2-18 6-26 3-3 5-6 8-8Z"></path>
-            <path d="M34 14l4-4"></path>
-        </svg>
-        <!-- Chili 2 -->
-        <svg class="agri-icon agri-16" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M44 14c2 14-4 28-24 36 8-10 12-20 12-32"></path>
-            <path d="M38 14c2-4 5-6 8-6"></path>
-        </svg>
-    </div>
 
     <main>
         <!-- Hero Section (Multi-Photo Auto-Sliding Background) -->
@@ -283,7 +178,9 @@
      Purpose: Multi-photo auto-sliding hero banner with bilingual headline, CTAs, and farmer cutouts.
      Used in: home.html
 ========================================== -->
-    <section class="hero hero-cinematic" id="hero">
+    <section class="hero hero-cinematic has-doodles" id="hero">
+            <img src="assets/images/doodle-paddy.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-bl doodle-on-dark float-1" />
+            <img src="assets/images/doodle-wheat.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-br doodle-wheat-dark doodle-flip float-2" />
             <div class="hero-slider" id="heroSlider" aria-hidden="true">
                 <div class="hero-slide active" style="background-image: url('assets/images/hero-paddy.jpg');"></div>
                 <div class="hero-slide" style="background-image: url('assets/images/odisha-focus.jpg');"></div>
@@ -291,17 +188,6 @@
                 <div class="hero-slide" style="background-image: url('assets/images/cat-weather.jpg');"></div>
             </div>
             <div class="hero-overlay" aria-hidden="true"></div>
-
-            <!-- Subtle Decorative Floating Wheat SVG -->
-            <svg class="hero-wheat-deco" viewBox="0 0 80 140" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M40 132V16"></path>
-                <path d="M40 34c-10-4-16-14-14-24 10 4 16 14 14 24Z"></path>
-                <path d="M40 34c10-4 16-14 14-24-10 4-16 14-14 24Z"></path>
-                <path d="M40 58c-12-4-18-16-16-26 11 4 18 16 16 26Z"></path>
-                <path d="M40 58c12-4 18-16 16-26-11 4-18 16-16 26Z"></path>
-                <path d="M40 84c-12-4-18-16-16-26 11 4 18 16 16 26Z"></path>
-                <path d="M40 84c12-4 18-16 16-26-11 4-18 16-16 26Z"></path>
-            </svg>
 
             <div class="hero-content">
                 <h1 class="hero-title" data-or="ଆଧୁନିକ କୃଷିର ନୂଆ ଦିଗ, ଚାଷୀଙ୍କ ପାଇଁ ନୂଆ ସମ୍ଭାବନା।" data-en="A New Direction for Modern Farming, New Possibilities for Farmers.">ଆଧୁନିକ କୃଷିର ନୂଆ ଦିଗ, ଚାଷୀଙ୍କ ପାଇଁ ନୂଆ ସମ୍ଭାବନା।</h1>
@@ -381,7 +267,11 @@
      Purpose: Two-column platform overview with benefits list, phone CTA, and Odisha farmer counter.
      Used in: home.html
 ========================================== -->
-    <section class="about-platform-section reveal" id="about">
+    <section class="about-platform-section reveal has-doodles" id="about">
+            <img src="assets/images/doodle-paddy.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-tl float-1" />
+            <img src="assets/images/doodle-corn.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-tr doodle-flip float-2" />
+            <img src="assets/images/doodle-farmer.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-bl float-3" />
+            <img src="assets/images/doodle-wheat.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-invert doodle-br doodle-flip float-4" />
             <div class="container about-platform-grid">
                 <div class="about-platform-copy">
                     <span class="about-eyebrow">
@@ -461,7 +351,11 @@
      Purpose: Interactive 7-tab showcase of Ama Krushi agricultural services.
      Used in: home.html
 ========================================== -->
-    <section class="vision-section features-offer-section" id="features">
+    <section class="vision-section features-offer-section has-doodles" id="features">
+            <img src="assets/images/doodle-corn.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-tl float-2" />
+            <img src="assets/images/doodle-wheat.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-invert doodle-tr float-3" />
+            <img src="assets/images/doodle-farmer.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-bl doodle-soft float-4" />
+            <img src="assets/images/doodle-paddy.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-br doodle-flip float-1" />
             <div class="container">
                 <div class="section-header-center">
                     <span class="section-kicker" data-or="ଆମର ସୁବିଧା" data-en="Our Features">ଆମର ସୁବିଧା</span>
@@ -615,7 +509,11 @@
      mission and key differentiators.
      Used in: Homepage.
 ========================================== -->
-        <section class="why-choose-section reveal" id="why-choose-us">
+        <section class="why-choose-section reveal has-doodles" id="why-choose-us">
+            <img src="assets/images/doodle-wheat.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-invert doodle-tl float-3" />
+            <img src="assets/images/doodle-farmer.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-tr doodle-flip float-1" />
+            <img src="assets/images/doodle-corn.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-bl float-4" />
+            <img src="assets/images/doodle-paddy.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-br doodle-flip float-2" />
             <div class="container why-choose-grid">
                 <div class="why-choose-media">
                     <div class="why-choose-photo-main">
@@ -672,7 +570,11 @@
      Purpose: 3D raised-relief interactive 30-district map of Odisha with beneficiary counts.
      Used in: home.html
 ========================================== -->
-        <section class="odisha-map-section" id="odisha-map">
+        <section class="odisha-map-section has-doodles" id="odisha-map">
+            <img src="assets/images/doodle-farmer.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-tl doodle-flip float-1" />
+            <img src="assets/images/doodle-corn.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-tr float-2" />
+            <img src="assets/images/doodle-wheat.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-invert doodle-ml float-3" />
+            <img src="assets/images/doodle-paddy.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-br float-4" />
             <div class="container">
                 <div class="section-header-center">
                     <span class="section-kicker" data-or="ଓଡ଼ିଶା ଜିଲ୍ଲା ମାନଚିତ୍ର" data-en="Odisha District Map">ଓଡ଼ିଶା ଜିଲ୍ଲା ମାନଚିତ୍ର</span>
@@ -765,7 +667,11 @@
      Purpose: Top-centered header, two-column farmer photo + box-free testimonial carousel, and animated rice-flower border.
      Used in: home.html
 ========================================== -->
-        <section class="testimonials-section reveal" id="testimonials">
+        <section class="testimonials-section reveal has-doodles" id="testimonials">
+            <img src="assets/images/doodle-paddy.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-tl float-1" />
+            <img src="assets/images/doodle-corn.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-tr doodle-flip float-2" />
+            <img src="assets/images/doodle-wheat.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-invert doodle-mr float-3" />
+            <img src="assets/images/doodle-farmer.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-bl float-4" />
             <div class="container">
                 <div class="testimonials-header">
                     <span class="about-eyebrow">
@@ -832,7 +738,10 @@
      Purpose: Full-bleed bottom banner inviting farmers to explore Ama Krushi.
      Used in: home.html
 ========================================== -->
-    <section class="cta-section reveal" id="cta">
+    <section class="cta-section reveal has-doodles" id="cta">
+            <img src="assets/images/doodle-wheat.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-tl doodle-wheat-dark float-1" />
+            <img src="assets/images/doodle-corn.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-tr doodle-on-dark doodle-flip float-2" />
+            <img src="assets/images/doodle-paddy.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-br doodle-on-dark float-3" />
             <div class="cta-bg" style="background-image: url('assets/images/hero-paddy.jpg');" aria-hidden="true"></div>
             <div class="cta-overlay" aria-hidden="true"></div>
             <div class="container cta-inner">
@@ -930,6 +839,9 @@
     <script src="home.js"></script>
 </body>
 </html>
+
+
+
 
 
 
