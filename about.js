@@ -1,4 +1,4 @@
-/* Ama Krushi About Us — page enhancements.
+﻿/* Ama Krushi About Us — page enhancements.
    Kept separate from home.js so the shared script stays untouched.
 
    Progressive enhancement rules:
@@ -108,9 +108,44 @@
         });
     }
 
+    
+    /* HERO SCROLL INTERACTION: desktop-only (>= 992px) subtle parallax & fade */
+    function initAboutHeroScroll() {
+        if (prefersReduced) return;
+        var hero = document.querySelector('.about-page .about-hero');
+        var bg = hero ? hero.querySelector('.about-hero-bg') : null;
+        var inner = hero ? hero.querySelector('.about-hero-inner') : null;
+        if (!hero || !bg) return;
+
+        var ticking = false;
+        function update() {
+            ticking = false;
+            if (window.innerWidth < 992) {
+                bg.style.transform = '';
+                if (inner) inner.style.opacity = '';
+                return;
+            }
+            var scrollY = Math.max(0, window.pageYOffset || docEl.scrollTop || 0);
+            var h = hero.offsetHeight || 520;
+            var progress = Math.min(scrollY / h, 1);
+            var offset = Math.min(scrollY * 0.16, 88);
+            bg.style.transform = 'translate3d(0,' + offset.toFixed(2) + 'px,0)';
+            if (inner) {
+                inner.style.opacity = String(Math.max(0.35, 1 - progress * 0.65));
+            }
+        }
+
+        window.addEventListener('scroll', function () {
+            if (ticking) return;
+            ticking = true;
+            window.requestAnimationFrame(update);
+        }, { passive: true });
+    }
     onReady(function () {
         applyStagger();
         initReveal();
         initParallax();
+        initAboutHeroScroll();
     });
 })();
+

@@ -1,4 +1,4 @@
-/* ==========================================
+﻿/* ==========================================
    ABOUT US PAGE
    Scoped under body.about-page so nothing
    here can leak into the other pages.
@@ -27,24 +27,12 @@
    Inner pages previously had a cream background behind it, so the links
    vanished. This scoped scrim keeps the shared markup untouched while
    guaranteeing contrast above whatever hero image is used. */
-.about-page .about-main::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: calc(var(--header-tab-height) + 4px);
-    z-index: 2;
-    background: linear-gradient(180deg, rgba(9, 32, 11, 0.52) 0%, rgba(9, 32, 11, 0.22) 62%, transparent 100%);
-    pointer-events: none;
-}
+/* Scrim moved onto .about-hero::after for full-bleed edge-to-edge alignment */\r\n.about-page .site-header {\r\n    z-index: 50;\r\n}
 
 @media (max-width: 992px) {
     /* Mobile/tablet header is a solid cream bar with a hamburger,
        so the scrim is neither needed nor visible. */
-    .about-page .about-main::before {
-        display: none;
-    }
+    /* Scrim moved onto .about-hero::after for full-bleed edge-to-edge alignment */\r\n.about-page .site-header {\r\n    z-index: 50;\r\n}
 }
 
 /* Shared header/footer contrast nudges.
@@ -165,29 +153,39 @@
 .about-page .about-hero {
     position: relative;
     z-index: 1;
-    width: calc(100% - 94px);
-    max-width: 1380px;
-    min-height: clamp(500px, 64vh, 640px);
-    margin: 0 auto clamp(40px, 5vw, 60px);
-    padding: var(--about-header-clear) 24px clamp(56px, 6vw, 84px);
+    width: auto;
+    max-width: none;
+    min-height: clamp(460px, 60vh, 600px);
+    margin: 0 var(--page-gutter) clamp(40px, 5vw, 60px);
+    padding: clamp(130px, 16vh, 170px) 24px clamp(64px, 9vh, 96px);
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    border-radius: 34px;
+    border-radius: 36px;
     text-align: center;
     color: #ffffff;
-    background: #123f16 url("assets/images/hero-paddy.jpg") center / cover no-repeat;
+    background: #123f16;
     isolation: isolate;
 }
 
-.about-page .about-hero::before {
+/* Single Static Hero Image (Swap assets/images/about-hero.jpg anytime) */
+.about-page .about-hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: url("assets/images/about-hero.jpg"), url("assets/images/hero-paddy.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.about-page .about-hero::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 1;
-    background:
-        linear-gradient(180deg, rgba(9, 34, 12, 0.80) 0%, rgba(13, 48, 16, 0.58) 45%, rgba(21, 68, 15, 0.80) 100%);
+    background: linear-gradient(180deg, rgba(20, 32, 18, 0.56) 0%, rgba(20, 32, 18, 0.42) 48%, rgba(20, 32, 18, 0.62) 100%);
     pointer-events: none;
 }
 
@@ -960,13 +958,23 @@
     }
 
     .about-page .about-hero {
-        width: calc(100% - 32px);
-        min-height: 440px;
-        margin-bottom: 34px;
-        border-radius: 26px;
-        padding-top: 46px;
-        padding-bottom: 56px;
-    }
+    position: relative;
+    z-index: 1;
+    width: auto;
+    max-width: none;
+    min-height: clamp(460px, 60vh, 600px);
+    margin: 0 var(--page-gutter) clamp(40px, 5vw, 60px);
+    padding: clamp(130px, 16vh, 170px) 24px clamp(64px, 9vh, 96px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 36px;
+    text-align: center;
+    color: #ffffff;
+    background: #123f16;
+    isolation: isolate;
+}
 
     .about-page .about-who-grid,
     .about-page .about-why-grid {
@@ -1010,11 +1018,23 @@
     }
 
     .about-page .about-hero {
-        min-height: 400px;
-        padding-top: 42px;
-        padding-inline: 18px;
-        border-radius: 22px;
-    }
+    position: relative;
+    z-index: 1;
+    width: auto;
+    max-width: none;
+    min-height: clamp(460px, 60vh, 600px);
+    margin: 0 var(--page-gutter) clamp(40px, 5vw, 60px);
+    padding: clamp(130px, 16vh, 170px) 24px clamp(64px, 9vh, 96px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 36px;
+    text-align: center;
+    color: #ffffff;
+    background: #123f16;
+    isolation: isolate;
+}
 
     .about-page .about-hero-deco {
         opacity: 0.5;
@@ -1055,9 +1075,23 @@
 
 @media (max-width: 390px) {
     .about-page .about-hero {
-        width: calc(100% - 24px);
-        padding-inline: 14px;
-    }
+    position: relative;
+    z-index: 1;
+    width: auto;
+    max-width: none;
+    min-height: clamp(460px, 60vh, 600px);
+    margin: 0 var(--page-gutter) clamp(40px, 5vw, 60px);
+    padding: clamp(130px, 16vh, 170px) 24px clamp(64px, 9vh, 96px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 36px;
+    text-align: center;
+    color: #ffffff;
+    background: #123f16;
+    isolation: isolate;
+}
 
     .about-page .about-hero-title {
         font-size: 1.85rem;
@@ -1100,3 +1134,94 @@
         transition: none;
     }
 }
+
+/* ==========================================
+   HERO CINEMATIC ANIMATION CSS
+========================================== */
+
+/* HERO BACKGROUND ZOOM */
+@keyframes aboutHeroBgZoom {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.08); }
+}
+
+.about-page .about-hero-bg {
+    animation: aboutHeroBgZoom 18s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+/* HERO HEADING REVEAL */
+@keyframes aboutHeroTitleReveal {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 24px, 0);
+        clip-path: inset(0 0 100% 0);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+.about-page .about-hero-inner {
+    animation: none;
+    position: relative;
+    z-index: 2;
+}
+
+.about-page .about-hero-title {
+    animation: aboutHeroTitleReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    will-change: transform, opacity;
+}
+
+/* HERO DESCRIPTION REVEAL */
+@keyframes aboutHeroFadeUp {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.about-page .about-hero-text {
+    animation: aboutHeroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+    will-change: transform, opacity;
+}
+
+/* HERO CTA ANIMATION */
+.about-page .about-hero-tags {
+    animation: aboutHeroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+    will-change: transform, opacity;
+}
+
+.about-page .about-hero-tags li {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease;
+}
+
+.about-page .about-hero-tags li:hover {
+    transform: translateY(-2px);
+}
+
+/* HERO SCROLL INTERACTION */
+.about-page .about-hero-bg,
+.about-page .about-hero-inner {
+    transition: opacity 0.12s linear;
+}
+
+/* HERO REDUCED MOTION SUPPORT */
+@media (prefers-reduced-motion: reduce) {
+    .about-page .about-hero-bg,
+    .about-page .about-hero-title,
+    .about-page .about-hero-text,
+    .about-page .about-hero-tags {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+    }
+}
+

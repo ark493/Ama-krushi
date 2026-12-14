@@ -3921,3 +3921,92 @@ html[lang="or"] .hero h1 {
         --rice-h: 160px;
     }
 }
+
+/* ==========================================
+   HERO CINEMATIC ANIMATION CSS
+========================================== */
+
+/* HERO BACKGROUND ZOOM */
+@keyframes heroCinematicZoom {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.07); }
+}
+
+.hero-cinematic .hero-slide.active {
+    animation: heroCinematicZoom 11s ease-in-out infinite alternate;
+    will-change: transform, opacity;
+}
+
+/* HERO HEADING REVEAL */
+@keyframes heroCinematicTitleReveal {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 24px, 0);
+        clip-path: inset(0 0 100% 0);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+.hero-cinematic .hero-content {
+    animation: none;
+}
+
+.hero-cinematic .hero-title {
+    animation: heroCinematicTitleReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+    will-change: transform, opacity;
+}
+
+/* HERO DESCRIPTION REVEAL */
+@keyframes heroCinematicFadeUp {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.hero-cinematic .hero-subtitle {
+    animation: heroCinematicFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+    will-change: transform, opacity;
+}
+
+/* HERO CTA ANIMATION */
+.hero-cinematic .hero-actions {
+    animation: heroCinematicFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.46s both;
+    will-change: transform, opacity;
+}
+
+.hero-cinematic .hero-actions .btn {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero-cinematic .hero-actions .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(26, 36, 24, 0.24);
+}
+
+/* HERO SCROLL INTERACTION */
+.hero-cinematic .hero-slider,
+.hero-cinematic .hero-content {
+    transition: opacity 0.12s linear;
+}
+
+/* HERO REDUCED MOTION SUPPORT */
+@media (prefers-reduced-motion: reduce) {
+    .hero-cinematic .hero-slide.active,
+    .hero-cinematic .hero-title,
+    .hero-cinematic .hero-subtitle,
+    .hero-cinematic .hero-actions {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+    }
+}

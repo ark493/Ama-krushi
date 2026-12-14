@@ -1,0 +1,169 @@
+/* ==========================================
+   SHARED INNER PAGE HERO & NOTCHED HEADER
+   Used in: features.html, farming-data.html, news.html, contact.html
+========================================== */
+
+.inner-hero-page .site-header {
+    z-index: 50;
+}
+
+.inner-hero {
+    position: relative;
+    z-index: 1;
+    width: auto;
+    max-width: none;
+    min-height: clamp(360px, 50vh, 520px);
+    margin: 0 var(--page-gutter) clamp(40px, 5vw, 60px);
+    padding: clamp(130px, 16vh, 170px) 24px clamp(64px, 9vh, 96px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 36px;
+    text-align: center;
+    color: #ffffff;
+    background: #123f16;
+    isolation: isolate;
+}
+
+/* Single Static Hero Image (Set --inner-hero-bg per page; falls back to hero-paddy.jpg) */
+.inner-hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: var(--inner-hero-bg, url("assets/images/hero-paddy.jpg")), url("assets/images/hero-paddy.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.inner-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(20, 32, 18, 0.56) 0%, rgba(20, 32, 18, 0.42) 48%, rgba(20, 32, 18, 0.62) 100%);
+    pointer-events: none;
+}
+
+.inner-hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+.inner-hero-title {
+    color: #ffffff;
+    font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+}
+
+.inner-hero-text {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: clamp(1rem, 1.35vw, 1.18rem);
+    line-height: 1.65;
+    max-width: 660px;
+    margin: 0 auto;
+}
+
+/* ==========================================
+   HERO CINEMATIC ANIMATION CSS
+========================================== */
+
+/* HERO BACKGROUND ZOOM */
+@keyframes innerHeroBgZoom {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.08); }
+}
+
+.inner-hero-bg {
+    animation: innerHeroBgZoom 18s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+/* HERO HEADING REVEAL */
+@keyframes innerHeroTitleReveal {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 24px, 0);
+        clip-path: inset(0 0 100% 0);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+.inner-hero-title {
+    animation: innerHeroTitleReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    will-change: transform, opacity;
+}
+
+/* HERO DESCRIPTION REVEAL */
+@keyframes innerHeroFadeUp {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.inner-hero-text {
+    animation: innerHeroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+    will-change: transform, opacity;
+}
+
+/* HERO SCROLL INTERACTION */
+.inner-hero-bg,
+.inner-hero-inner {
+    transition: opacity 0.12s linear;
+}
+
+/* ==========================================
+   RESPONSIVE INNER HERO
+========================================== */
+@media (max-width: 992px) {
+    .inner-hero {
+        width: auto;
+        min-height: 360px;
+        margin: 0 16px 34px;
+        border-radius: 26px;
+        padding: 112px 20px 56px;
+    }
+}
+
+@media (max-width: 700px) {
+    .inner-hero {
+        min-height: 320px;
+        margin: 0 16px 28px;
+        padding: 104px 18px 48px;
+        border-radius: 22px;
+    }
+}
+
+@media (max-width: 390px) {
+    .inner-hero {
+        margin: 0 12px 24px;
+        padding-inline: 14px;
+    }
+}
+
+/* HERO REDUCED MOTION SUPPORT */
+@media (prefers-reduced-motion: reduce) {
+    .inner-hero-bg,
+    .inner-hero-title,
+    .inner-hero-text {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+    }
+}
