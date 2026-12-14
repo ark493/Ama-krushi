@@ -141,11 +141,78 @@
             window.requestAnimationFrame(update);
         }, { passive: true });
     }
+
+    /* In-content brand emphasis.
+       The shared language switcher rewrites [data-or][data-en] textContent,
+       which removes any inner markup. Wrap the brand name inside the page body
+       after every swap; the header/footer wordmark sits outside .about-main
+       and is deliberately untouched. */
+    function markBrandMentions() {
+        var root = document.querySelector('.about-page .about-main');
+        if (!root || !document.createTreeWalker) return;
+
+        var lang = document.documentElement.lang === 'en' ? 'en' : 'or';
+        var needle = lang === 'en' ? 'Ama Krushi' : 'ଆମ କୃଷି';
+
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: function (node) {
+                var parent = node.parentElement;
+                if (!parent || !node.nodeValue || node.nodeValue.indexOf(needle) === -1) {
+                    return NodeFilter.FILTER_REJECT;
+                }
+                if (parent.closest('.about-brand-mention')) {
+                    return NodeFilter.FILTER_REJECT;
+                }
+                return NodeFilter.FILTER_ACCEPT;
+            }
+        });
+
+        var targets = [];
+        while (walker.nextNode()) {
+            targets.push(walker.currentNode);
+        }
+
+        targets.forEach(function (node) {
+            var text = node.nodeValue;
+            var fragment = document.createDocumentFragment();
+            var from = 0;
+            var at = text.indexOf(needle);
+
+            while (at !== -1) {
+                if (at > from) {
+                    fragment.appendChild(document.createTextNode(text.slice(from, at)));
+                }
+                var mark = document.createElement('span');
+                mark.className = 'about-brand-mention';
+                mark.textContent = needle;
+                fragment.appendChild(mark);
+                from = at + needle.length;
+                at = text.indexOf(needle, from);
+            }
+
+            if (from < text.length) {
+                fragment.appendChild(document.createTextNode(text.slice(from)));
+            }
+            node.parentNode.replaceChild(fragment, node);
+        });
+    }
+
     onReady(function () {
         applyStagger();
         initReveal();
         initParallax();
         initAboutHeroScroll();
+        markBrandMentions();
     });
+
+    /* Re-apply after the shared switcher swaps the copy. Capture phase plus a
+       timeout keeps this independent of home.js internals. */
+    document.addEventListener('click', function (event) {
+        var target = event.target;
+        if (!target || !target.closest) return;
+        if (target.closest('.lang-btn[data-lang]')) {
+            window.setTimeout(markBrandMentions, 0);
+        }
+    }, true);
 })();
 
