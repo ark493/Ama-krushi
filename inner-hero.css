@@ -1,4 +1,4 @@
-/* ==========================================
+﻿/* ==========================================
    SHARED INNER PAGE HERO & NOTCHED HEADER
    Used in: features.html, farming-data.html, news.html, contact.html
 ========================================== */
@@ -165,5 +165,26 @@
         opacity: 1 !important;
         transform: none !important;
         clip-path: none !important;
+    }
+}
+
+/* CROSS-DESKTOP INNER HERO FRAMING */
+@media (min-width: 993px) {
+    .inner-hero-page .site-header,
+    .inner-hero {
+        max-width: 1480px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .inner-hero {
+        min-height: clamp(340px, 28vw, 450px);
+    }
+    .inner-hero-bg {
+        background-position: center 22%;
+    }
+    .inner-hero-inner {
+        max-width: 1240px;
+        margin-inline: auto;
+        padding: clamp(104px, 11vw, 138px) clamp(36px, 5.5vw, 88px) clamp(64px, 7vw, 96px);
     }
 }
