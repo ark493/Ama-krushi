@@ -1,4 +1,4 @@
-/* ==========================================
+﻿/* ==========================================
    ABOUT US PAGE
    Scoped under body.about-page so nothing
    here can leak into the other pages.
@@ -1232,27 +1232,30 @@
 }
 
 
-/* CROSS-DESKTOP ABOUT HERO FRAMING */
+/* PROPORTIONAL ABOUT HERO & CONTAINER */
 @media (min-width: 993px) {
     .about-page .site-header,
     .about-page .about-hero {
-        max-width: 1480px;
+        width: calc(100% - clamp(24px, 3.2vw, 56px));
+        max-width: none;
         margin-left: auto;
         margin-right: auto;
     }
     .about-page .about-hero {
-        min-height: clamp(340px, 28vw, 450px);
+        height: clamp(320px, 27vw, 460px);
+        min-height: 320px;
     }
     .about-page .about-hero-bg {
         background-position: center 22%;
     }
     .about-page .about-hero-inner {
-        max-width: 1240px;
-        margin-inline: auto;
-        padding: clamp(104px, 11vw, 138px) clamp(36px, 5.5vw, 88px) clamp(64px, 7vw, 96px);
+        max-width: none;
+        width: 100%;
+        padding: clamp(96px, 7.8vw, 140px) clamp(44px, 6.2vw, 118px) clamp(44px, 4vw, 72px);
     }
 }
 
+<<<<<<< HEAD
 /* ==========================================
    ABOUT ENHANCEMENTS — additive only
    Scoped to .about-page. No existing
@@ -1300,3 +1303,27 @@
         transform: none;
     }
 }
+=======
+@media (max-width: 992px) {
+    .about-page .about-hero {
+        width: calc(100% - 24px);
+    }
+}
+
+@media (max-width: 640px) {
+    .about-page .about-hero {
+        width: calc(100% - 16px);
+    }
+}
+
+/* Force-remove brand yellow dot everywhere */
+html body .brand-name::after,
+html body span.brand-name::after {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+>>>>>>> 5de0babba6a26fc6a35eebea326b345fe25ca803

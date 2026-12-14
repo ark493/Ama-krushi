@@ -1,4 +1,4 @@
-/* ==========================================
+﻿/* ==========================================
    DESIGN TOKENS & GLOBAL BASE
 ========================================== */
 
@@ -4090,8 +4090,6 @@ html[lang="or"] .hero h1 {
     display: inline-flex;
     align-items: center;
 }
-
-.home-page .brand-name::after,
 .home-page .footer-brand-lockup strong::after {
     content: "";
     flex: 0 0 auto;
@@ -4107,16 +4105,13 @@ html[lang="or"] .hero h1 {
 .home-page .footer-brand-lockup:hover strong {
     color: var(--green-primary) !important;
 }
-
-.home-page .brand-lockup:hover .brand-name::after,
 .home-page .footer-brand-lockup:hover strong::after {
     transform: scale(1.4);
 }
 
 /* The mobile brand tab is only 112px wide, so the signature
    dot shrinks instead of squeezing the wordmark. */
-@media (max-width: 992px) {
-    .home-page .brand-name::after { content: none !important; display: none !important; }
+@media (max-width: 992px) {/* removed yellow dot */
 }
 
 /* ---------- Heading typography ----------
@@ -4213,32 +4208,133 @@ html[lang="or"] .hero h1 {
 }
 
 /* ==========================================
-   CROSS-DESKTOP HERO FRAMING & BRAND POLISH
+   PROPORTIONAL HERO & UNIFIED CONTAINER SYSTEM
 ========================================== */
-@media (min-width: 993px) {
-    .site-header,
-    .hero {
-        max-width: 1480px !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
-    }
-    .hero {
-        min-height: clamp(540px, 44vw, 720px) !important;
-    }
-    .hero-slide {
-        background-position: right 18% top 18% !important;
-        background-size: cover !important;
-    }
-    .hero-content {
-        max-width: 1240px !important;
-        margin-inline: auto !important;
-        padding: clamp(104px, 11vw, 138px) clamp(36px, 5.5vw, 88px) clamp(64px, 7vw, 96px) !important;
-    }
+html,
+body {
+    overflow-x: hidden;
+}
+
+.top-bar-inner {
+    width: calc(100% - clamp(24px, 3.2vw, 56px)) !important;
+    max-width: none !important;
+    margin-inline: auto !important;
 }
 
 .container {
-    max-width: 1240px !important;
-    margin-inline: auto !important;
+    width: min(90%, 1380px) !important;
+    max-width: 1380px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: clamp(16px, 2vw, 32px) !important;
+    padding-right: clamp(16px, 2vw, 32px) !important;
+}
+
+@media (min-width: 993px) {
+    .site-header,
+    .hero {
+        width: calc(100% - clamp(24px, 3.2vw, 56px)) !important;
+        max-width: none !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    .hero {
+        height: clamp(520px, 46.5vw, 840px) !important;
+        min-height: 520px !important;
+        max-height: none !important;
+    }
+
+    .hero-slide {
+        background-size: cover !important;
+        background-position: right 8% bottom !important;
+    }
+
+    .hero-content {
+        width: 100% !important;
+        max-width: none !important;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding: clamp(104px, 8.2vw, 156px) clamp(44px, 6.2vw, 118px) clamp(56px, 4.8vw, 92px) !important;
+    }
+
+    .hero-title,
+    .hero h1 {
+        max-width: min(56%, 780px) !important;
+        min-height: 0 !important;
+        font-size: clamp(2.35rem, 3.85vw, 4.4rem) !important;
+        line-height: 1.12 !important;
+        letter-spacing: -0.02em !important;
+        margin-bottom: clamp(14px, 1.4vw, 24px) !important;
+    }
+
+    .hero-subtitle,
+    .hero p {
+        max-width: 54ch !important;
+        min-height: 0 !important;
+        font-size: clamp(0.98rem, 1.15vw, 1.28rem) !important;
+        line-height: 1.6 !important;
+        margin-bottom: clamp(22px, 2.2vw, 36px) !important;
+    }
+
+    .hero-farmer-wrap {
+        position: absolute !important;
+        right: clamp(32px, 5.5vw, 110px) !important;
+        bottom: 0 !important;
+        height: 84% !important;
+        width: auto !important;
+        max-width: 42% !important;
+        justify-content: flex-end !important;
+        align-items: flex-end !important;
+    }
+
+    .hero-farmer-img {
+        height: 100% !important;
+        width: auto !important;
+        object-fit: contain !important;
+        object-position: bottom right !important;
+    }
+
+    .hero-dots {
+        bottom: clamp(26px, 2.6vw, 42px) !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+    }
+}
+
+@media (max-width: 992px) {
+    .site-header,
+    .hero,
+    .top-bar-inner {
+        width: calc(100% - 24px) !important;
+        max-width: none !important;
+        margin-inline: auto !important;
+    }
+    .hero {
+        height: auto !important;
+        min-height: 540px !important;
+    }
+    .hero-content {
+        max-width: 100% !important;
+        padding: 112px 24px 64px !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .site-header,
+    .hero,
+    .top-bar-inner {
+        width: calc(100% - 16px) !important;
+    }
+    .hero-overlay {
+        background: linear-gradient(180deg, rgba(16, 34, 20, 0.78), rgba(16, 34, 20, 0.88)) !important;
+    }
+    .hero-farmer-wrap {
+        display: none !important;
+    }
 }
 
 .about-platform-heading,
@@ -4289,4 +4385,15 @@ html[lang="or"] .hero h1 {
 .footer-brand-lockup .footer-logo {
     width: 64px !important;
     height: auto !important;
+}
+
+/* Force-remove brand yellow dot everywhere */
+html body .brand-name::after,
+html body span.brand-name::after {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
 }

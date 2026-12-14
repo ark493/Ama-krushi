@@ -113,3 +113,14 @@
         animation: none !important;
     }
 }
+
+/* Force-remove brand yellow dot everywhere */
+html body .brand-name::after,
+html body span.brand-name::after {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
