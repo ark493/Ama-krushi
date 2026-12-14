@@ -1225,53 +1225,24 @@
     }
 }
 
-/* ==========================================
-   ENHANCEMENTS — in-content brand emphasis
-   and isolated hover polish.
-   Scoped to .about-page; no existing rule or
-   shared header/footer style is replaced.
-========================================== */
 
-/* Brand mentions inside the page body only.
-   The header/footer wordmark is intentionally left as is. */
-.about-page .about-brand-mention {
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-}
-
-/* Photo hover polish — the two editorial images had no hover state. */
-.about-page .about-who-photo,
-.about-page .about-why-photo {
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-}
-
-.about-page .about-who-photo:hover,
-.about-page .about-why-photo:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 26px 54px rgba(26, 36, 24, 0.16);
-}
-
-/* CTA arrow nudge — the button already lifts; the arrow now follows. */
-.about-page .about-cta-btn svg {
-    transition: transform 0.25s ease;
-}
-
-.about-page .about-cta-btn:hover svg {
-    transform: translateX(4px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .about-page .about-who-photo,
-    .about-page .about-why-photo,
-    .about-page .about-cta-btn svg {
-        transition: none;
+/* CROSS-DESKTOP ABOUT HERO FRAMING */
+@media (min-width: 993px) {
+    .about-page .site-header,
+    .about-page .about-hero {
+        max-width: 1480px;
+        margin-left: auto;
+        margin-right: auto;
     }
-
-    .about-page .about-who-photo:hover,
-    .about-page .about-why-photo:hover,
-    .about-page .about-cta-btn:hover svg {
-        transform: none;
+    .about-page .about-hero {
+        min-height: clamp(340px, 28vw, 450px);
+    }
+    .about-page .about-hero-bg {
+        background-position: center 22%;
+    }
+    .about-page .about-hero-inner {
+        max-width: 1240px;
+        margin-inline: auto;
+        padding: clamp(104px, 11vw, 138px) clamp(36px, 5.5vw, 88px) clamp(64px, 7vw, 96px);
     }
 }
-

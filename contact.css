@@ -391,3 +391,37 @@ textarea.contact-input {
         min-height: 300px;
     }
 }
+
+/* Equalized 3-Card Alignment & Static Farmer Doodle */
+.contact-cards-grid {
+    align-items: stretch;
+}
+
+.contact-info-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.contact-card-head,
+.contact-card-lines {
+    position: relative;
+    z-index: 1;
+}
+
+.card-farmer-doodle {
+  position: absolute;
+  right: 14px;
+  bottom: 0;
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: 0.38 !important;
+  filter: contrast(1.5) brightness(0.72) !important;
+  pointer-events: none;
+  user-select: none;
+  animation: none !important;
+  z-index: 0;
+}

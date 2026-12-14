@@ -1,4 +1,4 @@
-﻿/* ==========================================
+/* ==========================================
    DESIGN TOKENS & GLOBAL BASE
 ========================================== */
 
@@ -4116,11 +4116,7 @@ html[lang="or"] .hero h1 {
 /* The mobile brand tab is only 112px wide, so the signature
    dot shrinks instead of squeezing the wordmark. */
 @media (max-width: 992px) {
-    .home-page .brand-name::after {
-        width: 3px;
-        height: 3px;
-        margin-left: 4px;
-    }
+    .home-page .brand-name::after { content: none !important; display: none !important; }
 }
 
 /* ---------- Heading typography ----------
@@ -4214,4 +4210,83 @@ html[lang="or"] .hero h1 {
 .home-page .vision-section,
 .home-page .cta-section {
     padding-block: clamp(56px, 6vw, 92px);
+}
+
+/* ==========================================
+   CROSS-DESKTOP HERO FRAMING & BRAND POLISH
+========================================== */
+@media (min-width: 993px) {
+    .site-header,
+    .hero {
+        max-width: 1480px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+    .hero {
+        min-height: clamp(540px, 44vw, 720px) !important;
+    }
+    .hero-slide {
+        background-position: right 18% top 18% !important;
+        background-size: cover !important;
+    }
+    .hero-content {
+        max-width: 1240px !important;
+        margin-inline: auto !important;
+        padding: clamp(104px, 11vw, 138px) clamp(36px, 5.5vw, 88px) clamp(64px, 7vw, 96px) !important;
+    }
+}
+
+.container {
+    max-width: 1240px !important;
+    margin-inline: auto !important;
+}
+
+.about-platform-heading,
+.why-choose-section .section-heading {
+    font-size: clamp(2rem, 3.4vw, 2.85rem);
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.odisha-map-heading {
+    display: block;
+    width: 100%;
+}
+
+.odisha-map-heading::after {
+    width: 100%;
+    left: 0;
+    transform: none;
+}
+
+/* Logo Grow + Glow Hover Effect (Navbar & Footer across all pages) */
+#headerLogo,
+.brand-logo,
+.footer-logo {
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), filter 0.32s ease !important;
+    will-change: transform, filter;
+}
+
+.brand-lockup:hover #headerLogo,
+.brand-lockup:focus-visible #headerLogo,
+.brand-lockup:hover .brand-logo,
+.brand-lockup:focus-visible .brand-logo,
+.footer-brand-lockup:hover .footer-logo,
+.footer-brand-lockup:focus-visible .footer-logo {
+    transform: scale(1.07) !important;
+    filter: drop-shadow(0 0 12px rgba(102, 187, 68, 0.65)) drop-shadow(0 0 4px rgba(229, 213, 76, 0.55)) !important;
+}
+
+/* Stacked Footer Brand (Logo on Top, Name Below — All 6 Pages) */
+.footer-brand-lockup {
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 10px !important;
+}
+
+.footer-brand-lockup .footer-logo {
+    width: 64px !important;
+    height: auto !important;
 }
