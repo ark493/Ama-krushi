@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initHeroSlider();
     initNewsFilters();
     initFarmersCounter();
-    initFeatureMorph();
+    initFeatureGallery();
     initOdishaDistrictMap();
     initTestimonials();
     initScrollReveal();
@@ -580,167 +580,167 @@ function initFarmersCounter() {
     observer.observe(sectionEl);
 }
 
-function initFeatureMorph() {
-    const card = document.querySelector('.feature-morph');
-    if (!card) return;
+function initFeatureGallery() {
+    const gallery = document.querySelector('.feature-gallery');
+    if (!gallery) return;
 
-    const trigger = card.querySelector('.morph-trigger');
-    const slides = Array.from(card.querySelectorAll('.morph-slide'));
-    const controls = card.querySelector('.morph-controls');
-    const dots = card.querySelector('.morph-dots');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const count = slides.length;
-    let index = 0;
-    let expanded = false;
-    let hovering = false;
-    let touch = null;
-    let swiped = false;
+    const rail = gallery.querySelector('.fg-rail');
+    const choices = Array.from(rail.querySelectorAll('button'));
+    const captions = Array.from(gallery.querySelectorAll('.fg-caption'));
+    const symbol = gallery.querySelector('.fg-symbol');
+    const count = gallery.querySelector('.fg-count');
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const total = choices.length;
+    const number = n => String(n).padStart(2, '0');
+    let active = 0;
+    let expanded = true;
+    let queued = null;
+    let outgoing = null;
+    const animations = [];
 
-    // Measure both translations in the same cell without duplicating live content.
-    slides.forEach((slide, i) => {
-        slide.querySelectorAll('h3, p').forEach(label => {
-            for (const lang of ['en', 'or']) {
-                const measure = document.createElement('span');
-                measure.className = 'morph-measure';
-                measure.setAttribute('aria-hidden', 'true');
-                measure.lang = lang;
-                measure.textContent = label.dataset[lang];
-                label.after(measure);
-            }
-        });
-        const dot = document.createElement('button');
-        dot.type = 'button';
-        dot.setAttribute('aria-labelledby', slide.querySelector('h3').id);
-        dot.addEventListener('click', () => select(i));
-        dots.append(dot);
+    // Measure translated text in the existing caption grid, never in a second card.
+    gallery.querySelectorAll('h3, p').forEach(label => {
+        for (const lang of ['en', 'or']) {
+            const measure = document.createElement('span');
+            measure.className = 'fg-measure';
+            measure.setAttribute('aria-hidden', 'true');
+            measure.lang = lang;
+            measure.textContent = label.dataset[lang];
+            label.after(measure);
+        }
     });
 
-    // Continuous position and velocity allow either spring to reverse mid-flight.
-    const morph = { value: 0, velocity: 0, target: 0 };
-    const track = { value: 0, velocity: 0, target: 0 };
-    let frame = 0;
-    let last = 0;
-    const clamp = n => Math.min(1, Math.max(0, n));
-    const wrap = n => n - count * Math.round(n / count);
+    function displayIcon(index) {
+        const icon = choices[index].querySelector('svg').cloneNode(true);
+        icon.setAttribute('aria-hidden', 'true');
+        symbol.append(icon);
+        return icon;
+    }
+    let current = displayIcon(active);
 
-    function advance(spring, dt, damping) {
-        spring.velocity += ((spring.target - spring.value) * 270 - damping * spring.velocity) * dt;
-        spring.value += spring.velocity * dt;
-        if (reduced.matches || (Math.abs(spring.target - spring.value) < 0.0005 &&
-                                Math.abs(spring.velocity) < 0.005)) {
-            spring.value = spring.target;
-            spring.velocity = 0;
+    function settle() {
+        for (const animation of animations) {
+            animation.onfinish = null;
+            animation.cancel();
+        }
+        animations.length = 0;
+        outgoing?.remove();
+        outgoing = null;
+        if (queued) {
+            const next = queued;
+            queued = null;
+            select(next.index, next.open);
         }
     }
 
-    function paint() {
-        const progress = morph.value;
-        card.style.setProperty('--open', progress);
-        // Tuck the frame away before lifting the title through its former space.
-        card.style.setProperty('--inset', 1 - (1 - progress) ** 3);
-        card.style.setProperty('--details', clamp((progress - 0.78) / 0.17));
-        card.style.setProperty('--action', clamp((progress - 0.88) / 0.12));
-        slides.forEach((slide, i) => {
-            const offset = wrap(i - track.value);
-            slide.style.visibility = Math.abs(offset) < 1 ? 'visible' : 'hidden';
-            slide.style.transform = 'translateX(' + (offset * 100) + '%)';
+    function play(element, frames, duration, delay = 0) {
+        const animation = element.animate(frames, {
+            duration, delay, easing: 'cubic-bezier(.42, 0, .18, 1)', fill: 'both'
         });
+        animations.push(animation);
+        return animation;
     }
 
-    function tick(now) {
-        const dt = Math.min((now - last) / 1000, 0.032);
-        last = now;
-        advance(morph, dt, 23);
-        advance(track, dt, 30);
-        paint();
-        frame = [morph, track].some(s => s.value !== s.target || s.velocity !== 0)
-            ? requestAnimationFrame(tick) : 0;
+    // Invert a final SVG box back onto a measured source box about its center.
+    function invert(first, last) {
+        const x = first.left - last.left + (first.width - last.width) / 2;
+        const y = first.top - last.top + (first.height - last.height) / 2;
+        return `translate(${x}px, ${y}px) scale(${first.width / last.width})`;
     }
 
-    function animate() {
-        if (frame) return;
-        last = performance.now();
-        tick(last);
-    }
+    function select(index, open = true) {
+        if (animations.length) {
+            queued = { index, open };
+            return;
+        }
+        if (active === index && expanded === open) return;
 
-    function setExpanded(open) {
-        if (expanded === open) return;
+        const changed = index !== active;
+        const previous = choices[active];
+        const choice = choices[index];
+        if (captions[active].contains(document.activeElement)) symbol.focus({ preventScroll: true });
+
+        // Keep scrolling confined to the thumbnail strip, before measuring First.
+        const edge = rail.getBoundingClientRect();
+        const item = choice.getBoundingClientRect();
+        if (item.left < edge.left) rail.scrollLeft += item.left - edge.left - 5;
+        if (item.right > edge.right) rail.scrollLeft += item.right - edge.right + 5;
+
+        const first = current.getBoundingClientRect();
+        const source = changed ? choice.querySelector('svg').getBoundingClientRect() : first;
+        const destination = previous.querySelector('svg').getBoundingClientRect();
+
+        active = index;
         expanded = open;
-        trigger.setAttribute('aria-expanded', String(open));
-        controls.inert = !open;
-        card.querySelectorAll('.morph-description, .morph-link').forEach(el => el.inert = !open);
-        morph.target = Number(open);
-        animate();
-    }
-
-    function select(next) {
-        if (slides[index].contains(document.activeElement)) trigger.focus({ preventScroll: true });
-        track.target += wrap(next - index);
-        index = (next + count) % count;
-        slides.forEach((slide, i) => {
-            slide.inert = i !== index;
-            dots.children[i].setAttribute('aria-current', String(i === index));
+        symbol.setAttribute('aria-expanded', String(open));
+        count.textContent = number(index + 1) + ' / ' + number(total);
+        choices.forEach((button, i) => {
+            button.setAttribute('aria-pressed', String(i === index));
+            captions[i].classList.toggle('is-current', i === index);
+            captions[i].inert = i !== index || !open;
         });
-        trigger.setAttribute('aria-labelledby', slides[index].querySelector('h3').id);
-        animate();
+        if (changed) {
+            outgoing = current;
+            current = displayIcon(index);
+        }
+
+        // Last: both moving SVGs now occupy the final main slot.
+        const last = current.getBoundingClientRect();
+        if (motion.matches || !current.animate || !last.width || !source.width) {
+            settle();
+            return;
+        }
+
+        const frames = [{ transform: invert(source, last) }];
+        if (changed) {
+            const stage = gallery.querySelector('.fg-stage').getBoundingClientRect();
+            const lift = (stage.height - last.height) / 2;
+            frames.push({ transform: `translateY(${lift}px) scale(1.55)`, offset: 0.47 });
+            // Route the returning icon away from the incoming one as they cross.
+            const side = source.left < last.left ? 1 : -1;
+            const arc = side * Math.min(stage.width * 0.33, last.width * 1.7);
+            play(outgoing, [
+                { transform: invert(first, last) },
+                { transform: `translate(${arc}px, ${lift}px) scale(.72)`, offset: 0.46 },
+                { transform: invert(destination, last) }
+            ], 850);
+        }
+        frames.push({ transform: 'translate(0, 0) scale(1)' });
+        play(current, frames, 850);
+        if (open) {
+            const parts = captions[index].querySelectorAll('.fg-title, .fg-description, .fg-link');
+            parts.forEach((part, i) => play(part, [
+                { opacity: 0, transform: 'translateY(15px)' },
+                { opacity: 1, transform: 'translateY(0)' }
+            ], 220, 635 + 65 * i));
+        }
+        animations[animations.length - 1].onfinish = settle;
     }
 
-    controls.querySelectorAll('[data-step]').forEach(button => {
-        button.addEventListener('click', () => select(index + Number(button.dataset.step)));
+    function step(delta) {
+        select(((queued?.index ?? active) + delta + total) % total);
+    }
+
+    choices.forEach((button, i) => button.addEventListener('click', () => select(i)));
+    gallery.querySelectorAll('[data-step]').forEach(button => {
+        button.addEventListener('click', () => step(Number(button.dataset.step)));
     });
-    card.addEventListener('pointerenter', event => {
-        if (event.pointerType !== 'mouse') return;
-        hovering = true;
-        setExpanded(true);
-    });
-    card.addEventListener('pointerleave', event => {
-        if (event.pointerType !== 'mouse') return;
-        hovering = false;
-        if (!card.querySelector(':focus-visible')) setExpanded(false);
-    });
-    trigger.addEventListener('click', () => setExpanded(true));
-    trigger.addEventListener('focus', () => setExpanded(true));
-    card.addEventListener('focusout', event => {
-        if (!hovering && event.relatedTarget && !card.contains(event.relatedTarget)) setExpanded(false);
-    });
-    document.addEventListener('pointerdown', event => {
-        if (!card.contains(event.target)) setExpanded(false);
-    });
-    document.addEventListener('keydown', event => {
-        const inside = card.contains(event.target);
-        if (expanded && event.key === 'Escape') {
-            if (inside) trigger.focus({ preventScroll: true });
-            setExpanded(false);
-        } else if (inside && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
-            event.preventDefault();
-            setExpanded(true);
-            select(index + (event.key === 'ArrowRight' ? 1 : -1));
-        }
+    symbol.addEventListener('click', () => select(active, !expanded));
+    gallery.addEventListener('keydown', event => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key === 'Escape') select(active, false);
+        else if (event.key === 'ArrowLeft') step(-1);
+        else if (event.key === 'ArrowRight') step(1);
+        else if (event.key === 'Home') select(0);
+        else if (event.key === 'End') select(total - 1);
+        else return;
+        event.preventDefault();
+        if (rail.contains(event.target)) choices[queued?.index ?? active].focus({ preventScroll: true });
     });
 
-    card.addEventListener('pointerdown', event => {
-        swiped = false;
-        if (event.pointerType === 'touch' && event.isPrimary) touch = event;
-    });
-    card.addEventListener('click', event => {
-        if (swiped && event.detail) {
-            event.preventDefault();
-            event.stopPropagation();
-        }
-    }, true);
-    card.addEventListener('pointercancel', () => { touch = null; });
-    card.addEventListener('pointerup', event => {
-        if (!touch || touch.pointerId !== event.pointerId) return;
-        const dx = event.clientX - touch.clientX;
-        const dy = event.clientY - touch.clientY;
-        touch = null;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-            setExpanded(true);
-            swiped = true;
-            select(index + (dx < 0 ? 1 : -1));
-        }
-    });
-    select(0);
+    window.addEventListener('resize', settle);
+
+    motion.addEventListener('change', settle);
 }
 
 /* ==========================================
