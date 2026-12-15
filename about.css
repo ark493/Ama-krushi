@@ -176,11 +176,13 @@
 }
 
 /* Single Static Hero Image (Swap assets/images/about-hero.webp anytime) */
+html.hero-image-missing .about-page .about-hero-bg { background-image: url("assets/images/hero-paddy.jpg"); }
+
 .about-page .about-hero-bg {
     position: absolute;
     inset: 0;
     z-index: 0;
-    background-image: url("assets/images/about-hero.webp"), url("assets/images/hero-paddy.jpg");
+    background-image: url("assets/images/about-hero.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -766,6 +768,10 @@
     background: linear-gradient(140deg, #0e3a12 0%, var(--green-deep) 55%, #1d6112 100%);
     color: #ffffff;
     text-align: center;
+}
+
+@media (scripting: enabled) {
+    .about-page .about-cta:not(.is-near) .about-journey-bg { background-image: none; }
 }
 
 /* An unavailable photo leaves the section's original gradient visible. */

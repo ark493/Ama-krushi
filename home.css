@@ -117,6 +117,33 @@ a {
     border-radius: 50%;
 }
 
+/* The supplied logo already contains the Odia wordmark. */
+.buffer-name, .buffer-status span { display: none; }
+html[lang="en"] .buffer-logo-circle { background: white; }
+html[lang="en"] .buffer-logo-circle img {
+    clip-path: polygon(0 0, 100% 0, 100% 69%, 60% 69%, 60% 71%, 0 71%);
+}
+html[lang="en"] .buffer-name {
+    display: block;
+    position: absolute;
+    top: 71%;
+    width: 100%;
+    text-align: center;
+    color: var(--green-deep);
+    font-size: min(3.5vmin, 24px);
+    line-height: 1.25;
+}
+.buffer-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+html[lang="or"] .buffer-status [lang="or"],
+html[lang="en"] .buffer-status [lang="en"] { display: inline; }
+
 .buffer-orbit,
 .buffer-orbit-inner {
     position: absolute;

@@ -279,6 +279,8 @@
         if (!layer) return;
 
         var section = layer.parentElement;
+        // Only request an optional portrait when a file is configured on the layer.
+        var portraitPath = layer.dataset.mobileSrc;
         var mobile = window.matchMedia('(max-width: 767px)');
         var motion = window.matchMedia('(min-width: 768px) and (max-width: 992px) and (prefers-reduced-motion: no-preference)');
         var visible = !('IntersectionObserver' in window);
@@ -292,7 +294,7 @@
             portrait.onload = function () {
                 layer.style.setProperty('--journey-mobile-image', 'url("' + portrait.src + '")');
             };
-            portrait.src = 'assets/images/about-journey-bg-mobile.jpg';
+            portrait.src = portraitPath;
         }
 
         function updatePosition() {
@@ -319,8 +321,10 @@
             }
         }
 
-        mobile.addEventListener('change', loadPortrait);
-        loadPortrait();
+        if (portraitPath) {
+            mobile.addEventListener('change', loadPortrait);
+            loadPortrait();
+        }
         motion.addEventListener('change', syncMotion);
         if ('IntersectionObserver' in window) {
             new IntersectionObserver(function (entries) {

@@ -2,25 +2,36 @@
 <html lang="or">
 <head>
     <meta charset="UTF-8">
+    <script>
+        try {
+            if (localStorage.getItem('amaKrushiHomeLang') === 'en') document.documentElement.lang = 'en';
+        } catch { /* Keep the default Odia language when storage is unavailable. */ }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us | Ama Krushi</title>
     <meta name="description" content="ଆଧୁନିକ କୃଷି ଜ୍ଞାନ, ଆବଶ୍ୟକୀୟ ସୂଚନା ଏବଂ ଡିଜିଟାଲ୍ ସୁବିଧା ସହିତ ଓଡ଼ିଶାର ଚାଷୀଙ୍କୁ ସଶକ୍ତ କରିବା।">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" disabled data-site-fonts>
     <link rel="icon" type="image/png" sizes="1080x1080" href="assets/images/logo.png" />
     <link rel="apple-touch-icon" href="assets/images/logo.png" />
+    <link rel="preload" as="image" href="assets/images/about-hero.webp" onerror="document.documentElement.classList.add('hero-image-missing')">
     <link rel="stylesheet" href="home.css">
     <link rel="stylesheet" href="doodles.css">
     <link rel="stylesheet" href="about.css">
 </head>
 <body class="inner-page about-page">
     <!-- Page Buffering & Navigation Overlay (Ama Krushi Animation) -->
-    <div id="pageBufferOverlay" class="page-buffer-overlay is-active" aria-hidden="true">
+    <div id="pageBufferOverlay" class="page-buffer-overlay is-active">
         <div class="buffer-orbit"></div>
         <div class="buffer-orbit-inner"></div>
-        <div class="buffer-logo-circle">
-            <img src="ama-krushi-animation/ama-krushi-circle.png" alt="Ama Krushi">
+        <div class="buffer-logo-circle" aria-hidden="true">
+            <img src="ama-krushi-animation/ama-krushi-circle.png" alt="ଆମ କୃଷି">
+            <strong class="buffer-name" lang="en">Ama Krushi</strong>
+        </div>
+        <div class="buffer-status" role="status">
+            <span lang="en">Loading...</span>
+            <span lang="or">ଲୋଡ୍ ହେଉଛି...</span>
         </div>
     </div>
 
@@ -592,7 +603,7 @@
         </div>
     </footer>
 
-    <script src="home.js"></script>
-    <script src="about.js"></script>
+    <script src="home.js" defer></script>
+    <script src="about.js" defer></script>
 </body>
 </html>

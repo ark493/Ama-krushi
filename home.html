@@ -1,7 +1,12 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="or">
 <head>
     <meta charset="UTF-8">
+    <script>
+        try {
+            if (localStorage.getItem('amaKrushiHomeLang') === 'en') document.documentElement.lang = 'en';
+        } catch { /* Keep the default Odia language when storage is unavailable. */ }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ଆମ କୃଷି || Ama Krushi</title>
     <link rel="icon" type="image/png" sizes="1080x1080" href="assets/images/logo.png" />
@@ -9,17 +14,22 @@
     <meta name="description" content="ଆଧୁନିକ କୃଷି ଜ୍ଞାନ, ଆବଶ୍ୟକୀୟ ସୂଚନା ଏବଂ ଡିଜିଟାଲ୍ ସୁବିଧା ସହିତ ଓଡ଼ିଶାର ଚାଷୀଙ୍କୁ ସଶକ୍ତ କରିବା।">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" disabled data-site-fonts>
     <link rel="stylesheet" href="home.css">
     <link rel="stylesheet" href="doodles.css">
 </head>
 <body class="home-page">
     <!-- Page Buffering & Navigation Overlay (Ama Krushi Animation) -->
-    <div id="pageBufferOverlay" class="page-buffer-overlay is-active" aria-hidden="true">
+    <div id="pageBufferOverlay" class="page-buffer-overlay is-active">
         <div class="buffer-orbit"></div>
         <div class="buffer-orbit-inner"></div>
-        <div class="buffer-logo-circle">
-            <img src="ama-krushi-animation/ama-krushi-circle.png" alt="Ama Krushi">
+        <div class="buffer-logo-circle" aria-hidden="true">
+            <img src="ama-krushi-animation/ama-krushi-circle.png" alt="ଆମ କୃଷି">
+            <strong class="buffer-name" lang="en">Ama Krushi</strong>
+        </div>
+        <div class="buffer-status" role="status">
+            <span lang="en">Loading...</span>
+            <span lang="or">ଲୋଡ୍ ହେଉଛି...</span>
         </div>
     </div>
 
@@ -176,9 +186,9 @@
             <img src="assets/images/doodle-wheat.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-br doodle-wheat-dark doodle-flip float-2" />
             <div class="hero-slider" id="heroSlider" aria-hidden="true">
                 <div class="hero-slide active" style="background-image: url('assets/images/hero-paddy.jpg');"></div>
-                <div class="hero-slide" style="background-image: url('assets/images/odisha-focus.jpg');"></div>
-                <div class="hero-slide" style="background-image: url('assets/images/cat-crop-soil.jpg');"></div>
-                <div class="hero-slide" style="background-image: url('assets/images/cat-weather.jpg');"></div>
+                <div class="hero-slide" data-background="assets/images/odisha-focus.jpg"></div>
+                <div class="hero-slide" data-background="assets/images/cat-crop-soil.jpg"></div>
+                <div class="hero-slide" data-background="assets/images/cat-weather.jpg"></div>
             </div>
             <div class="hero-overlay" aria-hidden="true"></div>
 
@@ -208,7 +218,7 @@
                 </div>
 
                 <div class="hero-farmer-slide" data-slide="1">
-                    <img loading="lazy" src="assets/images/hero-farmer-2.png"
+                    <img loading="lazy" decoding="async" data-src="assets/images/hero-farmer-2.png"
                          alt="Odisha Farmer Slide 2"
                          class="hero-farmer-img"
                          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -218,7 +228,7 @@
                 </div>
 
                 <div class="hero-farmer-slide" data-slide="2">
-                    <img loading="lazy" src="assets/images/hero-farmer-3.png"
+                    <img loading="lazy" decoding="async" data-src="assets/images/hero-farmer-3.png"
                          alt="Odisha Farmer Slide 3"
                          class="hero-farmer-img"
                          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -228,7 +238,7 @@
                 </div>
 
                 <div class="hero-farmer-slide" data-slide="3">
-                    <img loading="lazy" src="assets/images/hero-farmer-4.png"
+                    <img loading="lazy" decoding="async" data-src="assets/images/hero-farmer-4.png"
                          alt="Odisha Farmer Slide 4"
                          class="hero-farmer-img"
                          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -863,9 +873,9 @@
         </div>
     </footer>
 
-    <script src="odisha-districts.js"></script>
-    <script src="farmer-testimonials.js"></script>
-    <script src="home.js"></script>
+    <script src="odisha-districts.js" defer></script>
+    <script src="farmer-testimonials.js" defer></script>
+    <script src="home.js" defer></script>
 </body>
 </html>
 

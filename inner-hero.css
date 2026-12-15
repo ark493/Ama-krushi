@@ -38,11 +38,13 @@
 }
 
 /* Single Static Hero Image (Set --inner-hero-bg per page; falls back to hero-paddy.jpg) */
+html.hero-image-missing .inner-hero-bg { background-image: url("assets/images/hero-paddy.jpg"); }
+
 .inner-hero-bg {
     position: absolute;
     inset: 0;
     z-index: 0;
-    background-image: var(--inner-hero-bg, url("assets/images/hero-paddy.jpg")), url("assets/images/hero-paddy.jpg");
+    background-image: var(--inner-hero-bg, url("assets/images/hero-paddy.jpg"));
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

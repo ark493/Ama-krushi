@@ -2,6 +2,11 @@
 <html lang="or">
 <head>
     <meta charset="UTF-8">
+    <script>
+        try {
+            if (localStorage.getItem('amaKrushiHomeLang') === 'en') document.documentElement.lang = 'en';
+        } catch { /* Keep the default Odia language when storage is unavailable. */ }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Ama Krushi | Smart Farming Support &amp; Agri-Tech Center In Jayapur, Odisha</title>
     <link rel="icon" type="image/png" sizes="1080x1080" href="assets/images/logo.png" />
@@ -28,7 +33,8 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" disabled data-site-fonts>
+    <link rel="preload" as="image" href="assets/images/contact-hero.webp" onerror="document.documentElement.classList.add('hero-image-missing')">
     <link rel="stylesheet" href="home.css">
     <link rel="stylesheet" href="doodles.css">
     <link rel="stylesheet" href="inner-hero.css">
@@ -36,11 +42,16 @@
     </head>
 <body class="inner-page inner-hero-page">
     <!-- Page Buffering & Navigation Overlay (Ama Krushi Animation) -->
-    <div id="pageBufferOverlay" class="page-buffer-overlay is-active" aria-hidden="true">
+    <div id="pageBufferOverlay" class="page-buffer-overlay is-active">
         <div class="buffer-orbit"></div>
         <div class="buffer-orbit-inner"></div>
-        <div class="buffer-logo-circle">
-            <img src="ama-krushi-animation/ama-krushi-circle.png" alt="Ama Krushi">
+        <div class="buffer-logo-circle" aria-hidden="true">
+            <img src="ama-krushi-animation/ama-krushi-circle.png" alt="ଆମ କୃଷି">
+            <strong class="buffer-name" lang="en">Ama Krushi</strong>
+        </div>
+        <div class="buffer-status" role="status">
+            <span lang="en">Loading...</span>
+            <span lang="or">ଲୋଡ୍ ହେଉଛି...</span>
         </div>
     </div>
 
@@ -353,7 +364,7 @@
                     </div>
 
                     <div class="contact-map-frame">
-                        <iframe title="Swiftrise Solution Pvt Ltd - STPI Jayapur, Koraput, Odisha 764003" src="https://maps.google.com/maps?q=Software%20Technology%20Park%20of%20India%20STPI%20Jayapur%20Koraput%20Odisha%20764003&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0; min-height: 380px; display: block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <iframe title="Swiftrise Solution Pvt Ltd - STPI Jayapur, Koraput, Odisha 764003" data-src="https://maps.google.com/maps?q=Software%20Technology%20Park%20of%20India%20STPI%20Jayapur%20Koraput%20Odisha%20764003&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0; min-height: 380px; display: block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                     </div>
                 </div>
             </div>
@@ -455,8 +466,8 @@
         </div>
     </footer>
 
-    <script src="home.js"></script>
-    <script src="inner-hero.js"></script>
+    <script src="home.js" defer></script>
+    <script src="inner-hero.js" defer></script>
     <script src="contact.js" defer></script>
 </body>
 </html>

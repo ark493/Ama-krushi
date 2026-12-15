@@ -16,22 +16,45 @@ function initTopBarFit() {
     new ResizeObserver(fit).observe(row);
     new MutationObserver(fit).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     document.fonts.ready.then(fit);
+    document.fonts.addEventListener('loadingdone', fit);
     fit();
+}
+
+// Start optional transfers independently of the initial page load.
+function whenLoaded(callback) {
+    if (document.readyState === 'complete') callback();
+    else window.addEventListener('load', callback, { once: true });
+}
+
+function deferPageMedia() {
+    const fonts = document.querySelector('link[data-site-fonts]');
+    if (fonts) whenLoaded(() => { fonts.disabled = false; });
+
+    const targets = document.querySelectorAll('.rice-flower-border, .about-cta, iframe[data-src]');
+    function activate(target) {
+        if (target.matches('iframe')) {
+            target.src = target.dataset.src;
+            target.removeAttribute('data-src');
+        } else target.classList.add('is-near');
+    }
+    if (!targets.length) return;
+    if (!('IntersectionObserver' in window)) {
+        targets.forEach(activate);
+        return;
+    }
+    const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            observer.unobserve(entry.target);
+            activate(entry.target);
+        }
+    }, { rootMargin: '650px 0px' });
+    targets.forEach(target => observer.observe(target));
 }
 
 document.addEventListener('DOMContentLoaded', () => {
     initPageBuffer();
-    const border = document.querySelector('.rice-flower-border');
-    if (border && 'IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(entries => {
-            if (!entries.some(entry => entry.isIntersecting)) return;
-            border.classList.add('is-near');
-            observer.disconnect();
-        }, { rootMargin: '1500px 0px' });
-        observer.observe(border);
-    } else if (border) {
-        border.classList.add('is-near');
-    }
+    deferPageMedia();
     initLanguageSwitcher();
     initTopBarFit();
     initStickyHeader();
@@ -97,7 +120,7 @@ function initBackToTop() {
 ========================================== */
 /**
  * Controls the full-screen loading/navigation spinner overlay.
- * Called: DOMContentLoaded | Triggers: load, pageshow, internal .html link clicks
+ * Called: DOMContentLoaded | Triggers: pageshow, internal .html link clicks
  * Targets: #pageBufferOverlay
  */
 function initPageBuffer() {
@@ -110,22 +133,10 @@ function initPageBuffer() {
         return;
     }
 
-    const startTime = Date.now();
-    const minDuration = 3000;
-
-    function hideOverlay() {
-        const elapsed = Date.now() - startTime;
-        const remaining = Math.max(0, minDuration - elapsed);
-        setTimeout(() => {
-            overlay.classList.remove('is-active');
-        }, remaining);
-    }
-
-    if (document.readyState === 'complete') {
-        hideOverlay();
-    } else {
-        window.addEventListener('load', hideOverlay, { once: true });
-    }
+    // Count time already displayed before DOM readiness toward the minimum.
+    const firstPaint = performance.getEntriesByName('first-contentful-paint', 'paint')[0];
+    const elapsed = firstPaint ? performance.now() - firstPaint.startTime : 0;
+    setTimeout(() => overlay.classList.remove('is-active'), Math.max(0, 2000 - elapsed));
 
     window.addEventListener('pageshow', (event) => {
         if (event.persisted) {
@@ -153,11 +164,8 @@ function initPageBuffer() {
         if (targetUrl.origin !== window.location.origin) return;
         if (!targetUrl.pathname.endsWith('.html')) return;
 
-        e.preventDefault();
+        if (targetUrl.pathname === location.pathname && targetUrl.hash) return;
         overlay.classList.add('is-active');
-        setTimeout(() => {
-            window.location.href = targetUrl.href;
-        }, 450);
     });
 }
 
@@ -248,7 +256,8 @@ function initLanguageSwitcher() {
             }
         });
 
-        localStorage.setItem('amaKrushiHomeLang', activeLang);
+        try { localStorage.setItem('amaKrushiHomeLang', activeLang); }
+        catch { /* Language switching still works without persistent storage. */ }
         markHeadingAccents();
         if (mobileHero.matches) syncHeroLabels();
         if (typeof window.updateFarmersCounterLang === 'function') {
@@ -268,7 +277,7 @@ function initLanguageSwitcher() {
         });
     });
 
-    const savedLang = localStorage.getItem('amaKrushiHomeLang');
+    const savedLang = document.documentElement.lang;
     setLanguage(savedLang === 'en' ? 'en' : 'or');
 }
 
@@ -409,8 +418,22 @@ function initHeroSlider() {
 
     let timerId = null;
 
+    function prepareSlide(index) {
+        const slide = slides[index];
+        if (slide.dataset.background) {
+            slide.style.backgroundImage = 'url("' + slide.dataset.background + '")';
+            delete slide.dataset.background;
+        }
+        const farmer = farmerSlides[index]?.querySelector('img[data-src]');
+        if (farmer) {
+            farmer.src = farmer.dataset.src;
+            delete farmer.dataset.src;
+        }
+    }
+
     function goToSlide(index) {
         const nextIndex = (index + slides.length) % slides.length;
+        prepareSlide(nextIndex);
         slides.forEach((s, i) => s.classList.toggle('active', i === nextIndex));
         farmerSlides.forEach((f, i) => f.classList.toggle('active', i === nextIndex));
         dots.forEach((d, i) => {
@@ -419,6 +442,7 @@ function initHeroSlider() {
             d.setAttribute('aria-selected', String(isActive));
         });
         currentIndex = nextIndex;
+        if (document.readyState === 'complete') prepareSlide((currentIndex + 1) % slides.length);
     }
 
     function startTimer() {
@@ -443,6 +467,7 @@ function initHeroSlider() {
     });
 
     goToSlide(currentIndex);
+    whenLoaded(() => prepareSlide((currentIndex + 1) % slides.length));
     startTimer();
 }
 
