@@ -61,7 +61,7 @@
 
 .about-page .about-section {
     position: relative;
-    padding-block: clamp(60px, 7vw, 104px);
+    padding-block: var(--section-space);
 }
 
 .about-page .about-section--white {
@@ -128,7 +128,7 @@
 
 .about-page .about-header-center {
     max-width: 760px;
-    margin: 0 auto clamp(38px, 5vw, 56px);
+    margin: 0 auto clamp(24px, 3.5vw, 44px);
     text-align: center;
 }
 
@@ -319,9 +319,9 @@
 
 .about-page .about-who-grid {
     display: grid;
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    grid-template-columns: min(44%, 480px) minmax(0, 1fr);
     align-items: center;
-    gap: clamp(34px, 5vw, 76px);
+    gap: clamp(34px, 5vw, 72px);
 }
 
 .about-page .about-who-media {
@@ -344,8 +344,7 @@
     position: relative;
     z-index: 1;
     width: 100%;
-    aspect-ratio: 5 / 5.6;
-    object-fit: cover;
+    height: auto;
     border-radius: var(--about-radius);
     box-shadow: var(--about-shadow-md);
 }
@@ -436,7 +435,8 @@
     border: 1px solid var(--about-line);
     background: linear-gradient(160deg, #ffffff 0%, rgba(246, 189, 0, 0.10) 100%);
     box-shadow: var(--about-shadow-sm);
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    --mv-origin: 50% 50%;
+    --mv-time: 650ms;
 }
 
 .about-page .about-mv-card > * {
@@ -450,9 +450,8 @@
     inset: 0;
     z-index: 0;
     background: linear-gradient(160deg, var(--green-deep) 0%, #123f16 100%);
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    clip-path: circle(0% at var(--mv-origin));
+    transition: clip-path var(--mv-time) cubic-bezier(.4, 0, .2, 1);
     pointer-events: none;
 }
 
@@ -466,75 +465,51 @@
     border-radius: 50%;
     background: rgba(41, 125, 25, 0.06);
     z-index: 0;
-    transition: background-color 0.35s ease;
+    transition: background-color var(--mv-time) ease;
     pointer-events: none;
 }
 
-.about-page .about-mv-card:hover,
-.about-page .about-mv-card:focus-within {
-    transform: translateY(-4px);
-    box-shadow: var(--about-shadow-md);
-    border-color: #123f16;
+.about-page .about-mv-card:focus-visible {
+    outline: 3px solid var(--wheat-gold);
+    outline-offset: 3px;
 }
 
-.about-page .about-mv-card:hover::before,
-.about-page .about-mv-card:focus-within::before {
-    transform: scaleX(1);
+.about-page .about-mv-card.is-setting-origin::before {
+    transition: none;
 }
 
-.about-page .about-mv-card:hover::after,
-.about-page .about-mv-card:focus-within::after {
+.about-page .about-mv-card.is-filled::before {
+    clip-path: circle(150% at var(--mv-origin));
+}
+
+.about-page .about-mv-card.is-filled::after {
     background: rgba(255, 255, 255, 0.06);
-}
-
-.about-page .about-mv-card--mission,
-.about-page .about-mv-card--vision {
-    background: linear-gradient(160deg, #ffffff 0%, rgba(246, 189, 0, 0.10) 100%);
 }
 
 .about-page .about-mv-card .about-icon {
     margin-bottom: 22px;
-    transition: transform 0.35s ease, color 0.35s ease, background-color 0.35s ease;
+    transition: color var(--mv-time) ease, background-color var(--mv-time) ease;
 }
 
 .about-page .about-mv-card .about-heading,
 .about-page .about-mv-card .about-text {
-    transition: color 0.35s ease, opacity 0.35s ease;
+    transition: color var(--mv-time) ease, opacity var(--mv-time) ease;
 }
 
-.about-page .about-mv-card:hover .about-icon,
-.about-page .about-mv-card:focus-within .about-icon {
-    transform: translateY(-3px) scale(1.04);
+.about-page .about-mv-card.is-filled .about-icon {
     background: rgba(255, 255, 255, 0.14);
-    color: var(--wheat-gold);
 }
 
-.about-page .about-mv-card:hover .about-heading,
-.about-page .about-mv-card:focus-within .about-heading {
-    color: #FFFFFF;
-}
-
-.about-page .about-mv-card:hover .about-text,
-.about-page .about-mv-card:focus-within .about-text {
-    color: rgba(255, 255, 255, 0.88);
+.about-page .about-mv-card.is-filled .about-icon,
+.about-page .about-mv-card.is-filled .about-heading,
+.about-page .about-mv-card.is-filled .about-text {
+    color: #fff;
     opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .about-page .about-mv-card::before {
-        transform: none;
-        opacity: 0;
-        transition: none;
-    }
-    .about-page .about-mv-card:hover::before,
-    .about-page .about-mv-card:focus-within::before {
-        opacity: 1;
-    }
-    .about-page .about-mv-card,
-    .about-page .about-mv-card .about-icon,
-    .about-page .about-mv-card .about-heading,
-    .about-page .about-mv-card .about-text {
-        transition: none;
+    .about-page .about-mv-card {
+        --mv-time: 0ms;
     }
 }
 
@@ -608,20 +583,6 @@
     margin: 0;
 }
 
-.about-page .about-offer-note {
-    max-width: 760px;
-    margin: 30px auto 0;
-    padding: 14px 20px;
-    border-radius: 14px;
-    border: 1px dashed rgba(41, 125, 25, 0.3);
-    background: rgba(41, 125, 25, 0.045);
-    color: var(--ink);
-    font-size: 0.88rem;
-    line-height: 1.65;
-    text-align: center;
-    opacity: 0.85;
-}
-
 /* ==========================================
    SECTION 5 — WHY CHOOSE US
 ========================================== */
@@ -652,6 +613,7 @@
     position: relative;
     z-index: 1;
     width: 100%;
+    height: auto;
     aspect-ratio: 4 / 4.6;
     object-fit: cover;
     border-radius: var(--about-radius);
@@ -789,131 +751,125 @@
 }
 
 /* ==========================================
-   SECTION 7 — TEAM
-========================================== */
-
-.about-page .about-team-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(20px, 2.6vw, 30px);
-}
-
-.about-page .about-team-card {
-    position: relative;
-    padding: clamp(26px, 3vw, 36px) clamp(20px, 2.4vw, 30px);
-    border-radius: var(--about-radius);
-    border: 1px solid var(--about-line);
-    background: #ffffff;
-    box-shadow: var(--about-shadow-sm);
-    text-align: center;
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-.about-page .about-team-card:hover {
-    transform: translateY(-7px);
-    border-color: rgba(41, 125, 25, 0.22);
-    box-shadow: var(--about-shadow-md);
-}
-
-.about-page .about-team-avatar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 118px;
-    height: 118px;
-    margin: 0 auto 20px;
-    border-radius: 50%;
-    background:
-        radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.85), transparent 58%),
-        linear-gradient(140deg, rgba(41, 125, 25, 0.16), rgba(246, 189, 0, 0.24));
-    border: 3px solid #ffffff;
-    box-shadow: 0 0 0 1px rgba(41, 125, 25, 0.14), 0 14px 26px rgba(26, 36, 24, 0.10);
-    color: var(--green-deep);
-    overflow: hidden;
-    transition: transform 0.3s ease;
-}
-
-.about-page .about-team-card:hover .about-team-avatar {
-    transform: scale(1.04);
-}
-
-.about-page .about-team-avatar svg {
-    width: 46px;
-    height: 46px;
-    opacity: 0.7;
-}
-
-.about-page .about-team-avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.about-page .about-team-name {
-    color: var(--ink);
-    font-size: 1.16rem;
-    font-weight: 800;
-    line-height: 1.35;
-    margin: 0 0 6px;
-    overflow-wrap: break-word;
-}
-
-.about-page .about-team-role {
-    display: inline-flex;
-    align-items: center;
-    padding: 5px 14px;
-    border-radius: 999px;
-    background: rgba(41, 125, 25, 0.08);
-    color: var(--green-deep);
-    font-size: 0.84rem;
-    font-weight: 700;
-    line-height: 1.4;
-}
-
-/* ==========================================
-   SECTION 8 — FINAL CALL TO ACTION
+   SECTION 7 — FINAL CALL TO ACTION
 ========================================== */
 
 .about-page .about-cta {
     position: relative;
+    isolation: isolate;
     overflow: hidden;
-    padding-block: clamp(64px, 8vw, 108px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    min-height: clamp(500px, 65svh, 600px);
+    padding-block: var(--section-space);
     background: linear-gradient(140deg, #0e3a12 0%, var(--green-deep) 55%, #1d6112 100%);
     color: #ffffff;
     text-align: center;
 }
 
-.about-page .about-cta::before,
-.about-page .about-cta::after {
-    content: "";
+/* An unavailable photo leaves the section's original gradient visible. */
+.about-page .about-journey-bg {
     position: absolute;
-    width: 380px;
-    height: 380px;
-    border-radius: 50%;
+    inset: 0;
+    z-index: -1;
     pointer-events: none;
+    background: url("assets/images/about-journey-bg.jpg") 68% 30% / cover no-repeat;
+}
+
+/* Clip the stationary viewport layer to the scrolling section only. */
+@supports (clip-path: inset(0)) {
+    @media (min-width: 993px) and (prefers-reduced-motion: no-preference) {
+        .about-page .about-cta {
+            clip-path: inset(0);
+        }
+
+        .about-page .about-journey-bg {
+            position: fixed;
+        }
+    }
+}
+
+@media (max-width: 992px) {
+    .about-page .about-cta {
+        min-height: clamp(420px, 58svh, 500px);
+    }
+
+    .about-page .about-journey-bg {
+        background-position: 66% 24%;
+    }
+}
+
+/* On phones, move the clipping window, not the photograph. A stable viewport
+   height prevents browser toolbar changes from rescaling the background. */
+@supports (clip-path: inset(0)) {
+    @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+        .about-page .about-cta {
+            clip-path: inset(0);
+        }
+
+        .about-page .about-journey-bg {
+            position: fixed;
+            bottom: auto;
+            height: 100vh;
+            height: 100lvh;
+        }
+    }
+}
+
+/* Only tablets use the short, section-relative drift. */
+@media (min-width: 768px) and (max-width: 992px) and (prefers-reduced-motion: no-preference) {
+    .about-page .about-journey-bg {
+        --journey-travel: clamp(14px, 3vw, 26px);
+        inset-block: calc(-1 * var(--journey-travel));
+        transform: translateY(calc(var(--journey-travel) * var(--journey-progress, 0)));
+    }
+}
+
+@media (max-width: 767px) {
+    .about-page .about-journey-bg {
+        background-image: var(--journey-mobile-image, url("assets/images/about-journey-bg.jpg"));
+        /* Center the farmer at 45.2% of the photo without exposing an edge. */
+        background-position: min(0px, 45.2% + 4.8vw) 25%;
+    }
+}
+
+@media (max-width: 640px) {
+    .about-page .about-cta {
+        min-height: clamp(380px, 54svh, 460px);
+        padding-block: clamp(128px, 34vw, 156px) 32px;
+    }
 }
 
 .about-page .about-cta::before {
-    top: -180px;
-    left: -120px;
-    background: radial-gradient(circle, rgba(246, 189, 0, 0.16), transparent 68%);
-}
-
-.about-page .about-cta::after {
-    right: -140px;
-    bottom: -200px;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.10), transparent 68%);
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: rgba(0, 0, 0, 0.20);
 }
 
 .about-page .about-cta-inner {
     position: relative;
     z-index: 2;
-    max-width: 780px;
-    margin: 0 auto;
-    padding-inline: 24px;
+}
+
+.about-page .about-cta-inner::before {
+    content: "";
+    position: absolute;
+    inset: -12% 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse min(58%, 520px) 50%, rgba(0, 0, 0, 0.36) 20%, transparent);
+}
+
+.about-page .about-cta :is(.about-cta-title, .about-cta-text) {
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
 }
 
 .about-page .about-cta-title {
+    max-width: 732px;
+    margin-inline: auto;
     color: #ffffff;
     font-size: clamp(1.9rem, 3.8vw, 3.05rem);
     font-weight: 800;
@@ -1011,10 +967,6 @@
     .about-page .about-offer-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-
-    .about-page .about-team-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 }
 
 @media (max-width: 992px) {
@@ -1044,27 +996,16 @@
     .about-page .about-who-grid,
     .about-page .about-why-grid {
         grid-template-columns: minmax(0, 1fr);
-        gap: 38px;
+        gap: 32px;
     }
 
-    .about-page .about-who-media,
-    .about-page .about-why-media {
-        max-width: 560px;
+    .about-page .about-who-media {
+        width: min(100%, 432px);
         margin-inline: auto;
-        width: 100%;
-    }
-
-    .about-page .about-who-photo {
-        aspect-ratio: 16 / 12;
     }
 
     .about-page .about-why-photo {
-        aspect-ratio: 16 / 12;
-    }
-
-    .about-page .about-why-copy {
-        max-width: 640px;
-        margin-inline: auto;
+        aspect-ratio: auto;
     }
 
     .about-page .about-mv-grid {
@@ -1073,8 +1014,9 @@
 }
 
 @media (max-width: 700px) {
-    .about-page .about-section {
-        padding-block: 54px;
+    .about-page .about-offer-grid,
+    .about-page .about-values-grid {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .about-page .about-hero-title {

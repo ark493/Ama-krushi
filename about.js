@@ -24,6 +24,83 @@
         }
     }
 
+    function initMissionVision() {
+        document.querySelectorAll('.about-page .about-mv-card').forEach(function (card) {
+            var hovering = false;
+            var focused = false;
+            var tapped = false;
+
+            function update(event) {
+                var fill = hovering || focused || tapped;
+                if (fill === card.classList.contains('is-filled')) return;
+
+                var origin = '50% 50%';
+                if (event) {
+                    var rect = card.getBoundingClientRect();
+                    var x = Math.max(0, Math.min(rect.width, event.clientX - rect.left));
+                    var y = Math.max(0, Math.min(rect.height, event.clientY - rect.top));
+                    if (event.pointerType !== 'touch') {
+                        // Project the crossing onto the nearest edge, keeping its other coordinate.
+                        var edge = Math.min(x, rect.width - x, y, rect.height - y);
+                        if (edge === x) x = 0;
+                        else if (edge === rect.width - x) x = rect.width;
+                        else if (edge === y) y = 0;
+                        else y = rect.height;
+                    }
+                    origin = (100 * x / rect.width) + '% ' + (100 * y / rect.height) + '%';
+                }
+
+                // At rest, reposition the circle while it is invisible or fully covering
+                // the card. Mid-transition, let CSS interpolate from the current circle.
+                var moving = card.getAnimations && card.getAnimations({ subtree: true }).some(function (a) {
+                    return a.transitionProperty === 'clip-path';
+                });
+                if (!moving) card.classList.add('is-setting-origin');
+                card.style.setProperty('--mv-origin', origin);
+                if (!moving) {
+                    getComputedStyle(card, '::before').clipPath;
+                    card.classList.remove('is-setting-origin');
+                }
+                card.classList.toggle('is-filled', fill);
+            }
+
+            card.addEventListener('pointerenter', function (event) {
+                if (event.pointerType === 'touch') return;
+                hovering = true;
+                update(event);
+            });
+            card.addEventListener('pointerleave', function (event) {
+                if (event.pointerType === 'touch') return;
+                hovering = false;
+                update(event);
+            });
+            card.addEventListener('pointerup', function (event) {
+                if (event.pointerType !== 'touch' || !event.isPrimary) return;
+                tapped = !tapped;
+                update(event);
+            });
+            document.addEventListener('pointerdown', function (event) {
+                if (tapped && !card.contains(event.target)) {
+                    tapped = false;
+                    update();
+                }
+            });
+            card.addEventListener('focus', function () {
+                focused = card.matches(':focus-visible');
+                update();
+            });
+            card.addEventListener('blur', function () {
+                focused = tapped = false;
+                update();
+            });
+            card.addEventListener('keydown', function (event) {
+                if (event.key !== 'Escape') return;
+                focused = tapped = false;
+                update();
+            });
+        });
+    }
+
     /* Stagger cards inside each `data-reveal-group` container.
        The delay is stored in --d, which .about-reveal uses as a
        transition-delay. Pure CSS fallback: all items still visible. */
@@ -197,12 +274,72 @@
         });
     }
 
+    function initJourneyBackground() {
+        var layer = document.querySelector('.about-cta .about-journey-bg');
+        if (!layer) return;
+
+        var section = layer.parentElement;
+        var mobile = window.matchMedia('(max-width: 767px)');
+        var motion = window.matchMedia('(min-width: 768px) and (max-width: 992px) and (prefers-reduced-motion: no-preference)');
+        var visible = !('IntersectionObserver' in window);
+        var frame = 0;
+
+        // Leave the landscape in place unless the optional portrait loads.
+        function loadPortrait() {
+            if (!mobile.matches) return;
+            mobile.removeEventListener('change', loadPortrait);
+            var portrait = new Image();
+            portrait.onload = function () {
+                layer.style.setProperty('--journey-mobile-image', 'url("' + portrait.src + '")');
+            };
+            portrait.src = 'assets/images/about-journey-bg-mobile.jpg';
+        }
+
+        function updatePosition() {
+            frame = 0;
+            var rect = section.getBoundingClientRect();
+            var progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+            layer.style.setProperty('--journey-progress', Math.max(-1, Math.min(1, 2 * progress - 1)));
+        }
+
+        function scheduleUpdate() {
+            if (!frame) frame = window.requestAnimationFrame(updatePosition);
+        }
+
+        function syncMotion() {
+            if (visible && motion.matches) {
+                window.addEventListener('scroll', scheduleUpdate, { passive: true });
+                window.addEventListener('resize', scheduleUpdate);
+                scheduleUpdate();
+            } else {
+                window.removeEventListener('scroll', scheduleUpdate);
+                window.removeEventListener('resize', scheduleUpdate);
+                window.cancelAnimationFrame(frame);
+                frame = 0;
+            }
+        }
+
+        mobile.addEventListener('change', loadPortrait);
+        loadPortrait();
+        motion.addEventListener('change', syncMotion);
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                visible = entries[entries.length - 1].isIntersecting;
+                syncMotion();
+            }, { rootMargin: '80px' }).observe(section);
+        } else {
+            syncMotion();
+        }
+    }
+
     onReady(function () {
         applyStagger();
         initReveal();
+        initMissionVision();
         initParallax();
         initAboutHeroScroll();
         markBrandMentions();
+        initJourneyBackground();
     });
 
     /* Re-apply after the shared switcher swaps the copy. Capture phase plus a
