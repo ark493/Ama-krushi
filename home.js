@@ -588,6 +588,7 @@ function initFeatureGallery() {
     const choices = Array.from(rail.querySelectorAll('button'));
     const captions = Array.from(gallery.querySelectorAll('.fg-caption'));
     const symbol = gallery.querySelector('.fg-symbol');
+    const photos = gallery.querySelectorAll('.fg-photos img');
     const count = gallery.querySelector('.fg-count');
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const total = choices.length;
@@ -597,6 +598,17 @@ function initFeatureGallery() {
     let queued = null;
     let outgoing = null;
     const animations = [];
+    let autoplay;
+    let inView = false;
+    let hovering = false;
+
+    function syncAutoplay() {
+        clearTimeout(autoplay);
+        const paused = !inView || hovering || document.hidden || motion.matches ||
+            gallery.querySelector(':focus-visible');
+        gallery.querySelector('#feature-captions').setAttribute('aria-live', paused ? 'polite' : 'off');
+        if (!paused) autoplay = setTimeout(() => step(1), 4500);
+    }
 
     // Measure translated text in the existing caption grid, never in a second card.
     gallery.querySelectorAll('h3, p').forEach(label => {
@@ -649,6 +661,7 @@ function initFeatureGallery() {
     }
 
     function select(index, open = true) {
+        syncAutoplay();
         if (animations.length) {
             queued = { index, open };
             return;
@@ -676,6 +689,7 @@ function initFeatureGallery() {
         count.textContent = number(index + 1) + ' / ' + number(total);
         choices.forEach((button, i) => {
             button.setAttribute('aria-pressed', String(i === index));
+            photos[i].classList.toggle('is-current', i === index);
             captions[i].classList.toggle('is-current', i === index);
             captions[i].inert = i !== index || !open;
         });
@@ -694,14 +708,16 @@ function initFeatureGallery() {
         const frames = [{ transform: invert(source, last) }];
         if (changed) {
             const stage = gallery.querySelector('.fg-stage').getBoundingClientRect();
-            const lift = (stage.height - last.height) / 2;
-            frames.push({ transform: `translateY(${lift}px) scale(1.55)`, offset: 0.47 });
-            // Route the returning icon away from the incoming one as they cross.
-            const side = source.left < last.left ? 1 : -1;
-            const arc = side * Math.min(stage.width * 0.33, last.width * 1.7);
+            // Keep both arcs on the copy side of the photograph, including stacked cards.
+            const x = last.left + last.width / 2;
+            const y = last.top + last.height / 2;
+            const dx = (stage.right - x) * 0.58;
+            const dy = (stage.bottom - y) * 0.48;
+            frames.push({ transform: `translate(${dx}px, ${dy}px) scale(1.55)`, offset: 0.47 });
+            const arc = (stage.right - x) * 0.09;
             play(outgoing, [
                 { transform: invert(first, last) },
-                { transform: `translate(${arc}px, ${lift}px) scale(.72)`, offset: 0.46 },
+                { transform: `translate(${arc}px, ${dy}px) scale(.72)`, offset: 0.46 },
                 { transform: invert(destination, last) }
             ], 850);
         }
@@ -727,6 +743,7 @@ function initFeatureGallery() {
     });
     symbol.addEventListener('click', () => select(active, !expanded));
     gallery.addEventListener('keydown', event => {
+        syncAutoplay();
         if (event.altKey || event.ctrlKey || event.metaKey) return;
         if (event.key === 'Escape') select(active, false);
         else if (event.key === 'ArrowLeft') step(-1);
@@ -740,7 +757,28 @@ function initFeatureGallery() {
 
     window.addEventListener('resize', settle);
 
-    motion.addEventListener('change', settle);
+    gallery.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'touch') return;
+        hovering = true;
+        syncAutoplay();
+    });
+    gallery.addEventListener('pointerleave', () => {
+        hovering = false;
+        syncAutoplay();
+    });
+    gallery.addEventListener('focusin', syncAutoplay);
+    gallery.addEventListener('focusout', () => queueMicrotask(syncAutoplay));
+    document.addEventListener('visibilitychange', syncAutoplay);
+    motion.addEventListener('change', () => {
+        settle();
+        syncAutoplay();
+    });
+    const observer = new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView && !expanded && !gallery.matches(':focus-within')) select(active);
+        syncAutoplay();
+    });
+    observer.observe(gallery);
 }
 
 /* ==========================================
