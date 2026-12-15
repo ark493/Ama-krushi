@@ -942,7 +942,7 @@ function initTestimonials() {
         const lang = getActiveLang();
 
         const applyText = () => {
-            quoteEl.textContent = lang === 'en' ? `"${item.quoteEn}"` : `“${item.quoteOr}”`;
+            quoteEl.textContent = lang === 'en' ? item.quoteEn : item.quoteOr;
             categoryEl.textContent = lang === 'en' ? item.categoryEn : item.categoryOr;
             dotsWrap.querySelectorAll('.testimonial-dot').forEach((dot, i) => {
                 const active = i === currentIndex;

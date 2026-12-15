@@ -267,7 +267,7 @@ main > section:not(.hero),
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .top-message .inline-icon {
