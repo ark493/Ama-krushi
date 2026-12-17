@@ -70,16 +70,98 @@ document.addEventListener('DOMContentLoaded', () => {
     initBackToTop();
 });
 
+function loadKrushiShatiAssets() {
+    if (window.__krushiShatiAssetsPromise) return window.__krushiShatiAssetsPromise;
+    window.__krushiShatiAssetsPromise = (async () => {
+        if (!document.querySelector('link[href$="krushi-shati.css"]')) {
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = 'krushi-shati.css';
+            document.head.appendChild(link);
+        }
+        const loadScript = (src) => new Promise((resolve, reject) => {
+            if (document.querySelector(`script[src$="${src}"]`)) return resolve();
+            const s = document.createElement('script');
+            s.src = src;
+            s.async = false;
+            s.onload = resolve;
+            s.onerror = reject;
+            document.body.appendChild(s);
+        });
+        await loadScript('krushi-shati-engine.js');
+        await loadScript('krushi-shati-ui.js');
+    })();
+    return window.__krushiShatiAssetsPromise;
+}
+
 function initBackToTop() {
+    const dock = document.createElement('div');
+    dock.className = 'fab-dock';
+    dock.setAttribute('role', 'region');
+
+    // 1. Krushi-Shati (Top)
+    const ksSlot = document.createElement('div');
+    ksSlot.className = 'fab-slot';
+
+    const ksBtn = document.createElement('button');
+    ksBtn.type = 'button';
+    ksBtn.className = 'fab-btn fab-krushishati';
+    ksBtn.innerHTML = `
+        <img class="fab-avatar-img" src="assets/images/krushi-shati.png" alt="Krushi-Shati" width="56" height="56" hidden />
+        <svg class="fab-avatar-fallback" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 8V4H8"/>
+            <rect width="16" height="12" x="4" y="8" rx="4"/>
+            <path d="M2 14h2"/>
+            <path d="M20 14h2"/>
+            <path d="M15 13v2"/>
+            <path d="M9 13v2"/>
+        </svg>
+        <span class="fab-tooltip" aria-hidden="true"></span>`;
+
+    const ksAvatarImg = ksBtn.querySelector('.fab-avatar-img');
+    const ksAvatarFallback = ksBtn.querySelector('.fab-avatar-fallback');
+    if (ksAvatarImg && ksAvatarFallback) {
+        // Keep the fallback visible until the PNG is ready, including cached loads.
+        const showAvatar = () => {
+            ksAvatarFallback.hidden = true;
+            ksAvatarImg.hidden = false;
+        };
+        if (ksAvatarImg.complete && ksAvatarImg.naturalWidth) showAvatar();
+        else ksAvatarImg.addEventListener('load', showAvatar, { once: true });
+    }
+
+    ksSlot.append(ksBtn);
+
+    // 2. WhatsApp (Middle)
+    const waSlot = document.createElement('div');
+    waSlot.className = 'fab-slot';
+
+    const waLink = document.createElement('a');
+    waLink.className = 'fab-btn fab-whatsapp';
+    waLink.href = 'https://wa.me/919438754108';
+    waLink.target = '_blank';
+    waLink.rel = 'noopener noreferrer';
+    waLink.innerHTML = `
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.25.7-1.43 1.33-1.99 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.37-5.16-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41.01.59.01.19 0 .44-.07.69.52.25.6.86 2.09.94 2.24.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.39-.45.52-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/>
+        </svg>
+        <span class="fab-tooltip" aria-hidden="true"></span>`;
+
+    waSlot.append(waLink);
+
+    // 3. Back To Top (Bottom, scroll-triggered)
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'back-to-top';
     button.innerHTML = `
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
              stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 20V4 M5 11l7-7 7 7"/>
         </svg>`;
-    document.body.append(button);
+
+    dock.append(ksSlot, waSlot, button);
+    document.body.append(dock);
 
     let visible = false;
     let pending = false;
@@ -99,16 +181,42 @@ function initBackToTop() {
         requestAnimationFrame(update);
     }
 
+    loadKrushiShatiAssets();
+
+    let nameTimer;
+    ksBtn.addEventListener('pointerdown', event => {
+        if (event.pointerType !== 'touch') return;
+        clearTimeout(nameTimer);
+        ksBtn.classList.add('show-name');
+        nameTimer = setTimeout(() => ksBtn.classList.remove('show-name'), 1050);
+    });
+    ksBtn.setAttribute('aria-haspopup', 'dialog');
+    ksBtn.setAttribute('aria-expanded', 'false');
+    ksBtn.addEventListener('click', async () => {
+        await loadKrushiShatiAssets();
+        window.KrushiShatiUI?.toggle();
+    });
+
     button.addEventListener('click', () => {
         document.querySelector('.site-header .brand-lockup')?.focus({ preventScroll: true });
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' });
     });
+
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('pageshow', schedule);
+
     function syncLabel() {
-        button.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Back To Top' : 'ଉପରକୁ ଫେରନ୍ତୁ');
+        const isEn = document.documentElement.lang === 'en';
+        dock.setAttribute('aria-label', isEn ? 'Quick Support Actions' : 'ତୁରନ୍ତ ସହାୟତା ବିକଳ୍ପ');
+        ksBtn.setAttribute('aria-label', isEn ? 'Krushi-Shati' : 'କୃଷି ସାଥୀ');
+        if (ksAvatarImg) ksAvatarImg.alt = isEn ? 'Krushi-Shati Digital Assistant' : 'କୃଷି ସାଥୀ ଡିଜିଟାଲ୍ ସହାୟକ';
+        ksBtn.querySelector('.fab-tooltip').textContent = isEn ? 'Krushi-Shati' : 'କୃଷି ସାଥୀ';
+        waLink.setAttribute('aria-label', isEn ? 'Chat on WhatsApp' : 'ହ୍ୱାଟ୍ସଆପ୍‌ରେ ଯୋଗାଯୋଗ କରନ୍ତୁ');
+        waLink.querySelector('.fab-tooltip').textContent = isEn ? 'WhatsApp' : 'ହ୍ୱାଟ୍ସଆପ୍';
+        button.setAttribute('aria-label', isEn ? 'Back To Top' : 'ଉପରକୁ ଫେରନ୍ତୁ');
     }
+
     new MutationObserver(syncLabel).observe(document.documentElement, { attributeFilter: ['lang'] });
     button.inert = true;
     syncLabel();

@@ -514,6 +514,12 @@ html.hero-image-missing .about-page .about-hero-bg { background-image: url("asse
     gap: clamp(16px, 2vw, 24px);
 }
 
+@media (min-width: 1025px) {
+    .about-page .about-offer-card:last-child {
+        grid-column: 2;
+    }
+}
+
 .about-page .about-offer-card {
     position: relative;
     display: flex;

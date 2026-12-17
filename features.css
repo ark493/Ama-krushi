@@ -48,22 +48,15 @@
 /* ---------- Platform features ---------- */
 .features-page .features-grid {
     display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-auto-rows: 1fr;
     gap: 24px;
 }
 
 .features-page .feature-card {
-    grid-column: span 2;
+    grid-column: auto;
     min-width: 0;
     overflow-wrap: break-word;
-}
-
-/* Offset the last row by half a card without changing its column span. */
-@media (min-width: 993px) {
-    .features-page .feature-card:nth-child(5) {
-        grid-column: 2 / span 2;
-    }
 }
 
 .features-page .feature-card-link {
@@ -266,19 +259,13 @@
 /* ---------- Responsive ---------- */
 @media (max-width: 992px) {
     .features-page .features-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 900px) {
     .features-page .feature-overview {
         grid-template-columns: minmax(0, 1fr);
-    }
-}
-
-@media (min-width: 481px) and (max-width: 992px) {
-    .features-page .feature-card:last-child {
-        grid-column: 2 / span 2;
     }
 }
 

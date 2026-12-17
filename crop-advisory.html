@@ -11,7 +11,7 @@
     <title>Crop Advisory | Ama Krushi</title>
     <link rel="icon" type="image/png" sizes="1080x1080" href="assets/images/logo.png" />
     <link rel="apple-touch-icon" href="assets/images/logo.png" />
-    <meta name="description" content="ଆପଣଙ୍କ ଜିଲ୍ଲା, ଋତୁ, ଜଳ ଉପଲବ୍ଧତା ଓ ଜମିର ଆକାର ଅନୁସାରେ ଉପଯୁକ୍ତ ଫସଲ ବାଛନ୍ତୁ ଓ ଚାଷ ପାଇଁ ଭଲ ନିଷ୍ପତ୍ତି ନିଅନ୍ତୁ। ଫସଲ ଚୟନ, ବୁଣିବା ପ୍ରଣାଳୀ, ସାର ପ୍ରୟୋଗ ଓ ରୋଗପୋକ ନିୟନ୍ତ୍ରଣ ବିଷୟରେ ଜାଣନ୍ତୁ। ଆପଣଙ୍କ ମାଟି ଓ ଋତୁ ଅନୁଯାୟୀ ଉପଯୁକ୍ତ ଚାଷ ପଦ୍ଧତି ଆପଣାନ୍ତୁ। ସ୍ମାର୍ଟ ଚାଷ କରନ୍ତୁ, ଉତ୍ପାଦନ ବଢ଼ାନ୍ତୁ ।">
+    <meta name="description" content="ଆପଣଙ୍କ ଜିଲ୍ଲା, ଋତୁ, ଜଳ ଉତ୍ସ ଓ ଜମିର ଆକାର ଅନୁସାରେ ଉପଯୁକ୍ତ ଫସଲ ବାଛନ୍ତୁ ଓ ଚାଷ ପାଇଁ ଭଲ ନିଷ୍ପତ୍ତି ନିଅନ୍ତୁ। ଫସଲ ଚୟନ, ଉତ୍ପାଦନ, ଆନୁମାନିକ ଖର୍ଚ୍ଚ ଓ ଲାଭ ବିଷୟରେ ଜାଣନ୍ତୁ।">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" disabled data-site-fonts>
@@ -184,7 +184,7 @@
         <div class="inner-hero-bg" aria-hidden="true"></div>
         <div class="inner-hero-inner">
             <h1 class="inner-hero-title" data-or="ଫସଲ ପରାମର୍ଶ" data-en="Crop Advisory">ଫସଲ ପରାମର୍ଶ</h1>
-            <p class="inner-hero-text" data-or="ଆପଣଙ୍କ ଜିଲ୍ଲା, ଋତୁ, ଜଳ ଉପଲବ୍ଧତା ଓ ଜମିର ଆକାର ଅନୁସାରେ ଉପଯୁକ୍ତ ଫସଲ ବାଛନ୍ତୁ ଓ ଚାଷ ପାଇଁ ଭଲ ନିଷ୍ପତ୍ତି ନିଅନ୍ତୁ।" data-en="Find Suitable Crops And Make Better Farming Decisions Based On Your District, Season, Water Availability And Land Size.">ଆପଣଙ୍କ ଜିଲ୍ଲା, ଋତୁ, ଜଳ ଉପଲବ୍ଧତା ଓ ଜମିର ଆକାର ଅନୁସାରେ ଉପଯୁକ୍ତ ଫସଲ ବାଛନ୍ତୁ ଓ ଚାଷ ପାଇଁ ଭଲ ନିଷ୍ପତ୍ତି ନିଅନ୍ତୁ।</p>
+            <p class="inner-hero-text" data-or="ଆପଣଙ୍କ ଜିଲ୍ଲା, ଋତୁ, ଜଳ ଉତ୍ସ ଓ ଜମିର ଆକାର ଅନୁସାରେ ଉପଯୁକ୍ତ ଫସଲ ବାଛନ୍ତୁ ଓ ଚାଷ ପାଇଁ ଭଲ ନିଷ୍ପତ୍ତି ନିଅନ୍ତୁ।" data-en="Find Suitable Crops And Make Better Farming Decisions Based On Your District, Season, Water Source And Land Size.">ଆପଣଙ୍କ ଜିଲ୍ଲା, ଋତୁ, ଜଳ ଉତ୍ସ ଓ ଜମିର ଆକାର ଅନୁସାରେ ଉପଯୁକ୍ତ ଫସଲ ବାଛନ୍ତୁ ଓ ଚାଷ ପାଇଁ ଭଲ ନିଷ୍ପତ୍ତି ନିଅନ୍ତୁ।</p>
         </div>
     </section>
 
@@ -210,19 +210,23 @@
                     <form id="ca-form" novalidate>
                         <label><span data-en="District" data-or="ଜିଲ୍ଲା">ଜିଲ୍ଲା</span><select name="district" required></select></label>
                         <label hidden id="ca-choice"><span data-en="Select Crop" data-or="ଫସଲ ବାଛନ୍ତୁ">ଫସଲ ବାଛନ୍ତୁ</span><select name="crop" disabled required></select></label>
-                        <fieldset><legend data-en="Season" data-or="ଋତୁ">ଋତୁ</legend><div class="ca-options" id="ca-season"></div></fieldset>
-                        <fieldset><legend data-en="Water Supply" data-or="ଜଳ ଉପଲବ୍ଧତା">ଜଳ ଉପଲବ୍ଧତା</legend><div class="ca-options" id="ca-water"></div></fieldset>
+                        <label><span data-en="Season" data-or="ଋତୁ">ଋତୁ</span>
+                            <span class="ca-season-select"><span id="ca-weather"></span><select name="season" required></select></span>
+                        </label>
+                        <fieldset><legend data-en="Water Source" data-or="ଜଳ ଉତ୍ସ">ଜଳ ଉତ୍ସ</legend><div class="ca-options" id="ca-source"></div></fieldset>
+                        <label hidden id="ca-other"><span data-en="Source Name (Optional)" data-or="ଉତ୍ସର ନାମ (ଇଚ୍ଛାଧୀନ)">ଉତ୍ସର ନାମ (ଇଚ୍ଛାଧୀନ)</span>
+                            <input name="otherSource" type="text" maxlength="60" disabled>
+                        </label>
                         <div>
                             <label for="ca-size"><span data-en="Land Size In Acres" data-or="ଜମିର ଆକାର (ଏକର)">ଜମିର ଆକାର (ଏକର)</span></label>
                             <div class="ca-stepper">
                                 <button type="button" data-step="-1">−</button>
-                                <input type="number" name="sizeAcres" id="ca-size" step="any" inputmode="decimal" required>
+                                <input type="number" name="sizeAcres" id="ca-size" step="any" inputmode="decimal" aria-describedby="ca-error" required>
                                 <button type="button" data-step="1">+</button>
                             </div>
                         </div>
                         <p id="ca-error" role="alert"></p>
                         <div class="ca-actions">
-                            <button type="submit"></button>
                             <button type="reset"><span data-en="Reset" data-or="ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ">ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ</span></button>
                         </div>
                     </form>
@@ -261,10 +265,31 @@
                                   <use href="#ca-tuft" transform="translate(272 228) scale(.66)"/><use href="#ca-tuft" transform="translate(311 239) scale(.65)"/>
                                 </g>
                               </g>
-                              <path d="M213 215Q282 168 344 215Z" fill="#8a4c28"/>
-                              <path d="M278 200Q257 142 311 87" stroke="#245433" stroke-width="9" stroke-linecap="round"/>
-                              <path fill="#418536" d="M275 153Q204 167 183 94Q247 87 275 153M287 119Q281 43 389 25Q385 112 287 119"/>
-                              <path d="M275 153L210 111M285 120L356 54" stroke="#bcda71" stroke-width="4"/>
+                              <circle cx="162" cy="92" r="31" fill="#fff8ce"/>
+                              <g stroke-linecap="round">
+                                <ellipse cx="215" cy="291" rx="55" ry="8" fill="#234426" opacity=".2"/>
+                                <path d="M190 204L182 283L171 289M213 214L229 284L242 290" stroke="#884329" stroke-width="14"/>
+                                <path d="M174 179L218 178L230 247L206 250L199 216L193 248L163 243Z" fill="#fff9e4"/>
+                                <path d="M170 224L199 194L181 236L181 212" fill="#d6ccaa"/>
+                                <path d="M185 108L190 86H213L210 111" fill="#91512c"/>
+                                <path d="M179 101Q194 115 213 102L240 132L221 144L218 188L166 184L170 137L152 129Z" fill="#fffbee"/>
+                                <path d="M164 135L152 170L175 195M231 136L249 164L275 144" stroke="#995029" stroke-width="13"/>
+                                <path d="M167 184L218 188M179 109L165 158" stroke="#ba4526" stroke-width="12"/>
+                                <path d="M160 147L172 150M161 141L174 144" stroke="#ffce71" stroke-width="3"/>
+                                <path d="M186 67Q181 96 211 101L220 91L226 88L217 69Z" fill="#ab5931"/>
+                                <path d="M180 78Q171 49 199 49Q217 47 223 69Z" fill="#c55123"/>
+                                <path d="M180 67Q199 59 220 61" stroke="#ffd781" stroke-width="6"/>
+                                <path d="M207 94Q211 87 221 92M211 79h1" stroke="#362e21" stroke-width="4"/>
+                                <path d="M278 114L259 277" stroke="#784524" stroke-width="6"/>
+                                <path d="M276 138l-2 9" stroke="#a1552b" stroke-width="9"/>
+                                <path d="M302 222V189H330M351 197H396V229" stroke="#244636" stroke-width="12" stroke-linejoin="round"/>
+                                <path d="M396 235Q397 249 417 249T444 262" stroke="#84cfe5" stroke-width="9"/>
+                                <rect x="285" y="216" width="96" height="10" rx="4" fill="#704728"/>
+                                <rect x="315" y="169" width="58" height="49" rx="8" fill="#bb581f"/>
+                                <rect x="311" y="159" width="63" height="19" rx="6" fill="#f5aa20"/>
+                                <circle cx="341" cy="197" r="17" fill="#fff4cf"/>
+                                <circle cx="341" cy="197" r="10" fill="#264835"/>
+                              </g>
                             </svg>
                             <h3 data-en="Tell Us About Your Farm To Discover Suitable Crops." data-or="ଉପଯୁକ୍ତ ଫସଲ ଖୋଜିବା ପାଇଁ ଆପଣଙ୍କ ଚାଷଜମି ବିଷୟରେ ଜଣାନ୍ତୁ।">ଉପଯୁକ୍ତ ଫସଲ ଖୋଜିବା ପାଇଁ ଆପଣଙ୍କ ଚାଷଜମି ବିଷୟରେ ଜଣାନ୍ତୁ।</h3>
                         </div>
