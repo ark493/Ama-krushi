@@ -279,11 +279,74 @@
                                 </button>
                             </div>
                         </div>
-                        <div>
-                            <div id="fd-crop-result" aria-live="polite"></div>
+                        <div class="fd-dashboard" id="fd-dashboard">
+                            <div class="fd-empty">
+                                <svg viewBox="0 0 560 350" aria-hidden="true" fill="none">
+                                  <defs>
+                                    <clipPath id="fd-meadow"><path d="M12 198Q20 93 121 76T290 42Q409 0 488 89T534 255Q491 341 268 338T12 198Z"/></clipPath>
+                                    <g id="fd-tuft" fill="#275936">
+                                      <path d="M0 0Q-5-24-23-30Q-12-19 0 0M0 0Q-10-35 2-47L0 0M0 0Q4-29 20-35Q9-25 0 0"/>
+                                      <path d="M0 0Q-19-19-28-16Q-10-6 0 0M0 0Q11-21 29-21Q17-15 0 0" fill="#4f872f"/>
+                                    </g>
+                                    <g id="fd-palm"><path d="M0 0Q3-30-6-57" stroke="#684729" stroke-width="4"/>
+                                      <path fill="#23583a" d="M-6-57Q-31-65-32-45L-9-54Q-20-44-12-32L-5-53Q6-50 15-37Q16-53 1-56L21-55Q12-70-4-60Q-9-78-26-70Z"/>
+                                    </g>
+                                  </defs>
+                                  <g clip-path="url(#fd-meadow)">
+                                    <path fill="#e4f1e8" d="M0 0H560V350H0Z"/>
+                                    <g class="fd-dawn"><circle cx="346" cy="126" r="83" fill="#fff1be"/><circle cx="346" cy="126" r="56" fill="#ffc14b"/></g>
+                                    <path fill="#9ec2a5" d="M0 156Q81 33 199 113T380 120Q464 65 560 121V231H0Z"/>
+                                    <path fill="#679674" d="M0 129Q99 88 210 138T429 135T560 118V234H0Z"/>
+                                    <path d="M0 165Q204 125 560 160V350H0" fill="#e2c755"/>
+                                    <path d="M357 164V140H403V164" fill="#fff4cf"/><path d="M349 143L366 128H393L411 143Z" fill="#ae5026"/>
+                                    <path d="M372 164V148H381V164M391 149H397V155H391Z" fill="#463e25"/>
+                                    <use href="#fd-palm" transform="translate(422 163)"/><use href="#fd-palm" transform="translate(438 165) scale(.67)"/>
+                                    <path fill="#9ebd47" d="M0 187Q258 138 560 183V350H0Z"/>
+                                    <path fill="#6a9b39" d="M0 170Q172 169 560 276V350H0Z"/>
+                                    <path d="M0 190Q218 190 471 331M0 210Q206 217 371 350M0 238Q155 241 268 350M0 277Q104 276 169 350" stroke="#b6cd50" stroke-width="13"/>
+                                    <path d="M557 182Q468 171 352 181M560 208Q461 186 378 192M560 237Q478 207 400 204" stroke="#608e38" stroke-width="6"/>
+                                    <path d="M260 162Q473 172 348 213T421 351H560Q258 269 390 225T260 162" fill="#f1d688"/>
+                                    <path d="M260 162Q486 173 357 216T439 351H537Q245 266 381 222T260 162" fill="#63bbcc"/>
+                                    <path class="fd-stream" d="M358 175Q445 191 353 221T434 329M360 252Q367 284 485 324" stroke="#c9f6ef" stroke-width="3" stroke-dasharray="19 17" stroke-linecap="round"/>
+                                    <g class="fd-blades">
+                                      <use href="#fd-tuft" x="93" y="277"/><use href="#fd-tuft" x="142" y="301"/><use href="#fd-tuft" x="203" y="325"/>
+                                      <use href="#fd-tuft" x="280" y="315"/><use href="#fd-tuft" x="466" y="265"/><use href="#fd-tuft" x="516" y="283"/>
+                                      <use href="#fd-tuft" transform="translate(272 228) scale(.66)"/><use href="#fd-tuft" transform="translate(311 239) scale(.65)"/>
+                                    </g>
+                                  </g>
+                                  <g class="fd-cloudbank">
+                                    <path fill="#b5d8e5" d="M52 82a17 17 0 0 1 8-32 32 32 0 0 1 60-5 19 19 0 1 1 6 37Z"/>
+                                    <path fill="white" d="M96 91a17 17 0 0 1 8-32 28 28 0 0 1 52 3 15 15 0 1 1 4 29Z"/>
+                                    <path class="fd-shower" d="M65 93l-4 9m25-7-6 12m25-5-5 10m24-10-5 10m25-10-5 10" stroke="#4c93be" stroke-width="4" stroke-linecap="round"/>
+                                  </g>
+                                  <g class="fd-marker"><path d="M469 107Q437 74 437 56a32 32 0 1 1 64 0Q501 75 469 107Z" fill="#b85d19" stroke="#fff" stroke-width="4"/><circle cx="469" cy="56" r="12" fill="#fff5d9"/></g>
+                                  <ellipse cx="199" cy="280" rx="56" ry="7" fill="#244831" opacity=".19"/>
+                                  <g fill="#914724">
+                                    <path d="M167 215L183 217L176 273Q164 285 155 277L164 269ZM202 218H217L223 271L240 277Q241 284 212 280Z"/>
+                                    <path fill="#fff5da" d="M165 176H214L226 234L196 242L190 214L182 240L155 232Z"/>
+                                    <path fill="#d7c9a8" d="M171 182L208 189L190 229L186 203L166 234Z"/>
+                                    <path fill="#fffdf1" d="M164 181L214 190L192 215Z"/>
+                                    <path d="M180 93L199 94L202 117L179 120Z"/>
+                                    <path fill="#fff9e8" d="M157 129Q160 110 179 109Q194 123 202 108Q220 109 228 128L214 138L214 185L165 181L169 141Z"/>
+                                    <path d="M159 127L147 166L170 192Q181 195 177 184L161 162L172 133M215 133L231 165L259 149L255 140L237 149L225 125"/>
+                                    <path fill="#bd492b" d="M166 111L181 108L174 166L161 163ZM165 178L215 182L216 191L164 187Z"/>
+                                    <path stroke="#ffd681" stroke-width="3" d="M163 152L175 155M162 159L174 162"/>
+                                    <path stroke="#684327" stroke-width="6" stroke-linecap="round" d="M262 91L244 277"/>
+                                    <path d="M251 140Q266 134 261 149L252 152Z"/>
+                                    <path d="M175 71L207 72L210 88L215 94L209 96Q208 112 191 105L179 96Z"/>
+                                    <path fill="#242e22" d="M174 75L194 76L188 90Q177 84 184 98L174 92ZM208 96Q200 91 196 101L207 99Z"/>
+                                    <circle cx="202" cy="87" r="2" fill="#242e22"/>
+                                    <path fill="#c45729" d="M171 82Q158 49 192 51Q211 51 213 73Z"/>
+                                    <path fill="#ffcf77" d="M168 72Q191 60 211 64L213 69L170 78Z"/>
+                                  </g>
+                                </svg>
+                                <h3 data-en="Select Your District To Explore Farming Data." data-or="କୃଷି ତଥ୍ୟ ଦେଖିବା ପାଇଁ ଆପଣଙ୍କ ଜିଲ୍ଲା ବାଛନ୍ତୁ।">କୃଷି ତଥ୍ୟ ଦେଖିବା ପାଇଁ ଆପଣଙ୍କ ଜିଲ୍ଲା ବାଛନ୍ତୁ।</h3>
+                                <p data-en="Choose Your District From The Map Or Dropdown To View Farming Information." data-or="କୃଷି ତଥ୍ୟ ଦେଖିବା ପାଇଁ ମାନଚିତ୍ର କିମ୍ବା ତାଲିକାରୁ ଆପଣଙ୍କ ଜିଲ୍ଲା ବାଛନ୍ତୁ।">କୃଷି ତଥ୍ୟ ଦେଖିବା ପାଇଁ ମାନଚିତ୍ର କିମ୍ବା ତାଲିକାରୁ ଆପଣଙ୍କ ଜିଲ୍ଲା ବାଛନ୍ତୁ।</p>
+                            </div>
                             <div id="fd-summary" aria-live="polite"></div>
                         </div>
                     </div>
+                    <div id="fd-crop-result" aria-live="polite"></div>
                 </div>
             </div>
         </section>

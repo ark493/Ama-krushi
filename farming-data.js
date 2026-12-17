@@ -5,11 +5,11 @@
     const districts = window.ODISHA_DISTRICTS;
     const paths = [...el('map').querySelectorAll('[data-district-id]')];
     const cards = [...root.querySelectorAll('[data-season]')];
-    let calendar, state, stats, districtHistory;
+    let calendar, state, stats, districtHistory, rain, monthly;
     let odia, formatter;
     const month = Number(new Intl.DateTimeFormat('en', {month:'numeric', timeZone:'Asia/Kolkata'}).format(new Date()));
     const plan = {season: month >= 6 && month < 10 ? 'kharif' : month >= 3 && month < 6 ? 'zaid' : 'rabi', place:'koraput', plant:'paddy'};
-    const defaults = {district:'koraput', year:'', cycle:'kharif', crop:'all'};
+    const defaults = {district:'', year:'', cycle:'kharif', crop:'all'};
     const filter = {...defaults};
     const tr = (en, or) => odia ? or : en;
     const na = () => '—';
@@ -174,14 +174,15 @@
         const result = el('crop-result');
         result.innerHTML = '';
         // Keep the crop catalogue selectable. Only the matching edition supplies crop figures.
-        const catalogue = stats.districts[filter.district].crops;
+        const catalogue = filter.district ? stats.districts[filter.district].crops :
+            Object.values(stats.districts).flatMap(d => d.crops);
         const cycles = unique(catalogue.map(x => x[1]));
         if (!cycles.includes(filter.cycle)) filter.cycle = cycles[0];
         options('cycle',cycles,filter.cycle,season);
         const rows = catalogue.filter(x => x[1] === filter.cycle);
         if (!rows.some(row => row[0] === filter.crop)) filter.crop = 'all';
-        options('crop',['all',...rows.map(x => x[0])],filter.crop,k => k === 'all' ? tr('All Crops','ସବୁ ଫସଲ') : crop(k));
-        if (filter.crop === 'all') return;
+        options('crop',['all',...unique(rows.map(x => x[0]))],filter.crop,k => k === 'all' ? tr('All Crops','ସବୁ ଫସଲ') : crop(k));
+        if (!filter.district || filter.crop === 'all') return;
         const current = filter.year === stats.year ? rows.find(row => row[0] === filter.crop) : null;
         if (!current) {
             const message = document.createElement('small');
@@ -197,40 +198,158 @@
                 metric(label('yield'),amount(current[3],'kg/ha'),period));
     }
 
+    const acres = ha => {
+        const converted = ha * 2.47105;
+        return converted >= 100000
+            ? '≈ ' + num(+(converted / 100000).toFixed(2)) + tr(' Lakh Acres',' ଲକ୍ଷ ଏକର')
+            : '≈ ' + num(Math.round(converted)) + tr(' Acres',' ଏକର');
+    };
+
+    function axis(maximum) {
+        const step = 10 ** Math.floor(Math.log10(Math.max(1, maximum / 4)));
+        return Math.max(1, Math.ceil(maximum / step)) * step;
+    }
+
+    function ticks(limit) {
+        return '<div class="fd-ticks" aria-hidden="true">' +
+            [4,3,2,1,0].map(n => '<span>' + num(limit*n/4) + '</span>').join('') + '</div>';
+    }
+
+    function rainfallGraph(id, year, total, december) {
+        const series = rain.year === year ? rain.districts[id]?.months : monthly.years[year]?.districts[id];
+        const observations = Array.from({length:12}, (_,i) => series?.[i] ?? (i === 11 ? december : null));
+        const peak = Math.max(0, ...observations.filter(Number.isFinite));
+        const peakX = (observations.indexOf(peak) + .5) * 100 / 12;
+        const limit = axis(peak);
+        let last = observations.length - 1;
+        while (last >= 0 && !Number.isFinite(observations[last])) last--;
+        const names = months();
+        const latest = last < 0 ? null : observations[last];
+        const monthLabel = last < 0 ? '' : names[last] + ' ' + year;
+        const annual = label('annual');
+        const bars = observations.map((n,i) => {
+            const caption = names[i] + ' ' + year + ' · ' + amount(n,'mm');
+            const mark = n == null ? '' : `<i style="--height:${n*100/limit}%;--tone:hsl(212 83% ${67-24*n/limit}%)"></i>`;
+            return `<button type="button" class="fd-column" data-hint="${caption}" aria-label="${caption}">
+                ${mark}<span>${names[i]}</span></button>`;
+        }).join('');
+        const scale = Math.max(2000, Math.ceil(total/500)*500);
+        const level = n => 169 - n*144/scale;
+        const marks = Array.from({length:9}, (_,i) => {
+            const y = level(i*scale/8);
+            return `<path d="M50 ${y}h${i%2?7:13}" stroke="#385f72"/>` +
+                (i%2 ? '' : `<text x="43" y="${y+4}" text-anchor="end">${num(i*scale/8)}</text>`);
+        }).join('');
+        return `<article class="fd-graph fd-rainfall">
+            <div class="fd-rain-bars">
+                <h4>${annual} · ${year}</h4>
+                <strong class="fd-big">${value(total,'mm')}</strong>
+                <small>${tr('Monthly Rainfall','ମାସିକ ବର୍ଷା')} (mm)</small>
+                <div class="fd-plot-area">
+                    ${ticks(limit)}
+                    <div class="fd-bars">
+                        ${peak > 0 ? '<svg class="fd-cloud" style="left:clamp(24px,'+peakX+'%,100% - 24px)" viewBox="0 0 60 48" aria-hidden="true"><path d="M13 29a10 10 0 1 1 4-19 15 15 0 0 1 28 3 8 8 0 1 1 2 16Z" fill="#a7d4f9" stroke="#3b82f6" stroke-width="1.5"/><path class="fd-drops" d="M18 32l-3 6m13-4-3 6m13-8-3 6m12-5-3 6" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/></svg>' : ''}
+                        ${bars}
+                    </div>
+                </div>
+            </div>
+            <div class="fd-cylinder">
+                <svg viewBox="0 0 142 194" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="fd-glass"><stop stop-color="#a0cbed" stop-opacity=".55"/>
+                        <stop offset=".4" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#77b7ed" stop-opacity=".55"/></linearGradient>
+                    </defs>
+                    <text x="43" y="12" text-anchor="end">mm</text>
+                    <rect x="49" y="17" width="60" height="158" rx="7" fill="#eef8ff" stroke="#86b2d0"/>
+                    <g class="fd-liquid">
+                        <rect x="51" y="${level(total)}" width="56" height="${169-level(total)}" fill="#60a5fa"/>
+                        <ellipse cx="79" cy="${level(total)}" rx="28" ry="4" fill="#3b82f6"/>
+                    </g>
+                    <rect x="49" y="17" width="60" height="158" rx="7" fill="url(#fd-glass)"/>
+                    <ellipse cx="79" cy="17" rx="31" ry="5" fill="#f7fcff" stroke="#86b2d0"/>
+                    <path d="M68 30V161" stroke="white" opacity=".7" stroke-width="5" stroke-linecap="round"/>
+                    <rect x="40" y="175" width="78" height="6" rx="3" fill="#aacfe3"/>
+                    ${marks}
+                    <path d="M91 ${level(total)}H116L128 45H142" stroke="#2465bc" fill="none"/>
+                    ${last < 0 ? '' : '<path d="M91 '+level(latest)+'H116L128 148H142" stroke="#1f3623" fill="none"/>'}
+                </svg>
+                <div><div><small>${annual}</small><b>${value(total,'mm')}</b><small>${year}</small></div>
+                <div><small>${label('monthly')}</small><b>${amount(latest,'mm')}</b><small>${monthLabel}</small></div></div>
+            </div>
+        </article>`;
+    }
+
+    function irrigationGraph(net, irrigated) {
+        const percent = 100 * irrigated / net;
+        const rounded = num(Math.round(percent));
+        return `<article class="fd-graph fd-irrigation">
+            <h4>${icon('water')}${tr('Irrigated Farmland','ଜଳସେଚିତ ଚାଷଜମି')}</h4>
+            <div class="fd-dial">
+                <svg viewBox="0 0 220 122" aria-hidden="true">
+                    <defs><clipPath id="fd-bowl"><path d="M26 110a84 84 0 0 1 168 0Z"/></clipPath></defs>
+                    <g clip-path="url(#fd-bowl)">
+                        <path class="fd-wave" fill="#d9efff" d="M-60 91q25-12 50 0t50 0t50 0t50 0t50 0t50 0t50 0v30H-60Z"/>
+                    </g>
+                    <path d="M12 110a98 98 0 0 1 196 0" stroke="#e0edf5" stroke-width="14" fill="none" stroke-linecap="round"/>
+                    <path class="fd-arc" d="M12 110a98 98 0 0 1 196 0" pathLength="100" stroke="#3b82f6" stroke-width="14" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="${100-percent}" fill="none"/>
+                </svg>
+                <strong>${num(+percent.toFixed(1))}%</strong>
+            </div>
+            <b>${value(irrigated,'ha')}</b><small>${acres(irrigated)}</small>
+            <p>${tr('About '+rounded+' Out Of Every 100 Hectares Of Net Sown Land Are Irrigated.',
+                'ପ୍ରତି ୧୦୦ ହେକ୍ଟର ନିଟ୍ ବୁଣା ଜମିରୁ ପ୍ରାୟ '+rounded+' ହେକ୍ଟର ଜଳସେଚିତ।')}</p>
+        </article>`;
+    }
+
+    function areaGraph(net, gross, intensity) {
+        const limit = axis(Math.max(net,gross));
+        const names = [label('net'),label('gross')];
+        const ratio = num(+(intensity/100).toFixed(2));
+        return `<article class="fd-graph fd-area">
+            <h4>${icon('grain')}${tr('Cultivated Area','ଚାଷ ହୋଇଥିବା ଜମି')} (ha)</h4>
+            <div class="fd-plot-area">${ticks(limit)}
+                <div class="fd-bars">${[net,gross].map((n,i) => {
+                    const caption = names[i] + ' · ' + value(n,'ha') + ' · ' + acres(n);
+                    return `<button type="button" class="fd-column" data-hint="${caption}" aria-label="${caption}">
+                        <i style="--height:${100*n/limit}%;--tone:var(${i?'--rust':'--forest'})">${icon('crop')}</i></button>`;
+                }).join('')}</div>
+            </div>
+            <div class="fd-area-labels">${[net,gross].map((n,i) => `<div><small>${names[i]}</small><b>${value(n,'ha')}</b><small>${acres(n)}</small></div>`).join('')}</div>
+            <div class="fd-intensity">${label('intensity')} · ${num(intensity)}%</div>
+            <p>${tr('Across Seasons, Total Cropped Area Is About '+ratio+' Times The Net Sown Area.',
+                'ସବୁ ଋତୁର ମୋଟ ଚାଷ କ୍ଷେତ୍ରଫଳ ନିଟ୍ ବୁଣା ଜମିର ପ୍ରାୟ '+ratio+' ଗୁଣ।')}</p>
+        </article>`;
+    }
+
     function renderDistrict() {
-        const year = filter.year;
-        const report = districtHistory.years[year];
-        const row = report.districts[filter.district] ?? [];
-        const {netHa: net, grossHa: gross, intensityPercent: intensity, netIrrigatedHa: irrigated,
-            annualMm: annual, decemberMm: december} = Object.fromEntries(
-            districtHistory.columns.map((column, index) => [column, row[index]])
-        );
+        dismiss();
+        const {district: id, year} = filter;
         el('year').value = year;
-        const name = district(filter.district);
-        el('district').value = filter.district;
+        el('district').value = id;
+        const name = id ? district(id) : '';
         el('selected').textContent = name;
         paths.forEach(path => {
             path.setAttribute('aria-label',district(path.dataset.districtId));
-            path.setAttribute('aria-pressed',String(path === openDistrict));
+            path.setAttribute('aria-pressed',String(path.dataset.districtId === id));
         });
-        const unavailable = tr('Data Not Available','ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ');
-        const share = net > 0 && irrigated != null ? irrigated / net : null;
-        const ring = share != null && share >= 0 && share <= 1
-            ? '<span class="fd-ring" aria-hidden="true" style="--share:' + share*100 + '%"></span>' : '';
-        const coverage = ring + tr('Calculated Share Of Net Sown Area','ନିଟ୍ ବୁଣା ଜମିର ଗଣିତ ଅଂଶ') +
-            ' · ' + (share == null ? unavailable : value(+(share*100).toFixed(1),'%'));
-        const agriculturalYear = tr('Agricultural Year','କୃଷି ବର୍ଷ') + ' ' + year;
-        const rainPeriod = tr('Calendar Year','କ୍ୟାଲେଣ୍ଡର ବର୍ଷ') + ' ' + report.rainYear;
-        el('summary').innerHTML =
-            '<h3>' + tr('District Overview','ଜିଲ୍ଲା ସାରାଂଶ') + ' · ' + name + '</h3>' +
-            '<small>' + tr('Land And Irrigation · Odisha EARAS Survey','ଜମି ଓ ଜଳସେଚନ · ଓଡ଼ିଶା EARAS ସର୍ବେକ୍ଷଣ') + '</small>' +
-            grid(metric(label('net'),amount(net,'ha'),agriculturalYear) +
-                metric(label('gross'),amount(gross,'ha'),agriculturalYear) +
-                metric(label('intensity'),amount(intensity,'%'),agriculturalYear) +
-                metric(tr('Net Irrigated Area','ନିଟ୍ ଜଳସେଚିତ ଜମି'),amount(irrigated,'ha'),agriculturalYear + '<br>' + coverage,'water') +
-                metric(label('annual'),amount(annual,'mm'),rainPeriod) +
-                metric(label('monthly'),amount(december,'mm'),months()[11] + ' · ' + rainPeriod));
         renderCropSelection();
+        const dashboard = el('dashboard');
+        dashboard.classList.toggle('fd-ready', Boolean(id));
+        dashboard.querySelector('.fd-empty').setAttribute('aria-hidden',String(Boolean(id)));
+        const summary = el('summary');
+        if (!id) {
+            summary.replaceChildren();
+            return;
+        }
+        const report = districtHistory.years[year];
+        const row = report.districts[id];
+        const data = Object.fromEntries(districtHistory.columns.map((key,i) => [key,row[i]]));
+        summary.innerHTML = '<h3>' + tr('District Overview','ଜିଲ୍ଲା ସାରାଂଶ') + ' · ' + name + '</h3>' +
+            '<small>' + tr('Historical Data · Agricultural Year','ପୂର୍ବ ତଥ୍ୟ · କୃଷି ବର୍ଷ') + ' ' + year +
+            tr(' · Rainfall Calendar Year ',' · ବର୍ଷାର କ୍ୟାଲେଣ୍ଡର ବର୍ଷ ') + report.rainYear + '</small>' +
+            '<div class="fd-graphs">' + rainfallGraph(id,report.rainYear,data.annualMm,data.decemberMm) +
+            irrigationGraph(data.netHa,data.netIrrigatedHa) +
+            areaGraph(data.netHa,data.grossHa,data.intensityPercent) + '</div>';
     }
 
     function translate() {
@@ -244,7 +363,8 @@
         });
         const ids = districts.map(d => d.id);
         options('place',ids,plan.place,district);
-        options('district',ids,filter.district,district);
+        options('district',['',...ids],filter.district,id => id ? district(id) :
+            tr('Select Your District','ଆପଣଙ୍କ ଜିଲ୍ଲା ବାଛନ୍ତୁ'));
         options('season',cards.map(c => c.dataset.season),plan.season,season);
         el('map').setAttribute('aria-label',tr('Choose An Odisha District','ଓଡ଼ିଶାର ଜିଲ୍ଲା ବାଛନ୍ତୁ'));
         renderPlan();
@@ -254,32 +374,19 @@
 
     const hint = el('tip');
     let highlighted = null;
-    let openDistrict = null;
     function dismiss() {
-        openDistrict?.setAttribute('aria-pressed','false');
-        openDistrict = null;
         highlighted?.classList.remove('fd-preview');
         highlighted = null;
-        if (hint.classList.contains('fd-map-hint')) {
-            hint.classList.remove('fd-pinned');
-            hint.classList.add('fd-closing');
-        } else hint.hidden = true;
+        hint.hidden = true;
     }
 
-    function preview(target, pin = false) {
+    function preview(target) {
         dismiss();
         const id = target.dataset.districtId;
-        hint.classList.remove('fd-closing');
-        hint.classList.toggle('fd-map-hint',!!id);
-        hint.textContent = district(id);
+        hint.textContent = id ? district(id) : target.dataset.hint;
         if (id) {
             highlighted = target;
             target.classList.add('fd-preview');
-            if (pin) {
-                openDistrict = target;
-                target.setAttribute('aria-pressed','true');
-                hint.classList.add('fd-pinned');
-            }
         }
         const rect = target.getBoundingClientRect();
         hint.hidden = false;
@@ -290,16 +397,11 @@
     }
 
     function selectDistrict(path) {
-        if (path === openDistrict) {
-            dismiss();
-            return;
-        }
         const id = path.dataset.districtId;
         if (id !== filter.district) {
             filter.district = id;
             renderDistrict();
-        }
-        preview(path,true);
+        } else dismiss();
     }
 
     function bind() {
@@ -307,30 +409,31 @@
         cards.forEach(card => {
             card.querySelector('.fd-caption').insertAdjacentHTML('afterbegin',icon(card.dataset.season));
         });
-        const targetFor = e => e.target.closest('[data-district-id]');
+        const dashboard = el('dashboard');
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(([entry]) => {
+                dashboard.classList.toggle('fd-paused', !entry.isIntersecting);
+            }).observe(dashboard);
+            const landscape = dashboard.querySelector('.fd-empty svg');
+            new IntersectionObserver(([entry]) => {
+                landscape.classList.toggle('fd-offscreen', !entry.isIntersecting);
+            }).observe(landscape);
+        }
+        const targetFor = e => e.target.closest('[data-district-id],.fd-column');
         root.addEventListener('pointerover',e => {
-            if (openDistrict) return;
             const target = targetFor(e);
             if (e.pointerType === 'mouse' && target && !target.contains(e.relatedTarget)) preview(target);
         });
         root.addEventListener('pointerout',e => {
-            if (openDistrict) return;
             const target = targetFor(e);
             if (e.pointerType === 'mouse' && target && !target.contains(e.relatedTarget)) dismiss();
         });
         root.addEventListener('focusin',e => {
-            if (openDistrict) return;
             const target = targetFor(e);
             if (target && target.matches(':focus-visible')) preview(target);
         });
-        root.addEventListener('focusout',() => {
-            if (!openDistrict) dismiss();
-        });
-        // Capture before the delegated click opens a district, including touch and keyboard clicks.
-        document.addEventListener('click',event => {
-            if (hint.contains(event.target) || map.contains(event.target) && targetFor(event)) return;
-            dismiss();
-        },{passive:true,capture:true});
+        root.addEventListener('focusout',dismiss);
+        document.addEventListener('click',dismiss,{passive:true,capture:true});
         document.addEventListener('keydown',event => { if (event.key === 'Escape') dismiss(); });
         window.addEventListener('scroll',dismiss,{passive:true,capture:true});
         window.addEventListener('resize',dismiss);
@@ -348,10 +451,11 @@
             }
         });
         root.addEventListener('click',event => {
-            if (hint.contains(event.target)) return;
-            // No zoom or pan is applied. Reset only the transient map state.
+            const column = event.target.closest('.fd-column');
+            if (column) return preview(column);
             if (event.target.closest('#fd-locate')) {
-                dismiss();
+                filter.district = '';
+                renderDistrict();
                 return;
             }
             const button = event.target.closest('[data-season],[data-district-id],#fd-reset');
@@ -388,12 +492,20 @@
     async function init() {
         const files = ['odisha-crop-calendar',
             'odisha-state-agriculture','odisha-district-statistics','odisha-district-history'];
+        const readData = async name => {
+            const response = await fetch('assets/data/' + name + '.json');
+            if (!response.ok) throw new Error(name);
+            return response.json();
+        };
+        // Annual and December observations remain available if a monthly file fails.
+        const readRain = name => readData(name).catch(error => {
+            console.warn('Monthly rainfall unavailable', error);
+            return {years:{}};
+        });
         try {
-            [calendar,state,stats,districtHistory] = await Promise.all(files.map(async name => {
-                const response = await fetch('assets/data/' + name + '.json');
-                if (!response.ok) throw new Error(name);
-                return response.json();
-            }));
+            [calendar,state,stats,districtHistory,rain,monthly] = await Promise.all([
+                ...files.map(readData), readRain('odisha-rainfall'), readRain('odisha-district-monthly-rainfall')
+            ]);
             const years = Object.keys(districtHistory.years).sort();
             defaults.year = filter.year = years[years.length - 1];
             options('year', years, filter.year, year => year);
