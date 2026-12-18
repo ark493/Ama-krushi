@@ -277,6 +277,70 @@
     }
 }
 
+.ks-follow-up {
+    display: flex;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    gap: 6px;
+    color: var(--ink, #1A2418);
+}
+
+.ks-follow-up p {
+    flex-basis: 100%;
+    margin: 0 0 4px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.ks-follow-up .ks-chip {
+    max-width: 100%;
+    white-space: normal;
+}
+
+.ks-options {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0,1fr);
+    gap: 6px;
+}
+.ks-topics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.ks-options .ks-chip {
+    border-radius: 12px;
+    line-height: 1.45;
+    padding: 8px 10px;
+}
+.ks-options .ks-chip:focus-visible { outline-color: #b85d19; }
+.ks-complete {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 14px;
+    border-radius: 16px;
+    background: #f7f5ee;
+    color: #1f3623;
+    gap: 12px;
+    margin-block: auto;
+}
+.ks-complete-art { position: relative; width: 144px; }
+.ks-complete-art svg { display: block; width: 100%; }
+.ks-complete-art .ks-msg-avatar {
+    position: absolute;
+    right: 8px;
+    bottom: 0;
+    width: 36px;
+    height: 36px;
+    border: 2px solid #f4a900;
+}
+.ks-complete strong { flex-basis: 100%; font-size: 17px; }
+.ks-complete .ks-chip:first-of-type { color: white; background: #1f3623; }
+@media (prefers-reduced-motion:no-preference) {
+    .ks-options { animation: ksMenuIn 220ms ease-out; }
+    .ks-complete-art > svg { animation: ksCheckIn 420ms ease-out; }
+    @keyframes ksMenuIn { from { opacity: 0; transform: translateY(5px); } }
+    @keyframes ksCheckIn { from { opacity: 0; transform: scale(.85); } }
+}
+
 /* Suggested Questions */
 .ks-suggestions {
     display: flex;

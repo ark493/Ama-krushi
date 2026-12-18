@@ -58,9 +58,16 @@
         'କଣ', 'କି', 'କିପରି', 'କେଉଁ', 'କେତେ', 'ଅଛି', 'ଏବଂ', 'ଓ', 'ମୋ', 'ଆମ'
     ]);
 
+    // Accept the previous name in searches and refresh saved assistant copy.
+    function currentBrand(text) {
+        return typeof text === 'string' ? text
+            .replace(/\bama[\s-]+krushi\b/gi, 'Mo Krushi')
+            .replace(/ଆମ\s*କୃଷି/g, 'ମୋ କୃଷି') : text;
+    }
+
     function normalizeText(text) {
         if (!text || typeof text !== 'string') return '';
-        return text
+        return currentBrand(text)
             .normalize('NFC').replace(/[\u200b-\u200d\ufeff]/g, '')
             .replace(/[୦-୯]/g, c => String(c.charCodeAt(0)-0xB66))
             .toLowerCase()
@@ -179,6 +186,74 @@
     const monthNames = 'January February March April May June July August September October November December'.split(' ');
     const monthOr = 'ଜାନୁଆରୀ ଫେବୃଆରୀ ମାର୍ଚ୍ଚ ଏପ୍ରିଲ ମେ ଜୁନ ଜୁଲାଇ ଅଗଷ୍ଟ ସେପ୍ଟେମ୍ବର ଅକ୍ଟୋବର ନଭେମ୍ବର ଡିସେମ୍ବର'.split(' ');
 
+    // Stable choice IDs keep the conversation independent of translated button text.
+    const topics = {
+        crop:['🌾 Crop Advisory','🌾 ଫସଲ ପରାମର୍ଶ',[
+            ['smart-picks','Recommend Suitable Crops','ଉପଯୁକ୍ତ ଫସଲ ବାଛନ୍ତୁ'],
+            ['crop-analysis','Analyze A Specific Crop','ନିର୍ଦ୍ଦିଷ୍ଟ ଫସଲ ବିଶ୍ଳେଷଣ'],
+            ['estimate','Expected Crop Yield','ଆନୁମାନିକ ଅମଳ'],
+            ['budget','Cultivation Cost & Profit','ଚାଷ ଖର୍ଚ୍ଚ ଓ ଲାଭ'],
+            ['crop-advisory','Explore Crop Advisory','ଫସଲ ପରାମର୍ଶ ଦେଖନ୍ତୁ']]],
+        weather:['🌦️ Weather Updates','🌦️ ପାଣିପାଗ ସୂଚନା',[
+            ['weather-updates','Check District Weather','ଜିଲ୍ଲାର ପାଣିପାଗ ଦେଖନ୍ତୁ'],
+            ['rain','Rainfall Information','ବର୍ଷା ତଥ୍ୟ'],
+            ['forecast','Weather Forecast','ପାଣିପାଗ ପୂର୍ବାନୁମାନ'],
+            ['alerts','Farming Weather Advice','ଚାଷ ପାଇଁ ପାଣିପାଗ ପରାମର୍ଶ']]],
+        soil:['🌱 Soil Health & Testing','🌱 ମାଟିର ସ୍ୱାସ୍ଥ୍ୟ ଓ ପରୀକ୍ଷା',[
+            ['soil-inputs','Understand My Soil','ମୋ ମାଟି ବିଷୟରେ ଜାଣିବି'],
+            ['soil-fit','Suitable Crops For My Soil','ମୋ ମାଟି ପାଇଁ ଉପଯୁକ୍ତ ଫସଲ'],
+            ['soil-improve','Improve Soil Health','ମାଟିର ଗୁଣ ସୁଧାରନ୍ତୁ'],
+            ['soil-testing','Book A Soil Test','ମାଟି ପରୀକ୍ଷା ପାଇଁ ବୁକ୍ କରନ୍ତୁ'],
+            ['soil-health-tips','Explore Soil Health Tips','ମାଟି ସ୍ୱାସ୍ଥ୍ୟ ପରାମର୍ଶ']]],
+        schemes:['📋 Government Schemes','📋 ସରକାରୀ ଯୋଜନା',[
+            ['finance','Financial Assistance','ଆର୍ଥିକ ସହାୟତା'],
+            ['pmfby','Crop Insurance','ଫସଲ ବୀମା'],
+            ['odisha-farm-mechanization','Agricultural Equipment Assistance','କୃଷି ଯନ୍ତ୍ରପାତି ସହାୟତା'],
+            ['mission-shakti','Women Farmer Support','ମହିଳା ଚାଷୀ ସହାୟତା'],
+            ['government-schemes','Explore All Schemes','ସମସ୍ତ ଯୋଜନା ଦେଖନ୍ତୁ']]],
+        data:['📊 Farming Data','📊 ଚାଷ ତଥ୍ୟ',[
+            ['district','District Farming Information','ଜିଲ୍ଲାର ଚାଷ ତଥ୍ୟ'],
+            ['history','Historical Rainfall','ପୂର୍ବ ବର୍ଷର ବର୍ଷା'],
+            ['irrigation','Irrigation Information','ଜଳସେଚନ ତଥ୍ୟ'],
+            ['calendar','Seasonal Crop Calendar','ଋତୁଭିତ୍ତିକ ଫସଲ ପଞ୍ଜିକା'],
+            ['area','Agricultural Land Information','ଚାଷ ଜମି ତଥ୍ୟ']]],
+        news:['📰 AgroToday News','📰 AgroToday ସମ୍ବାଦ',[
+            ['agrotoday-news','About AgroToday','AgroToday ବିଷୟରେ'],
+            ['article','Agricultural News','କୃଷି ସମ୍ବାଦ'],
+            ['read','Explore News','ସମ୍ବାଦ ଦେଖନ୍ତୁ']]],
+        upcoming:['🚜 Upcoming Services','🚜 ଆଗାମୀ ସେବା',[
+            ['pesticide-marketplace','Pesticide Marketplace','କୀଟନାଶକ ବଜାର'],
+            ['equipment-rental','Equipment Rental','କୃଷି ଯନ୍ତ୍ର ଭଡ଼ା'],
+            ['tools','Service Availability','ସେବା ଉପଲବ୍ଧତା']]],
+        contact:['📞 Contact & Support','📞 ଯୋଗାଯୋଗ ଓ ସହାୟତା',[
+            ['contact-team','Contact Mo Krushi','ମୋ କୃଷି ସହ ଯୋଗାଯୋଗ'],
+            ['whatsapp-support','WhatsApp Support','ହ୍ୱାଟ୍ସଆପ୍ ସହାୟତା'],
+            ['office-address','Office Location','କାର୍ଯ୍ୟାଳୟ ଠିକଣା'],
+            ['company-swiftrise','About Our Company','ଆମ କମ୍ପାନୀ ବିଷୟରେ'],
+            ['lab','Visit Our Farming Lab','ଆମର କୃଷି ଲ୍ୟାବ୍ ଦେଖନ୍ତୁ']]]
+    };
+    const cropChoices = [
+        ['growing','Suitable Growing Season','ଉପଯୁକ୍ତ ଚାଷ ଋତୁ'],
+        ['soil-range','Soil Requirements','ମାଟି ଆବଶ୍ୟକତା'],
+        ['estimate','Expected Yield','ଆନୁମାନିକ ଅମଳ'],
+        ['expense','Cultivation Cost','ଚାଷ ଖର୍ଚ୍ଚ'],
+        ['profit','Estimated Profit','ଆନୁମାନିକ ଲାଭ']
+    ];
+    function menu(id,lang) {
+        const or = lang==='or';
+        if (id==='main') return {
+            text:or?'ନିଶ୍ଚୟ! ତଳୁ ଏକ ବିଷୟ ବାଛନ୍ତୁ କିମ୍ବା ନିଜ ପ୍ରଶ୍ନ ଲେଖନ୍ତୁ। ମୁଁ ଆପଣଙ୍କୁ ସାହାଯ୍ୟ କରିବାକୁ ଏଠାରେ ଅଛି।':
+                'Of Course! Please Select A Topic Below Or Type Your Own Question. I Am Here To Help You.',
+            choices:Object.entries(topics).map(([key,v])=>[key,v[or?1:0]])
+        };
+        if (!Object.hasOwn(topics,id)) return null;
+        return {text:topics[id][or?1:0],choices:topics[id][2].map(([key,en,od])=>[key,or?od:en])};
+    }
+    function finishChat(history,lang,text) {
+        if (history.at(-1)?.ended) return;
+        history.push({role:'bot',lang,text,ended:true});
+    }
+
     function createEngine(data) {
         const knowledge = data?.knowledge || { records: [] };
         const records = Array.isArray(knowledge.records) ? knowledge.records.filter(r => r?.id && r.answerEn && r.answerOr) : [];
@@ -196,6 +271,7 @@
         };
 
         function resetContext() {
+            desk = {};
             chosen = null;
             state.crop = state.season = state.intent = state.year = null;
             state.month = -1;
@@ -264,8 +340,8 @@
             const benefits = lang === 'or' ? scheme.benefitsOr : scheme.benefitsEn;
             if (!name || !desc || !Array.isArray(benefits)) return null;
             const note = lang === 'or'
-                ? 'ସୂଚନା: ଆମ କୃଷି କେବଳ ସୂଚନା ଓ ଅଫିସିଆଲ୍ ୱେବସାଇଟ୍ ଲିଙ୍କ୍ ପ୍ରଦାନ କରେ।'
-                : 'Note: Ama Krushi provides scheme details and official portal links for information only.';
+                ? 'ସୂଚନା: ମୋ କୃଷି କେବଳ ସୂଚନା ଓ ଅଫିସିଆଲ୍ ୱେବସାଇଟ୍ ଲିଙ୍କ୍ ପ୍ରଦାନ କରେ।'
+                : 'Note: Mo Krushi provides scheme details and official portal links for information only.';
             return {
                 type: 'answer',
                 matchedId: 'dataset-scheme-' + scheme.id,
@@ -448,11 +524,12 @@
                     .map(r=>({kharif:t('Kharif','ଖରିଫ'),rabi:t('Rabi','ରବି'),summer:t('Summer','ଗ୍ରୀଷ୍ମ')}[r[1]]||r[1])+' '+r[3]+' kg/ha'+
                         (hasArea ? ' · '+t('Estimated Yield','ଆନୁମାନିକ ଅମଳ')+' '+number(r[3]*acres*0.40468564224)+' kg' : ''));
                 const extra = data?.advisory;
+                const harvest = rate => rate+' kg/ha'+(hasArea ? ' · '+t('Estimated Yield','ଆନୁମାନିକ ଅମଳ')+' '+number(rate*acres*0.40468564224)+' kg' : '');
                 if (extra && extra.year===districtStats?.year) {
                     const cotton = extra.cottonKharifKgHa?.[id];
                     const cane = extra.sugarcaneKgHa?.[id];
-                    if (key==='cotton' && (!period || period==='kharif') && Number.isFinite(cotton)) rates.push(t('Kharif Lint','ଖରିଫ ତନ୍ତୁ')+' '+cotton+' kg/ha');
-                    if (key==='sugarcane' && !period && Number.isFinite(cane)) rates.push(t('Annual','ବାର୍ଷିକ')+' '+cane+' kg/ha');
+                    if (key==='cotton' && (!period || period==='kharif') && Number.isFinite(cotton)) rates.push(t('Kharif Lint','ଖରିଫ ତନ୍ତୁ')+' '+harvest(cotton));
+                    if (key==='sugarcane' && !period && Number.isFinite(cane)) rates.push(t('Annual','ବାର୍ଷିକ')+' '+harvest(cane));
                 }
                 return reply('dataset-yield',describe(label(key)+' · '+(rates.length && districtStats?.year && (!year||districtStats.year.startsWith(year)) ?
                     districtStats.year+' · '+rates.join(', ') : unavailable)));
@@ -552,8 +629,8 @@
                     type: 'prompt',
                     confidence: 0,
                     text: lang === 'or'
-                        ? 'ଦୟାକରି ଆପଣଙ୍କ ପ୍ରଶ୍ନ ଲେଖନ୍ତୁ। ମୁଁ ଆମ କୃଷିର ସେବା, ଫସଲ ପରାମର୍ଶ, ମାଟି ପରୀକ୍ଷା, ପାଣିପାଗ କିମ୍ବା ସରକାରୀ ଯୋଜନା ବିଷୟରେ ସାହାଯ୍ୟ କରିପାରିବି।'
-                        : 'Please type a question. I can help you with Ama Krushi features, Crop Advisory, Soil Health Tips, Weather Updates, Government Schemes, and contact details.'
+                        ? 'ଦୟାକରି ଆପଣଙ୍କ ପ୍ରଶ୍ନ ଲେଖନ୍ତୁ। ମୁଁ ମୋ କୃଷିର ସେବା, ଫସଲ ପରାମର୍ଶ, ମାଟି ପରୀକ୍ଷା, ପାଣିପାଗ କିମ୍ବା ସରକାରୀ ଯୋଜନା ବିଷୟରେ ସାହାଯ୍ୟ କରିପାରିବି।'
+                        : 'Please type a question. I can help you with Mo Krushi features, Crop Advisory, Soil Health Tips, Weather Updates, Government Schemes, and contact details.'
                 };
             }
 
@@ -562,11 +639,11 @@
                     type: 'greeting',
                     confidence: 1,
                     text: lang === 'or'
-                        ? 'ନମସ୍କାର! ମୁଁ କୃଷି ସାଥୀ, ଆମ କୃଷିର ଡିଜିଟାଲ୍ ସହାୟକ। ଆଜି ଆପଣଙ୍କୁ କେଉଁ ବିଷୟରେ ସାହାଯ୍ୟ କରିପାରିବି?'
-                        : 'Hello! I am Krushi-Shati, the Ama Krushi digital assistant. How can I help you today?',
+                        ? 'ନମସ୍କାର! ମୁଁ କୃଷି ସାଥୀ, ମୋ କୃଷିର ଡିଜିଟାଲ୍ ସହାୟକ। ଆଜି ଆପଣଙ୍କୁ କେଉଁ ବିଷୟରେ ସାହାଯ୍ୟ କରିପାରିବି?'
+                        : 'Hello! I am Krushi-Shati, the Mo Krushi digital assistant. How can I help you today?',
                     quickReplies: lang === 'or'
-                        ? ['ଆମ କୃଷି କଣ?', 'ଫସଲ ପରାମର୍ଶ', 'ମାଟି ପରୀକ୍ଷା', 'ସରକାରୀ ଯୋଜନା']
-                        : ['What Is Ama Krushi?', 'How Do I Use Smart Picks?', 'How Do I Test My Soil?', 'Where Is Your Office?']
+                        ? ['ମୋ କୃଷି କଣ?', 'ଫସଲ ପରାମର୍ଶ', 'ମାଟି ପରୀକ୍ଷା', 'ସରକାରୀ ଯୋଜନା']
+                        : ['What Is Mo Krushi?', 'How Do I Use Smart Picks?', 'How Do I Test My Soil?', 'Where Is Your Office?']
                 };
             }
 
@@ -646,17 +723,215 @@
                 confidence: 0.1,
                 text: lang === 'or'
                     ? 'ମୁଁ ଏହାର ସଠିକ୍ ଉତ୍ତର ମୋର ଜ୍ଞାନ ଭଣ୍ଡାରରେ ପାଇଲି ନାହିଁ। ଦୟାକରି ଆମର ସମସ୍ତ ସୁବିଧା ପୃଷ୍ଠା ଦେଖନ୍ତୁ କିମ୍ବା ସହାୟତା ପାଇଁ +91 9438754108 ରେ ଯୋଗାଯୋଗ କରନ୍ତୁ।'
-                    : 'I could not find verified information for that question in Ama Krushi’s knowledge base. Please explore our Features page or contact our support team at +91 9438754108.',
+                    : 'I could not find verified information for that question in Mo Krushi’s knowledge base. Please explore our Features page or contact our support team at +91 9438754108.',
                 link: 'contact.html',
                 linkLabel: lang === 'or' ? 'ଯୋଗାଯୋଗ ପୃଷ୍ଠା ଦେଖନ୍ତୁ' : 'Contact Our Team',
                 quickReplies: lang === 'or'
-                    ? ['ଆମ କୃଷି କଣ?', 'ଫସଲ ପରାମର୍ଶ', 'ମାଟି ପରୀକ୍ଷା', 'ଯୋଗାଯୋଗ']
-                    : ['What Is Ama Krushi?', 'Which Crops Are Supported?', 'How Do I Test My Soil?', 'How Do I Contact Your Team?']
+                    ? ['ମୋ କୃଷି କଣ?', 'ଫସଲ ପରାମର୍ଶ', 'ମାଟି ପରୀକ୍ଷା', 'ଯୋଗାଯୋଗ']
+                    : ['What Is Mo Krushi?', 'Which Crops Are Supported?', 'How Do I Test My Soil?', 'How Do I Contact Your Team?']
             };
         }
 
+        // Guided questions use the same knowledge, district lookup and units as typed answers.
+        let desk = {};
+        function restoreDesk(saved) {
+            desk = saved && typeof saved==='object' ? {...saved} : {};
+            if (!Object.hasOwn(cropAliases,desk.crop)) delete desk.crop;
+            if (!Object.hasOwn(DISTRICT_ALIASES,desk.district)) delete desk.district;
+            if (!Object.hasOwn(seasonAliases,desk.season)) delete desk.season;
+            if (!Object.hasOwn(topics,desk.topic)) delete desk.topic;
+            if (!Number.isFinite(desk.acres) || desk.acres<=0) delete desk.acres;
+        }
+        function help(query,choice) {
+            const lang = chosen || 'en';
+            const or = lang==='or';
+            const t = (a,b)=>or?b:a;
+            const norm = normalizeText(query);
+            const direct = Object.entries(topics).find(([id])=>menu(id,lang).choices.some(([key])=>key===choice));
+            if (direct) desk.topic=direct[0];
+            if (choice==='profit') desk.topic='crop';
+            if (choice?.startsWith('crop:')) {
+                desk.crop=choice.slice(5);
+                choice=desk.waiting;
+            }
+            if (choice?.startsWith('season:')) {
+                desk.season=choice.slice(7);
+                choice=desk.waiting;
+            }
+            if (choice?.startsWith('soil:')) {
+                desk.soil=choice.slice(5);
+                choice='soil-fit';
+            }
+            const crop = entity(norm,cropAliases);
+            const season = entity(norm,seasonAliases);
+            const district = detectDistrict(norm);
+            const area = query.replace(/[୦-୯]/g,c=>String(c.charCodeAt(0)-0xB66))
+                .match(/^(?:\s*)(\d+(?:\.\d+)?)(?:\s*(?:acres?|ଏକର))?\s*$/i) ||
+                query.match(/(?:^|\s)(\d+(?:\.\d+)?)\s*acres?\b/i);
+            if (crop) desk.crop=crop;
+            if (season) desk.season=season;
+            if (district) desk.district=district;
+            if (area && !/^20\d\d$/.test(query.trim())) desk.acres=Number.isFinite(+area[1]) && +area[1]>0 ? +area[1] : null;
+            const soilTypes = Object.entries(data?.soil?.soilTypes||{}).filter(([id])=>id!=='not_sure');
+            const soil = soilTypes.find(([id,s])=>norm===id || norm.includes(normalizeText(s.nameEn)) || norm.includes(normalizeText(s.nameOr)));
+            if (soil) desk.soil=soil[0];
+            const explicitYear = norm.match(/\b20\d\d\b/)?.[0];
+            const year = explicitYear || (desk.waiting ? desk.requestYear : null);
+            if (!choice) {
+                const typed = desk.topic && topics[desk.topic][2].find(([,en,od])=>
+                    normalizeText(en)===norm || normalizeText(od)===norm);
+                if (typed) choice=typed[0];
+                else if (/^(expected (crop )?yield|yield|ଅମଳ|ଆନୁମାନିକ ଅମଳ|amala|amala kete|how much will i harvest)$/.test(norm)) choice='estimate';
+                else if (/^(cultivation cost|cost|kharcha|ଚାଷ ଖର୍ଚ୍ଚ)$/.test(norm)) choice='expense';
+                else if (/^(soil requirements|ମାଟି ଆବଶ୍ୟକତା)$/.test(norm)) choice='soil-range';
+                else if (/^(estimated profit|profit|labha|ଲାଭ)$/.test(norm)) choice='profit';
+                else if (/^(suitable growing season|growing season|keun rutu|ଉପଯୁକ୍ତ ଚାଷ ଋତୁ)$/.test(norm)) choice='growing';
+                else if (/^(?:how much |what is |what is the )?(?:expected )?(?:paddy |maize |cotton |groundnut |green gram |tomato |sugarcane )?yield(?: for .+)?$/.test(norm) && !year) choice='estimate';
+                else if (desk.waiting==='estimate' && /^[-+]?\d+(?:\.\d+)?(?:\s*(?:acres?|ଏକର))?$/i.test(query.trim())) choice='estimate';
+                else if (desk.waiting && (district || crop || season || area || soil || explicitYear) &&
+                    !/weather|contact|office|scheme|advisory|news|forecast|test|ପାଣିପାଗ|ଯୋଜନା|ଠିକଣା|ପରୀକ୍ଷା|yield|cost|rainfall|profit|varieties|productivity/.test(norm)) choice=desk.waiting;
+                else if (crop && !questions.has(norm) && /^(?:i want to know about |tell me about |about |mu )?(?:paddy|rice|dhana|dhan|ଧାନ|green gram|moong|groundnut|sugarcane|tomato|cotton|maize|ragi|ମୁଗ|ଚିନାବାଦାମ|ଆଖୁ|କପା|ମକା|ମାଣ୍ଡିଆ)(?: bisayare| bisayare janibaku chahen| ବିଷୟରେ.*)?$/.test(norm)) choice='crop-info';
+            }
+            desk.previousQuestion=query;
+            desk.waiting=null;
+            const name = data?.calendar?.crops?.[desk.crop]?.[or?1:0] || CROP_LABELS[desk.crop]?.[lang];
+            const askFor = (text,choices=[])=>{
+                desk.waiting=choice;
+                desk.requestYear=year;
+                return {type:'clarify',text,choices,context:{...desk}};
+            };
+            const byId = id=>records.find(r=>r.id==='ks-'+id);
+            const known = id=> {
+                const r=byId(id);
+                return r && formatRecordResponse(r,lang,1);
+            };
+            let res;
+            if (choice==='estimate' && desk.crop && desk.district && (desk.season || desk.crop==='sugarcane') &&
+                /^[-+]?\d/.test(norm) && !explicitYear && !desk.acres) {
+                return askFor(t('Please Enter A Positive Area In Acres.','ଦୟାକରି ଶୂନରୁ ଅଧିକ ଏକର ଲେଖନ୍ତୁ।'));
+            }
+            if (choice==='crop-info') {
+                desk.topic='crop';
+                choice=null;
+                return askFor(t('Certainly! What Would You Like To Know About '+name+'?', 'ନିଶ୍ଚୟ! '+name+' ବିଷୟରେ କଣ ଜାଣିବାକୁ ଚାହାନ୍ତି?'),
+                    cropChoices.map(([id,en,od])=>[id,t(en,od)]));
+            }
+            if (['estimate','expense','growing','soil-range'].includes(choice)) {
+                desk.topic='crop';
+                if (!name) return askFor(t('Which Crop?','କେଉଁ ଫସଲ?'),Object.entries(CROP_LABELS).map(([id,v])=>['crop:'+id,v[lang]]));
+                if (choice==='soil-range') {
+                    res=lookup(cropAliases[desk.crop].split('|')[0]+' soil ph',lang,query);
+                } else {
+                    if (!desk.district) return askFor(t('Which Odisha District For ','କେଉଁ ଜିଲ୍ଲାରେ ଚାଷ କରିବେ — ')+name+'?');
+                    const annual=desk.crop==='sugarcane';
+                    if (choice==='estimate' && !annual && !desk.season) return askFor(t('Which Growing Season?','କେଉଁ ଚାଷ ଋତୁ?'),
+                        [['season:kharif',t('Kharif','ଖରିଫ')],['season:rabi',t('Rabi','ରବି')],['season:zaid',t('Zaid','ଗ୍ରୀଷ୍ମ')]]);
+                    state.crop=desk.crop;
+                    state.season=choice==='estimate' && !annual ? desk.season : null;
+                    state.lastDistrict=desk.district;
+                    state.intent=null;
+                    const intent={estimate:'yield',expense:'cost',growing:'calendar'}[choice];
+                    const raw=desk.acres ? desk.acres+' acres' : '';
+                    res=lookup(intent+(year?' '+year:''),lang,raw);
+                    if (choice==='estimate' && !desk.acres && res?.text.includes('kg/ha')) {
+                        return askFor(res.text+'\n'+t('How Many Acres Are You Planting?','କେତେ ଏକରରେ ଚାଷ କରିବେ?'));
+                    }
+                }
+            } else if (choice==='soil-fit') {
+                const current=soilTypes.find(([key])=>key===desk.soil);
+                if (!current) return askFor(t('Which Soil Type Do You Have?','ଆପଣଙ୍କ ମାଟିର ପ୍ରକାର କଣ?'),
+                    soilTypes.map(([id,v])=>['soil:'+id,t(v.nameEn,v.nameOr)]));
+                res=lookup(normalizeText(current[1].nameEn),lang,query);
+            } else if (['rain','history','area','district','irrigation'].includes(choice)) {
+                if (!desk.district) return askFor(t('Which Odisha District?','ଓଡ଼ିଶାର କେଉଁ ଜିଲ୍ଲା?'));
+                state.lastDistrict=desk.district;
+                state.intent=null;
+                const metric = choice==='district' ? 'crop calendar' : ['rain','history'].includes(choice)?'rainfall':'statistics';
+                res=lookup(metric+(year?' '+year:''),lang,query);
+            } else if (choice==='budget') {
+                res=known('expenses');
+                if (res) res.text+='\n'+t('Profit Is Estimated Revenue Minus Costs. Returns Are Not Guaranteed.','ଆୟରୁ ଖର୍ଚ୍ଚ କାଟିଲେ ଲାଭ ମିଳେ। ଲାଭ ନିଶ୍ଚିତ ନୁହେଁ।');
+            } else if (choice==='finance') {
+                res=known('government-schemes');
+                if (res) res.text=t('Explore PM-KISAN Or CM-KISAN For Financial Support. Check Eligibility Before Applying.','ଆର୍ଥିକ ସହାୟତା ପାଇଁ PM-KISAN ବା CM-KISAN ଦେଖନ୍ତୁ। ଆବେଦନ ପୂର୍ବରୁ ଯୋଗ୍ୟତା ଯାଞ୍ଚ କରନ୍ତୁ।');
+            } else if (choice==='lab') {
+                res=known('office-address');
+                if (res) res.text=t('Agri-Tech & Digital Farming Lab','କୃଷି ପ୍ରଯୁକ୍ତି ଓ ଡିଜିଟାଲ୍ ଚାଷ ପ୍ରୟୋଗଶାଳା')+' · '+res.text;
+            } else if (choice) {
+                const id=({forecast:'weather-updates',article:'agrotoday-news',read:'agrotoday-news'})[choice] || choice;
+                res=known(id) || handleSchemeDetail(id,lang);
+                if (res && choice==='article') res.text=t('The Featured Kharif Checklist Covers Field Preparation, Moisture And Nutrient Care For Paddy And Mandia.','ଧାନ ଓ ମାଣ୍ଡିଆ ପାଇଁ ଖରିଫ ତାଲିକାରେ ଜମି ପ୍ରସ୍ତୁତି, ଆର୍ଦ୍ରତା ଓ ପୋଷଣ ବିଷୟରେ ପଢ଼ନ୍ତୁ।');
+                if (res && choice==='read') res.text=t('Choose News In The Navigation Bar To Browse AgroToday Articles On Crops, Soil And Weather.','ଫସଲ, ମାଟି ଓ ପାଣିପାଗ ସମ୍ପର୍କିତ AgroToday ଲେଖା ପଢ଼ିବାକୁ ସମ୍ବାଦ ବାଛନ୍ତୁ।');
+                if (res && choice==='forecast') res.text=t('Select Your District To View The Five-Day Forecast For Its Headquarters When Weather Data Is Available.','ତଥ୍ୟ ଉପଲବ୍ଧ ଥିଲେ ଜିଲ୍ଲା ମୁଖ୍ୟାଳୟର ପାଞ୍ଚ ଦିନର ପୂର୍ବାନୁମାନ ଦେଖିବାକୁ ଜିଲ୍ଲା ବାଛନ୍ତୁ।');
+            }
+            if (!res) {
+                res=this.ask(query,{lang});
+                const answer=res.replies?.at(-1)||res;
+                const category=records.find(r=>r.id===answer.matchedId)?.category;
+                const page=answer.link?.split('.')[0];
+                desk.topic=({'crop-advisory':'crop','soil-health-tips':'soil','weather-updates':'weather',
+                    'government-schemes':'schemes','farming-data':'data',news:'news',contact:'contact',
+                    'pesticide-marketplace':'upcoming','equipment-rental':'upcoming',about:'contact'})[page] || null;
+                if (category==='upcoming-services') desk.topic='upcoming';
+                if (answer.type==='clarify' && state.intent==='yield') {
+                    desk.waiting='estimate';
+                    desk.requestYear=explicitYear;
+                }
+            } else {
+                res.actions=actionsFor(res,lang);
+            }
+            const last=res.replies?.at(-1)||res;
+            if (!['clarify','prompt'].includes(last.type)) {
+                const group=desk.topic;
+                const options=group ? menu(group,lang).choices : [
+                    ['tools',t('Which Services Are Available?','କେଉଁ ସେବା ଅଛି?')],
+                    ['contact-team',t('How Can I Contact You?','କିପରି ଯୋଗାଯୋଗ କରିବି?')]
+                ];
+                if (group==='soil') options.splice(0,options.length,
+                    ['soil-fit',t('Which Crops Are Suitable For My Soil?','ମୋ ମାଟି ପାଇଁ କେଉଁ ଫସଲ ଉପଯୁକ୍ତ?')],
+                    ['soil-improve',t('How Do I Improve My Soil?','ମାଟିର ଗୁଣ କିପରି ସୁଧାରିବି?')],
+                    ['soil-testing',t('How Do I Book A Soil Test?','ମାଟି ପରୀକ୍ଷା କିପରି ବୁକ୍ କରିବି?')]);
+                if (group==='crop' && name) options.unshift(...cropChoices.map(([id,en,od])=>[id,t(en,od)]));
+
+                if (choice==='finance') options.unshift(['pm-kisan','PM-KISAN'],['cm-kisan-odisha','CM-KISAN']);
+                const prompts = {
+                    growing:['When Can I Grow This Crop?','ଏହି ଫସଲ କେବେ ଚାଷ କରିବି?'],
+                    'soil-range':['Which Soil pH Suits This Crop?','ଏହି ଫସଲ ପାଇଁ କେଉଁ pH ଉପଯୁକ୍ତ?'],
+                    estimate:['What Yield Can I Expect?','କେତେ ଅମଳ ହୋଇପାରେ?'],
+                    expense:['What Is The Cost Reference?','ଖର୍ଚ୍ଚର ଆଧାର କଣ?'],
+                    'smart-picks':['How Do I Choose A Crop?','ଫସଲ କିପରି ବାଛିବି?'],
+                    'crop-analysis':['How Can I Analyze One Crop?','ଗୋଟିଏ ଫସଲର ବିଶ୍ଳେଷଣ କିପରି କରିବି?'],
+                    rain:['How Much Rain Fell?','କେତେ ବର୍ଷା ହୋଇଥିଲା?'],
+                    forecast:['Where Is The Forecast?','ପୂର୍ବାନୁମାନ କେଉଁଠି ଅଛି?'],
+                    alerts:['Are Farming Alerts Official?','ଚାଷ ସତର୍କତା ସରକାରୀ କି?'],
+                    'weather-updates':['How Do I Check Local Weather?','ସ୍ଥାନୀୟ ପାଣିପାଗ କିପରି ଦେଖିବି?'],
+                    finance:['Which Schemes Offer Financial Help?','କେଉଁ ଯୋଜନାରେ ଆର୍ଥିକ ସହାୟତା ମିଳେ?'],
+                    pmfby:['How Does Crop Insurance Work?','ଫସଲ ବୀମା କିପରି କାମ କରେ?'],
+                    'odisha-farm-mechanization':['Is Equipment Support Available?','ଯନ୍ତ୍ରପାତି ସହାୟତା ଅଛି କି?'],
+                    district:['What Does My District Grow?','ମୋ ଜିଲ୍ଲାରେ କଣ ଚାଷ ହୁଏ?'],
+                    history:['What Was The Annual Rainfall?','ବାର୍ଷିକ ବର୍ଷା କେତେ ଥିଲା?'],
+                    irrigation:['How Much Land Is Irrigated?','କେତେ ଜମି ଜଳସେଚିତ?'],
+                    'agrotoday-news':['What Is AgroToday?','AgroToday କଣ?'],
+                    article:['What Can I Read About Crops?','ଫସଲ ବିଷୟରେ କଣ ପଢ଼ିବି?'],
+                    read:['Where Can I Read The News?','ସମ୍ବାଦ କେଉଁଠି ପଢ଼ିବି?'],
+                    'pesticide-marketplace':['Can I Order Pesticides?','କୀଟନାଶକ କିଣିପାରିବି କି?'],
+                    'equipment-rental':['Can I Rent Equipment?','ଯନ୍ତ୍ର ଭଡ଼ାରେ ମିଳିବ କି?'],
+                    tools:['Which Services Are Available?','କେଉଁ ସେବା ଉପଲବ୍ଧ?'],
+                    'contact-team':['How Do I Contact Your Team?','କିପରି ଯୋଗାଯୋଗ କରିବି?'],
+                    'office-address':['Where Is Your Office?','କାର୍ଯ୍ୟାଳୟ କେଉଁଠି?'],
+                    'whatsapp-support':['Can I Use WhatsApp?','ହ୍ୱାଟ୍ସଆପ୍ ବ୍ୟବହାର କରିପାରିବି କି?']
+                };
+                res.choices=options.filter(([id])=>id!==choice && (choice || 'ks-'+id!==last.matchedId) &&
+                    'dataset-scheme-'+id!==last.matchedId).slice(0,3)
+                    .map(([id,label])=>[id,prompts[id]?t(...prompts[id]):label]);
+                res.quickReplies=null;
+            }
+            res.context={...desk};
+            return res;
+        }
+
         return {
-            selectLanguage,
+            help, restoreDesk, selectLanguage,
             getLanguage: () => chosen,
             ask(raw, options={}) {
                 const query = typeof raw==='string' ? raw.trim().slice(0,300) : '';
@@ -679,5 +954,5 @@
         };
     }
 
-    return { languagePrompt, safeRoute, createEngine, normalizeText, tokenize, levenshtein };
+    return { menu, currentBrand, finishChat, languagePrompt, safeRoute, createEngine, normalizeText, tokenize, levenshtein };
 });

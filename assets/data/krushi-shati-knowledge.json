@@ -21,19 +21,19 @@
     {
       "id": "ks-platform-overview",
       "category": "platform",
-      "questionEn": "What Is Ama Krushi?",
-      "answerEn": "Ama Krushi is a digital agriculture platform built for farmers across Odisha. It provides bilingual (Odia and English) access to Crop Advisory, Weather Updates, Soil Health Tips, Government Schemes information, Farming Data, and agricultural news.",
-      "questionOr": "ଆମ କୃଷି କଣ?",
-      "answerOr": "ଆମ କୃଷି ହେଉଛି ଓଡ଼ିଶାର ଚାଷୀମାନଙ୍କ ପାଇଁ ନିର୍ମିତ ଏକ ଡିଜିଟାଲ୍ କୃଷି ପ୍ଲାଟଫର୍ମ। ଏହା ଓଡ଼ିଆ ଏବଂ ଇଂରାଜୀ ଭାଷାରେ ଫସଲ ପରାମର୍ଶ, ପାଣିପାଗ ସୂଚନା, ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସ, ସରକାରୀ ଯୋଜନା, ଚାଷ ତଥ୍ୟ ଏବଂ କୃଷି ଖବର ପ୍ରଦାନ କରେ।",
+      "questionEn": "What Is Mo Krushi?",
+      "answerEn": "Mo Krushi is a digital agriculture platform built for farmers across Odisha. It provides bilingual (Odia and English) access to Crop Advisory, Weather Updates, Soil Health Tips, Government Schemes information, Farming Data, and agricultural news.",
+      "questionOr": "ମୋ କୃଷି କଣ?",
+      "answerOr": "ମୋ କୃଷି ହେଉଛି ଓଡ଼ିଶାର ଚାଷୀମାନଙ୍କ ପାଇଁ ନିର୍ମିତ ଏକ ଡିଜିଟାଲ୍ କୃଷି ପ୍ଲାଟଫର୍ମ। ଏହା ଓଡ଼ିଆ ଏବଂ ଇଂରାଜୀ ଭାଷାରେ ଫସଲ ପରାମର୍ଶ, ପାଣିପାଗ ସୂଚନା, ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସ, ସରକାରୀ ଯୋଜନା, ଚାଷ ତଥ୍ୟ ଏବଂ କୃଷି ଖବର ପ୍ରଦାନ କରେ।",
       "variations": [
-        "What is Ama Krushi",
-        "Tell me about Ama Krushi",
-        "How does Ama Krushi help farmers",
-        "What services does Ama Krushi offer",
-        "Ama Krushi platform overview",
-        "ଆମ କୃଷି ବିଷୟରେ କୁହନ୍ତୁ",
-        "ଆମ କୃଷି କଣ କରେ",
-        "ଚାଷୀଙ୍କ ପାଇଁ ଆମ କୃଷିରେ କଣ ସୁବିଧା ଅଛି",
+        "What is Mo Krushi",
+        "Tell me about Mo Krushi",
+        "How does Mo Krushi help farmers",
+        "What services does Mo Krushi offer",
+        "Mo Krushi platform overview",
+        "ମୋ କୃଷି ବିଷୟରେ କୁହନ୍ତୁ",
+        "ମୋ କୃଷି କଣ କରେ",
+        "ଚାଷୀଙ୍କ ପାଇଁ ମୋ କୃଷିରେ କଣ ସୁବିଧା ଅଛି",
         "What Services Do You Provide?",
         "କି କି ସେବା ଅଛି?",
         "show me your services",
@@ -42,20 +42,20 @@
         "ଆପଣ କଣ ସେବା ଦିଅନ୍ତି"
       ],
       "romanOdia": [
-        "ama krushi kana",
-        "ama krushi bisayare kuhantu",
-        "chasi pain ama krushi kana kare",
-        "ama krushi re kana subidha achhi",
+        "Mo Krushi kana",
+        "Mo Krushi bisayare kuhantu",
+        "chasi pain Mo Krushi kana kare",
+        "Mo Krushi re kana subidha achhi",
         "tume kana seba dia"
       ],
       "keywords": [
-        "ama krushi",
+        "Mo Krushi",
         "platform",
         "odisha",
         "farmers",
         "digital agriculture",
         "overview",
-        "ଆମ କୃଷି",
+        "ମୋ କୃଷି",
         "ପ୍ଲାଟଫର୍ମ"
       ],
       "pageLink": "home.html",
@@ -68,22 +68,22 @@
     {
       "id": "ks-company-swiftrise",
       "category": "company",
-      "questionEn": "Who Operates Ama Krushi?",
-      "answerEn": "Ama Krushi is operated by Swiftrise Solution Pvt. Ltd., based at Software Technology Park of India (STPI), Jayapur, Koraput, Odisha, 764003, India.",
-      "questionOr": "ଆମ କୃଷି କିଏ ପରିଚାଳନା କରେ?",
-      "answerOr": "ଆମ କୃଷି ପ୍ଲାଟଫର୍ମକୁ Swiftrise Solution Pvt. Ltd. ପରିଚାଳନା କରେ, ଯାହାର କାର୍ଯ୍ୟାଳୟ STPI, ଜୟପୁର, କୋରାପୁଟ, ଓଡ଼ିଶା (୭୬୪୦୦୩) ରେ ଅବସ୍ଥିତ।",
+      "questionEn": "Who Operates Mo Krushi?",
+      "answerEn": "Mo Krushi is operated by Swiftrise Solution Pvt. Ltd., based at Software Technology Park of India (STPI), Jayapur, Koraput, Odisha, 764003, India.",
+      "questionOr": "ମୋ କୃଷି କିଏ ପରିଚାଳନା କରେ?",
+      "answerOr": "ମୋ କୃଷି ପ୍ଲାଟଫର୍ମକୁ Swiftrise Solution Pvt. Ltd. ପରିଚାଳନା କରେ, ଯାହାର କାର୍ଯ୍ୟାଳୟ STPI, ଜୟପୁର, କୋରାପୁଟ, ଓଡ଼ିଶା (୭୬୪୦୦୩) ରେ ଅବସ୍ଥିତ।",
       "variations": [
-        "Who operates Ama Krushi",
-        "Who built Ama Krushi",
-        "Who owns Ama Krushi",
+        "Who operates Mo Krushi",
+        "Who built Mo Krushi",
+        "Who owns Mo Krushi",
         "Tell me about Swiftrise Solution Pvt Ltd",
-        "Which company runs Ama Krushi",
-        "ଆମ କୃଷିର କମ୍ପାନୀ କିଏ",
-        "ଆମ କୃଷି କିଏ ତିଆରି କରିଛି"
+        "Which company runs Mo Krushi",
+        "ମୋ କୃଷିର କମ୍ପାନୀ କିଏ",
+        "ମୋ କୃଷି କିଏ ତିଆରି କରିଛି"
       ],
       "romanOdia": [
-        "ama krushi kie chalauchhi",
-        "ama krushi ra company kie",
+        "Mo Krushi kie chalauchhi",
+        "Mo Krushi ra company kie",
         "swiftrise solution bisayare kuhantu"
       ],
       "keywords": [
@@ -106,20 +106,20 @@
     {
       "id": "ks-mission-vision",
       "category": "company",
-      "questionEn": "What Is Ama Krushi's Mission And Vision?",
+      "questionEn": "What Is Mo Krushi's Mission And Vision?",
       "answerEn": "Our mission is to bring reliable, timely, and easy-to-understand agricultural knowledge to every farmer in Odisha so they can make informed decisions, improve crop productivity, and increase family income.",
-      "questionOr": "ଆମ କୃଷିର ଲକ୍ଷ୍ୟ ଏବଂ ଦୃଷ୍ଟିଭଙ୍ଗୀ କଣ?",
+      "questionOr": "ମୋ କୃଷିର ଲକ୍ଷ୍ୟ ଏବଂ ଦୃଷ୍ଟିଭଙ୍ଗୀ କଣ?",
       "answerOr": "ଆମର ଲକ୍ଷ୍ୟ ହେଉଛି ପ୍ରତ୍ୟେକ ଓଡ଼ିଆ ଚାଷୀଙ୍କ ପାଖରେ ବିଶ୍ୱସ୍ତ, ସମୟୋପଯୋଗୀ ଓ ସହଜରେ ବୁଝାଯାଉଥିବା କୃଷି ସୂଚନା ପହଞ୍ଚାଇବା — ଯାହାଫଳରେ ସେମାନେ ସଚେତନ ନିଷ୍ପତ୍ତି ନେଇ ଫସଲ ଉତ୍ପାଦନ ଏବଂ ପରିବାରର ଆୟ ବଢ଼ାଇପାରିବେ।",
       "variations": [
-        "What is Ama Krushi mission",
-        "Why was Ama Krushi created",
-        "Goal of Ama Krushi",
-        "ଆମ କୃଷିର ଲକ୍ଷ୍ୟ କଣ",
-        "ଆମ କୃଷିର ଉଦ୍ଦେଶ୍ୟ କଣ"
+        "What is Mo Krushi mission",
+        "Why was Mo Krushi created",
+        "Goal of Mo Krushi",
+        "ମୋ କୃଷିର ଲକ୍ଷ୍ୟ କଣ",
+        "ମୋ କୃଷିର ଉଦ୍ଦେଶ୍ୟ କଣ"
       ],
       "romanOdia": [
-        "ama krushi ra lakshya kana",
-        "ama krushi kana pain tiari hoichhi",
+        "Mo Krushi ra lakshya kana",
+        "Mo Krushi kana pain tiari hoichhi",
         "uddeshya kana"
       ],
       "keywords": [
@@ -296,9 +296,9 @@
       "id": "ks-seasons",
       "category": "farming-data",
       "questionEn": "Which Agricultural Seasons Are Covered?",
-      "answerEn": "Ama Krushi covers Odisha's three main agricultural seasons: Kharif (monsoon), Rabi (winter), and Zaid / Summer (ଗ୍ରୀଷ୍ମ).",
+      "answerEn": "Mo Krushi covers Odisha's three main agricultural seasons: Kharif (monsoon), Rabi (winter), and Zaid / Summer (ଗ୍ରୀଷ୍ମ).",
       "questionOr": "କେଉଁ କେଉଁ ଚାଷ ଋତୁ ଏଥିରେ ଅନ୍ତର୍ଭୁକ୍ତ?",
-      "answerOr": "ଆମ କୃଷିରେ ଓଡ଼ିଶାର ତିନୋଟି ମୁଖ୍ୟ ଚାଷ ଋତୁ ଅନ୍ତର୍ଭୁକ୍ତ: ଖରିଫ (ବର୍ଷା), ରବି (ଶୀତ) ଏବଂ ଗ୍ରୀଷ୍ମ / ଜାୟଦ।",
+      "answerOr": "ମୋ କୃଷିରେ ଓଡ଼ିଶାର ତିନୋଟି ମୁଖ୍ୟ ଚାଷ ଋତୁ ଅନ୍ତର୍ଭୁକ୍ତ: ଖରିଫ (ବର୍ଷା), ରବି (ଶୀତ) ଏବଂ ଗ୍ରୀଷ୍ମ / ଜାୟଦ।",
       "variations": [
         "What farming seasons are supported",
         "Agricultural seasons in Odisha",
@@ -338,7 +338,7 @@
       "answerOr": "ପାଣିପାଗ ପୃଷ୍ଠାରେ ଜିଲ୍ଲା ବାଛନ୍ତୁ। ତଥ୍ୟ ମିଳିଲେ ଜିଲ୍ଲା ମୁଖ୍ୟାଳୟର ପାଣିପାଗ ଓ ପାଞ୍ଚ ଦିନର ପୂର୍ବାନୁମାନ ଦେଖିବେ। ଚାଟ୍‌ରେ ସଦ୍ୟ ତଥ୍ୟ ନାହିଁ।",
       "variations": [
         "How do I check weather updates",
-        "Does Ama Krushi have live weather",
+        "Does Mo Krushi have live weather",
         "What is today's weather",
         "Odisha rainfall data",
         "ପାଣିପାଗ କିପରି ଦେଖିବି",
@@ -492,10 +492,10 @@
     {
       "id": "ks-government-schemes",
       "category": "schemes",
-      "questionEn": "Which Government Schemes Are Listed On Ama Krushi?",
-      "answerEn": "The Government Schemes directory lists 5 verified farmer schemes across Financial Support, Crop Insurance, Farm Equipment, and Women SHGs: PM-KISAN, CM-KISAN Yojana (formerly KALIA), Pradhan Mantri Fasal Bima Yojana (PMFBY), Odisha Farm Mechanization Subsidy Scheme (FM-DBT), and Mission Shakti. Note: Ama Krushi provides scheme details and official portal links for information only—it does not process applications.",
-      "questionOr": "ଆମ କୃଷିରେ କେଉଁ କେଉଁ ସରକାରୀ ଯୋଜନା ବିଷୟରେ ସୂଚନା ଅଛି?",
-      "answerOr": "ସରକାରୀ ଯୋଜନା ପୃଷ୍ଠାରେ ୫ଟି ପ୍ରମୁଖ ଯୋଜନାର ସୂଚନା ରହିଛି: ପିଏମ୍-କିଷାନ (PM-KISAN), ସିଏମ୍-କିଷାନ ଯୋଜନା (ପୂର୍ବରୁ କାଳିଆ), ପ୍ରଧାନମନ୍ତ୍ରୀ ଫସଲ ବୀମା ଯୋଜନା (PMFBY), ଓଡ଼ିଶା କୃଷି ଯାନ୍ତ୍ରିକୀକରଣ ସବସିଡି ଯୋଜନା (FM-DBT) ଏବଂ ମିଶନ ଶକ୍ତି। ସୂଚନା: ଆମ କୃଷି କେବଳ ଯୋଜନା ବିବରଣୀ ଓ ଅଫିସିଆଲ୍ ୱେବସାଇଟ୍ ଲିଙ୍କ୍ ଦିଏ, ଆବେଦନ ଗ୍ରହଣ କରେ ନାହିଁ।",
+      "questionEn": "Which Government Schemes Are Listed On Mo Krushi?",
+      "answerEn": "The Government Schemes directory lists 5 verified farmer schemes across Financial Support, Crop Insurance, Farm Equipment, and Women SHGs: PM-KISAN, CM-KISAN Yojana (formerly KALIA), Pradhan Mantri Fasal Bima Yojana (PMFBY), Odisha Farm Mechanization Subsidy Scheme (FM-DBT), and Mission Shakti. Note: Mo Krushi provides scheme details and official portal links for information only—it does not process applications.",
+      "questionOr": "ମୋ କୃଷିରେ କେଉଁ କେଉଁ ସରକାରୀ ଯୋଜନା ବିଷୟରେ ସୂଚନା ଅଛି?",
+      "answerOr": "ସରକାରୀ ଯୋଜନା ପୃଷ୍ଠାରେ ୫ଟି ପ୍ରମୁଖ ଯୋଜନାର ସୂଚନା ରହିଛି: ପିଏମ୍-କିଷାନ (PM-KISAN), ସିଏମ୍-କିଷାନ ଯୋଜନା (ପୂର୍ବରୁ କାଳିଆ), ପ୍ରଧାନମନ୍ତ୍ରୀ ଫସଲ ବୀମା ଯୋଜନା (PMFBY), ଓଡ଼ିଶା କୃଷି ଯାନ୍ତ୍ରିକୀକରଣ ସବସିଡି ଯୋଜନା (FM-DBT) ଏବଂ ମିଶନ ଶକ୍ତି। ସୂଚନା: ମୋ କୃଷି କେବଳ ଯୋଜନା ବିବରଣୀ ଓ ଅଫିସିଆଲ୍ ୱେବସାଇଟ୍ ଲିଙ୍କ୍ ଦିଏ, ଆବେଦନ ଗ୍ରହଣ କରେ ନାହିଁ।",
       "variations": [
         "What government schemes are available",
         "Tell me about PM KISAN and CM KISAN",
@@ -571,10 +571,10 @@
     {
       "id": "ks-districts-odisha",
       "category": "farming-data",
-      "questionEn": "Does Ama Krushi Cover All 30 Districts Of Odisha?",
-      "answerEn": "Yes! Ama Krushi covers all 30 districts of Odisha: Angul, Balangir, Balasore, Bargarh, Bhadrak, Boudh, Cuttack, Deogarh, Dhenkanal, Gajapati, Ganjam, Jagatsinghpur, Jajpur, Jharsuguda, Kalahandi, Kandhamal, Kendrapara, Kendujhar (Keonjhar), Khordha, Koraput, Malkangiri, Mayurbhanj, Nabarangpur, Nayagarh, Nuapada, Puri, Rayagada, Sambalpur, Subarnapur, and Sundargarh.",
-      "questionOr": "ଆମ କୃଷିରେ ଓଡ଼ିଶାର ସମସ୍ତ ୩୦ଟି ଜିଲ୍ଲା ଅନ୍ତର୍ଭୁକ୍ତ କି?",
-      "answerOr": "ହଁ! ଆମ କୃଷିରେ ଓଡ଼ିଶାର ସମସ୍ତ ୩୦ଟି ଜିଲ୍ଲା (ଅନୁଗୁଳ, ବଲାଙ୍ଗୀର, ବାଲେଶ୍ୱର, ବରଗଡ଼, ଭଦ୍ରକ, ବୌଦ୍ଧ, କଟକ, ଦେବଗଡ଼, ଢେଙ୍କାନାଳ, ଗଜପତି, ଗଞ୍ଜାମ, ଜଗତସିଂହପୁର, ଯାଜପୁର, ଝାରସୁଗୁଡ଼ା, କଳାହାଣ୍ଡି, କନ୍ଧମାଳ, କେନ୍ଦ୍ରାପଡ଼ା, କେନ୍ଦୁଝର, ଖୋର୍ଦ୍ଧା, କୋରାପୁଟ, ମାଲକାନଗିରି, ମୟୂରଭଞ୍ଜ, ନବରଙ୍ଗପୁର, ନୟାଗଡ଼, ନୂଆପଡ଼ା, ପୁରୀ, ରାୟଗଡ଼ା, ସମ୍ବଲପୁର, ସୁବର୍ଣ୍ଣପୁର ଓ ସୁନ୍ଦରଗଡ଼) ଅନ୍ତର୍ଭୁକ୍ତ।",
+      "questionEn": "Does Mo Krushi Cover All 30 Districts Of Odisha?",
+      "answerEn": "Yes! Mo Krushi covers all 30 districts of Odisha: Angul, Balangir, Balasore, Bargarh, Bhadrak, Boudh, Cuttack, Deogarh, Dhenkanal, Gajapati, Ganjam, Jagatsinghpur, Jajpur, Jharsuguda, Kalahandi, Kandhamal, Kendrapara, Kendujhar (Keonjhar), Khordha, Koraput, Malkangiri, Mayurbhanj, Nabarangpur, Nayagarh, Nuapada, Puri, Rayagada, Sambalpur, Subarnapur, and Sundargarh.",
+      "questionOr": "ମୋ କୃଷିରେ ଓଡ଼ିଶାର ସମସ୍ତ ୩୦ଟି ଜିଲ୍ଲା ଅନ୍ତର୍ଭୁକ୍ତ କି?",
+      "answerOr": "ହଁ! ମୋ କୃଷିରେ ଓଡ଼ିଶାର ସମସ୍ତ ୩୦ଟି ଜିଲ୍ଲା (ଅନୁଗୁଳ, ବଲାଙ୍ଗୀର, ବାଲେଶ୍ୱର, ବରଗଡ଼, ଭଦ୍ରକ, ବୌଦ୍ଧ, କଟକ, ଦେବଗଡ଼, ଢେଙ୍କାନାଳ, ଗଜପତି, ଗଞ୍ଜାମ, ଜଗତସିଂହପୁର, ଯାଜପୁର, ଝାରସୁଗୁଡ଼ା, କଳାହାଣ୍ଡି, କନ୍ଧମାଳ, କେନ୍ଦ୍ରାପଡ଼ା, କେନ୍ଦୁଝର, ଖୋର୍ଦ୍ଧା, କୋରାପୁଟ, ମାଲକାନଗିରି, ମୟୂରଭଞ୍ଜ, ନବରଙ୍ଗପୁର, ନୟାଗଡ଼, ନୂଆପଡ଼ା, ପୁରୀ, ରାୟଗଡ଼ା, ସମ୍ବଲପୁର, ସୁବର୍ଣ୍ଣପୁର ଓ ସୁନ୍ଦରଗଡ଼) ଅନ୍ତର୍ଭୁକ୍ତ।",
       "variations": [
         "Which districts are supported",
         "Does it support all 30 districts of Odisha",
@@ -611,8 +611,8 @@
       "category": "news",
       "questionEn": "What Is AgroToday On The News Page?",
       "answerEn": "Open News For AgroToday. Read The Available Article On Paddy And Mandia Cultivation.",
-      "questionOr": "ଖବର ପୃଷ୍ଠାରେ ଥିବା AgroToday କଣ?",
-      "answerOr": "ଏଗ୍ରୋଟୁଡେ ପାଇଁ ଖବର ଖୋଲନ୍ତୁ। ଧାନ ଓ ମାଣ୍ଡିଆ ଚାଷ ବିଷୟରେ ଲେଖା ପଢ଼ନ୍ତୁ।",
+      "questionOr": "ସମ୍ବାଦ ପୃଷ୍ଠାରେ ଥିବା AgroToday କଣ?",
+      "answerOr": "AgroToday ପାଇଁ ସମ୍ବାଦ ଖୋଲନ୍ତୁ। ଧାନ ଓ ମାଣ୍ଡିଆ ଚାଷ ବିଷୟରେ ଲେଖା ପଢ଼ନ୍ତୁ।",
       "variations": [
         "What is AgroToday",
         "Where can I read agriculture news",
@@ -620,6 +620,8 @@
         "AgroToday କଣ",
         "କୃଷି ଖବର କେଉଁଠି ପଢ଼ିବି",
         "Read News",
+        "News",
+        "ସମ୍ବାଦ",
         "କୃଷି ଖବର"
       ],
       "romanOdia": [
@@ -634,8 +636,8 @@
         "ଖବର"
       ],
       "pageLink": "news.html",
-      "pageLabelEn": "Open AgroToday News",
-      "pageLabelOr": "କୃଷି ଖବର ଦେଖନ୍ତୁ",
+      "pageLabelEn": "News",
+      "pageLabelOr": "ସମ୍ବାଦ",
       "sourceFile": "news.html",
       "verificationDate": "2026-12-17",
       "availability": "available"
@@ -649,7 +651,7 @@
       "answerOr": "କୀଟନାଶକ ବଜାର ବର୍ତ୍ତମାନ ନିର୍ମାଣାଧୀନ (Coming Soon) ଅଛି ଏବଂ ଏବେ କିଣାବିକା ପାଇଁ ଉପଲବ୍ଧ ନୁହେଁ। କୃଷି ସାଥୀ କୌଣସି କୀଟନାଶକ ମାତ୍ରା ପରାମର୍ଶ ଦିଏ ନାହିଁ।",
       "variations": [
         "Is Pesticide Marketplace available",
-        "Can I buy pesticides on Ama Krushi",
+        "Can I buy pesticides on Mo Krushi",
         "When will Pesticide Marketplace launch",
         "କୀଟନାଶକ ବଜାର ଖୋଲିଛି କି",
         "କୀଟନାଶକ କିଣିପାରିବି କି"
@@ -712,9 +714,9 @@
       "id": "ks-market-prices",
       "category": "upcoming-services",
       "questionEn": "Are Market & Mandi Prices Available?",
-      "answerEn": "Market & Mandi Prices is not currently offered as a standalone feature on Ama Krushi. However, Crop Advisory uses verified 2023–24 district Farm Harvest Prices and MSP as reference values for cost-and-return calculations.",
+      "answerEn": "Market & Mandi Prices is not currently offered as a standalone feature on Mo Krushi. However, Crop Advisory uses verified 2023–24 district Farm Harvest Prices and MSP as reference values for cost-and-return calculations.",
       "questionOr": "ମାଣ୍ଡି ଓ ବଜାର ଦର (Market & Mandi Prices) ସେବା ଉପଲବ୍ଧ ଅଛି କି?",
-      "answerOr": "ମାଣ୍ଡି ଓ ବଜାର ଦର ବର୍ତ୍ତମାନ ଆମ କୃଷିରେ ଏକ ସ୍ୱତନ୍ତ୍ର ସେବା ଭାବେ ଉପଲବ୍ଧ ନୁହେଁ। ତଥାପି, ଫସଲ ପରାମର୍ଶ ଉପକରଣରେ ଖର୍ଚ୍ଚ ଓ ଆୟ ହିସାବ ପାଇଁ ୨୦୨୩–୨୪ ବର୍ଷର ପ୍ରାମାଣିକ Farm Harvest Price ଓ MSP ସନ୍ଦର୍ଭ ତଥ୍ୟ ବ୍ୟବହୃତ ହୁଏ।",
+      "answerOr": "ମାଣ୍ଡି ଓ ବଜାର ଦର ବର୍ତ୍ତମାନ ମୋ କୃଷିରେ ଏକ ସ୍ୱତନ୍ତ୍ର ସେବା ଭାବେ ଉପଲବ୍ଧ ନୁହେଁ। ତଥାପି, ଫସଲ ପରାମର୍ଶ ଉପକରଣରେ ଖର୍ଚ୍ଚ ଓ ଆୟ ହିସାବ ପାଇଁ ୨୦୨୩–୨୪ ବର୍ଷର ପ୍ରାମାଣିକ Farm Harvest Price ଓ MSP ସନ୍ଦର୍ଭ ତଥ୍ୟ ବ୍ୟବହୃତ ହୁଏ।",
       "variations": [
         "Is Market Prices available",
         "Market and Mandi Prices",
@@ -748,9 +750,9 @@
       "id": "ks-pest-disease-help",
       "category": "upcoming-services",
       "questionEn": "Is Pest & Disease Help Available?",
-      "answerEn": "Pest & Disease Help is not currently offered as a standalone feature on Ama Krushi, and Krushi-Shati does not prescribe pesticide dosages or disease treatments. You can explore our available tools on the Features page or contact our team for general platform support.",
+      "answerEn": "Pest & Disease Help is not currently offered as a standalone feature on Mo Krushi, and Krushi-Shati does not prescribe pesticide dosages or disease treatments. You can explore our available tools on the Features page or contact our team for general platform support.",
       "questionOr": "ପୋକ ଓ ରୋଗ ସହାୟତା (Pest & Disease Help) ସେବା ଉପଲବ୍ଧ ଅଛି କି?",
-      "answerOr": "ପୋକ ଓ ରୋଗ ସହାୟତା ବର୍ତ୍ତମାନ ଆମ କୃଷିରେ ଏକ ସ୍ୱତନ୍ତ୍ର ସେବା ଭାବେ ଉପଲବ୍ଧ ନୁହେଁ, ଏବଂ କୃଷି ସାଥୀ କୌଣସି କୀଟନାଶକ ମାତ୍ରା କିମ୍ବା ରୋଗ ଚିକିତ୍ସା ପରାମର୍ଶ ଦିଏ ନାହିଁ। ଆପଣ ଉପଲବ୍ଧ ସୁବିଧା ପୃଷ୍ଠା ଦେଖିପାରିବେ କିମ୍ବା ସାଧାରଣ ସହାୟତା ପାଇଁ ଆମ ଦଳ ସହ ଯୋଗାଯୋଗ କରିପାରିବେ।",
+      "answerOr": "ପୋକ ଓ ରୋଗ ସହାୟତା ବର୍ତ୍ତମାନ ମୋ କୃଷିରେ ଏକ ସ୍ୱତନ୍ତ୍ର ସେବା ଭାବେ ଉପଲବ୍ଧ ନୁହେଁ, ଏବଂ କୃଷି ସାଥୀ କୌଣସି କୀଟନାଶକ ମାତ୍ରା କିମ୍ବା ରୋଗ ଚିକିତ୍ସା ପରାମର୍ଶ ଦିଏ ନାହିଁ। ଆପଣ ଉପଲବ୍ଧ ସୁବିଧା ପୃଷ୍ଠା ଦେଖିପାରିବେ କିମ୍ବା ସାଧାରଣ ସହାୟତା ପାଇଁ ଆମ ଦଳ ସହ ଯୋଗାଯୋଗ କରିପାରିବେ।",
       "variations": [
         "Is Pest and Disease Help available",
         "Pest & Disease Help",
@@ -868,9 +870,9 @@
     {
       "id": "ks-whatsapp-support",
       "category": "contact",
-      "questionEn": "How Can I Message Ama Krushi On WhatsApp?",
+      "questionEn": "How Can I Message Mo Krushi On WhatsApp?",
       "answerEn": "Click the green WhatsApp floating button on the bottom-right side of any page (or use +91 9438754108) to open a direct WhatsApp chat with our support team.",
-      "questionOr": "ହ୍ୱାଟ୍ସଆପ୍‌ରେ ଆମ କୃଷି ସହ କିପରି କଥା ହେବି?",
+      "questionOr": "ହ୍ୱାଟ୍ସଆପ୍‌ରେ ମୋ କୃଷି ସହ କିପରି କଥା ହେବି?",
       "answerOr": "ଯେକୌଣସି ପୃଷ୍ଠାର ଡାହାଣ ପଟେ ଥିବା ସବୁଜ ହ୍ୱାଟ୍ସଆପ୍ ବଟନ୍‌ରେ କ୍ଲିକ୍ କରନ୍ତୁ (କିମ୍ବା +91 9438754108 ନମ୍ବର ବ୍ୟବହାର କରନ୍ତୁ) ଏବଂ ସିଧାସଳଖ ଆମ ସହାୟତା ଦଳ ସହ ହ୍ୱାଟ୍ସଆପ୍‌ରେ ଯୋଗାଯୋଗ କରନ୍ତୁ।",
       "variations": [
         "WhatsApp number",
@@ -976,13 +978,13 @@
     {
       "id": "ks-data-sources",
       "category": "farming-data",
-      "questionEn": "What Official Data Sources Does Ama Krushi Use?",
-      "answerEn": "Ama Krushi uses verified agricultural datasets including Odisha Agriculture Statistics (OAS 2023–24), Crop Contingency Plan 2025, SRC Bhubaneswar rainfall records (2023), and published Scale of Finance / MSP / Farm Harvest Price reference tables.",
-      "questionOr": "ଆମ କୃଷି କେଉଁ ପ୍ରାମାଣିକ ତଥ୍ୟ ଉତ୍ସ ବ୍ୟବହାର କରେ?",
-      "answerOr": "ଆମ କୃଷି ଓଡ଼ିଶା କୃଷି ପରିସଂଖ୍ୟାନ (OAS 2023–24), ଫସଲ ଆପଦକାଳୀନ ଯୋଜନା ୨୦୨୫, SRC ଭୁବନେଶ୍ୱର ବର୍ଷା ତଥ୍ୟ (୨୦୨୩) ଏବଂ ପ୍ରକାଶିତ Scale of Finance / MSP / Farm Harvest Price ସାରଣୀ ବ୍ୟବହାର କରେ।",
+      "questionEn": "What Official Data Sources Does Mo Krushi Use?",
+      "answerEn": "Mo Krushi uses verified agricultural datasets including Odisha Agriculture Statistics (OAS 2023–24), Crop Contingency Plan 2025, SRC Bhubaneswar rainfall records (2023), and published Scale of Finance / MSP / Farm Harvest Price reference tables.",
+      "questionOr": "ମୋ କୃଷି କେଉଁ ପ୍ରାମାଣିକ ତଥ୍ୟ ଉତ୍ସ ବ୍ୟବହାର କରେ?",
+      "answerOr": "ମୋ କୃଷି ଓଡ଼ିଶା କୃଷି ପରିସଂଖ୍ୟାନ (OAS 2023–24), ଫସଲ ଆପଦକାଳୀନ ଯୋଜନା ୨୦୨୫, SRC ଭୁବନେଶ୍ୱର ବର୍ଷା ତଥ୍ୟ (୨୦୨୩) ଏବଂ ପ୍ରକାଶିତ Scale of Finance / MSP / Farm Harvest Price ସାରଣୀ ବ୍ୟବହାର କରେ।",
       "variations": [
         "Where does your data come from",
-        "Data sources used by Ama Krushi",
+        "Data sources used by Mo Krushi",
         "Are the farming statistics verified",
         "ତଥ୍ୟ କେଉଁଠୁ ଆସିଛି",
         "ଏହି ତଥ୍ୟ ପ୍ରାମାଣିକ କି"
@@ -1253,8 +1255,8 @@
       "category": "schemes",
       "questionEn": "How Do I Apply For A Scheme?",
       "questionOr": "ଯୋଜନା ଆବେଦନ କିପରି କରିବି?",
-      "answerEn": "Search By Name Or Category. Open Details For Eligibility And The Official Portal. Show All Schemes Clears Filters. Ama Krushi Does Not Accept Applications.",
-      "answerOr": "ନାମ ବା ବର୍ଗ ଅନୁସାରେ ଖୋଜନ୍ତୁ। ବିବରଣୀରେ ଯୋଗ୍ୟତା ଓ ସରକାରୀ ପୋର୍ଟାଲ ଦେଖନ୍ତୁ। ସବୁ ଯୋଜନା ବାଛିଲେ ଫିଲ୍ଟର ସଫା ହୁଏ। ଆମ କୃଷି ଆବେଦନ ନିଏ ନାହିଁ।",
+      "answerEn": "Search By Name Or Category. Open Details For Eligibility And The Official Portal. Show All Schemes Clears Filters. Mo Krushi Does Not Accept Applications.",
+      "answerOr": "ନାମ ବା ବର୍ଗ ଅନୁସାରେ ଖୋଜନ୍ତୁ। ବିବରଣୀରେ ଯୋଗ୍ୟତା ଓ ସରକାରୀ ପୋର୍ଟାଲ ଦେଖନ୍ତୁ। ସବୁ ଯୋଜନା ବାଛିଲେ ଫିଲ୍ଟର ସଫା ହୁଏ। ମୋ କୃଷି ଆବେଦନ ନିଏ ନାହିଁ।",
       "keywords": [
         "apply for scheme",
         "scheme search",
@@ -1484,8 +1486,8 @@
       "category": "navigation",
       "questionEn": "What Is Krushi-Shati?",
       "questionOr": "କୃଷି ସାଥୀ କିଏ?",
-      "answerEn": "I Answer From Ama Krushi Pages And Local Records. Ask About A District, Crop, Soil Or Scheme. I Cannot Confirm Bookings Or Read Live Weather.",
-      "answerOr": "ମୁଁ ଆମ କୃଷି ପୃଷ୍ଠା ଓ ସ୍ଥାନୀୟ ତଥ୍ୟରୁ ଉତ୍ତର ଦିଏ। ଜିଲ୍ଲା, ଫସଲ, ମାଟି ବା ଯୋଜନା ବିଷୟରେ ପଚାରନ୍ତୁ। ବୁକିଂ ନିଶ୍ଚିତ କରିବା ବା ସଦ୍ୟ ପାଣିପାଗ କହିବା ସମ୍ଭବ ନୁହେଁ।",
+      "answerEn": "I Answer From Mo Krushi Pages And Local Records. Ask About A District, Crop, Soil Or Scheme. I Cannot Confirm Bookings Or Read Live Weather.",
+      "answerOr": "ମୁଁ ମୋ କୃଷି ପୃଷ୍ଠା ଓ ସ୍ଥାନୀୟ ତଥ୍ୟରୁ ଉତ୍ତର ଦିଏ। ଜିଲ୍ଲା, ଫସଲ, ମାଟି ବା ଯୋଜନା ବିଷୟରେ ପଚାରନ୍ତୁ। ବୁକିଂ ନିଶ୍ଚିତ କରିବା ବା ସଦ୍ୟ ପାଣିପାଗ କହିବା ସମ୍ଭବ ନୁହେଁ।",
       "keywords": [
         "krushi shati",
         "krushi-shati",

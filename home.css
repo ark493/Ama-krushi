@@ -106,7 +106,7 @@ a {
     aspect-ratio: 1;
     border-radius: 50%;
     overflow: hidden;
-    background: transparent;
+    background: white;
     box-shadow: 0 0 0 2px rgba(243, 237, 224, 0.7), 0 0 38px rgba(244, 169, 0, 0.28);
 }
 
@@ -114,16 +114,14 @@ a {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    clip-path: polygon(0 0, 100% 0, 100% 69%, 60% 69%, 60% 71%, 0 71%);
     border-radius: 50%;
 }
 
-/* The supplied logo already contains the Odia wordmark. */
+/* Mask the embedded wordmark and use the active language. */
 .buffer-name, .buffer-status span { display: none; }
-html[lang="en"] .buffer-logo-circle { background: white; }
-html[lang="en"] .buffer-logo-circle img {
-    clip-path: polygon(0 0, 100% 0, 100% 69%, 60% 69%, 60% 71%, 0 71%);
-}
-html[lang="en"] .buffer-name {
+html[lang="en"] .buffer-name[lang="en"],
+html[lang="or"] .buffer-name[lang="or"] {
     display: block;
     position: absolute;
     top: 71%;
@@ -1391,7 +1389,7 @@ html[lang="en"] .hero-subtitle {
 }
 
 /* ==========================================
-   SECTION 3: WHAT MAKES AMA KRUSHI DIFFERENT
+   SECTION 3: WHAT MAKES Mo Krushi DIFFERENT
 ========================================== */
 .categories-section {
     padding-block: clamp(56px, 6vw, 92px);
@@ -2340,8 +2338,8 @@ html[lang="en"] .hero-subtitle {
 }
 
 .brand-name {
-    width: 148px !important;
-    min-width: 148px !important;
+    width: max-content !important;
+    min-width: 0 !important;
     height: 32px !important;
     display: inline-flex !important;
     align-items: center !important;
@@ -2492,8 +2490,6 @@ html[lang="or"] .hero h1 {
     }
 
     .brand-name {
-        width: clamp(96px, 30vw, 120px) !important;
-        min-width: 0 !important;
         height: 32px !important;
         justify-content: flex-start !important;
         overflow: visible !important;
@@ -3518,7 +3514,7 @@ html[lang="or"] .hero h1 {
 
 
 /* ==========================================
-   WHY CHOOSE AMA KRUSHI SECTION
+   WHY CHOOSE Mo Krushi SECTION
 ========================================== */
 .why-choose-section {
     background: transparent;

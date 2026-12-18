@@ -1,21 +1,22 @@
 (() => {
     'use strict';
 
+    const api = window.KrushiShatiEngine;
     const STORAGE_KEY = 'ama_krushi_shati_history_v1';
 
     const UI_TEXT = {
         en: {
             title: 'Krushi-Shati',
-            subtitle: 'Ama Krushi Digital Assistant',
+            subtitle: 'Mo Krushi Digital Assistant',
             placeholder: 'Ask about crops, soil, weather, schemes...',
             sendLabel: 'Send message',
             clearLabel: 'Clear conversation',
             minLabel: 'Minimize',
             expandLabel: 'Expand',
             closeLabel: 'Close',
-            welcome: 'Namaskar! I am Krushi-Shati, the Ama Krushi knowledge-based digital assistant. Ask me about Crop Advisory, Weather Updates, Soil Health Tips, Government Schemes, or contacting our team.',
+            welcome: 'Namaskar! I am Krushi-Shati, the Mo Krushi knowledge-based digital assistant. Ask me about Crop Advisory, Weather Updates, Soil Health Tips, Government Schemes, or contacting our team.',
             suggestions: [
-                'What Is Ama Krushi?',
+                'What Is Mo Krushi?',
                 'How Do I Use Smart Picks?',
                 'How Do I Test My Soil?',
                 'Which Government Schemes Are Listed?',
@@ -24,16 +25,16 @@
         },
         or: {
             title: 'କୃଷି ସାଥୀ',
-            subtitle: 'ଆମ କୃଷି ଡିଜିଟାଲ୍ ସହାୟକ',
+            subtitle: 'ମୋ କୃଷି ଡିଜିଟାଲ୍ ସହାୟକ',
             placeholder: 'ଫସଲ, ମାଟି, ପାଣିପାଗ, ଯୋଜନା ବିଷୟରେ ପଚାରନ୍ତୁ...',
             sendLabel: 'ବାର୍ତ୍ତା ପଠାନ୍ତୁ',
             clearLabel: 'କଥାବାର୍ତ୍ତା ସଫା କରନ୍ତୁ',
             minLabel: 'ଛୋଟ କରନ୍ତୁ',
             expandLabel: 'ବଡ଼ କରନ୍ତୁ',
             closeLabel: 'ବନ୍ଦ କରନ୍ତୁ',
-            welcome: 'ନମସ୍କାର! ମୁଁ କୃଷି ସାଥୀ, ଆମ କୃଷିର ଜ୍ଞାନ-ଆଧାରିତ ଡିଜିଟାଲ୍ ସହାୟକ। ଫସଲ ପରାମର୍ଶ, ପାଣିପାଗ ସୂଚନା, ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ, ସରକାରୀ ଯୋଜନା କିମ୍ବା ଯୋଗାଯୋଗ ବିଷୟରେ ପଚାରନ୍ତୁ।',
+            welcome: 'ନମସ୍କାର! ମୁଁ କୃଷି ସାଥୀ, ମୋ କୃଷିର ଜ୍ଞାନ-ଆଧାରିତ ଡିଜିଟାଲ୍ ସହାୟକ। ଫସଲ ପରାମର୍ଶ, ପାଣିପାଗ ସୂଚନା, ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ, ସରକାରୀ ଯୋଜନା କିମ୍ବା ଯୋଗାଯୋଗ ବିଷୟରେ ପଚାରନ୍ତୁ।',
             suggestions: [
-                'ଆମ କୃଷି କଣ?',
+                'ମୋ କୃଷି କଣ?',
                 'ସ୍ମାର୍ଟ ପିକ୍ସ କିପରି ବ୍ୟବହାର କରିବି?',
                 'ମୁଁ ମୋର ମାଟି ପରୀକ୍ଷା କିପରି କରିବି?',
                 'କେଉଁ ସରକାରୀ ଯୋଜନା ଅଛି?',
@@ -42,23 +43,91 @@
         }
     };
 
+    const flow = {
+        en: {
+            general: 'Is There Anything Else I Can Help You With?',
+            crop: 'Would You Like To Explore More Crops Or Farming Recommendations?',
+            weather: 'Would You Like Help With Anything Else Related To Farming?',
+            soil: 'Would You Like To Know More About Soil Health Or Soil Testing?',
+            schemes: 'Would You Like To Explore Other Farmer Assistance Schemes?',
+            back: 'Welcome Back! How Else Can I Assist You?',
+            ask: 'Ask Another Question',
+            end: 'End Chat',
+            restart: 'Start New Conversation',
+            backMenu: 'Back To Main Menu',
+            close: 'Close Chat',
+            farewell: [
+                'Thank You For Connecting With Krushi-Shati!',
+                'Every Seed You Sow Carries The Promise Of A Better Tomorrow. Keep Growing, Keep Learning, And Keep Moving Forward.',
+                'Wishing You Healthy Crops, A Prosperous Harvest, And A Brighter Future.',
+                'Namaskar! 🌱'
+            ]
+        },
+        or: {
+            general: 'ମୁଁ ଆପଣଙ୍କୁ ଆଉ କିଛି ସାହାଯ୍ୟ କରିପାରିବି କି?',
+            crop: 'ଆପଣ ଅନ୍ୟ ଫସଲ ବା ଚାଷ ପରାମର୍ଶ ବିଷୟରେ ଜାଣିବାକୁ ଚାହାନ୍ତି କି?',
+            weather: 'ଚାଷ ସମ୍ପର୍କରେ ଆଉ କିଛି ସାହାଯ୍ୟ ଚାହାନ୍ତି କି?',
+            soil: 'ମାଟିର ସ୍ୱାସ୍ଥ୍ୟ ବା ମାଟି ପରୀକ୍ଷା ବିଷୟରେ ଆଉ କିଛି ଜାଣିବାକୁ ଚାହାନ୍ତି କି?',
+            schemes: 'ଚାଷୀଙ୍କ ପାଇଁ ଅନ୍ୟ ସହାୟତା ଯୋଜନା ବିଷୟରେ ଜାଣିବାକୁ ଚାହାନ୍ତି କି?',
+            back: 'ପୁଣି ସ୍ୱାଗତ! ମୁଁ ଆପଣଙ୍କୁ ଆଉ କିପରି ସାହାଯ୍ୟ କରିପାରିବି?',
+            ask: 'ଆଉ ଏକ ପ୍ରଶ୍ନ ପଚାରନ୍ତୁ',
+            end: 'କଥାବାର୍ତ୍ତା ଶେଷ କରନ୍ତୁ',
+            restart: 'ନୂଆ କଥାବାର୍ତ୍ତା ଆରମ୍ଭ କରନ୍ତୁ',
+            backMenu: 'ମୁଖ୍ୟ ମେନୁକୁ ଫେରନ୍ତୁ',
+            close: 'ଚାଟ୍ ବନ୍ଦ କରନ୍ତୁ',
+            farewell: [
+                'କୃଷି ସାଥୀ ସହିତ ଯୋଡ଼ି ହୋଇଥିବାରୁ ଆପଣଙ୍କୁ ଧନ୍ୟବାଦ!',
+                'ଆପଣ ବୁଣୁଥିବା ପ୍ରତ୍ୟେକ ବୀଜ ଏକ ସୁନ୍ଦର ଭବିଷ୍ୟତର ଆଶା। ଶିଖନ୍ତୁ, ଆଗକୁ ବଢ଼ନ୍ତୁ ଏବଂ ଚାଷରେ ସଫଳତା ହାସଲ କରନ୍ତୁ।',
+                'ଆପଣଙ୍କ ସୁସ୍ଥ ଫସଲ, ସମୃଦ୍ଧ ଅମଳ ଏବଂ ଉଜ୍ଜ୍ୱଳ ଭବିଷ୍ୟତ କାମନା କରୁଛୁ।',
+                'ନମସ୍କାର! 🌱'
+            ]
+        }
+    };
+
+    function followUpFor(response) {
+        const last = response.replies?.at(-1) || response;
+        if (['clarify','prompt'].includes(last.type)) return null;
+        const page = last.link?.split('#')[0];
+        return ({
+            'crop-advisory.html':'crop', 'weather-updates.html':'weather',
+            'soil-health-tips.html':'soil', 'government-schemes.html':'schemes'
+        })[page] || 'general';
+    }
+
     const getLang = () => (document.documentElement.lang === 'en' ? 'en' : 'or');
+
+    function refreshBotCopy(item) {
+        if (item.role !== 'bot') return item;
+        const rename = api.currentBrand;
+        item.text = rename(item.text);
+        if (item.linkLabel) item.linkLabel = rename(item.linkLabel);
+        if (Array.isArray(item.actions)) {
+            for (const action of item.actions) {
+                if (action?.linkLabel) action.linkLabel = rename(action.linkLabel);
+            }
+        }
+        if (Array.isArray(item.choices)) {
+            item.choices = item.choices.map(([key, label]) => [key, rename(label)]);
+        }
+        if (Array.isArray(item.quickReplies)) item.quickReplies = item.quickReplies.map(rename);
+        return item;
+    }
 
     function loadHistory() {
         try {
             const raw = sessionStorage.getItem(STORAGE_KEY);
             const parsed = raw ? JSON.parse(raw) : [];
             const items = Array.isArray(parsed) ? parsed : parsed?.items;
-            return {items:Array.isArray(items)?items.filter(m=>typeof m?.text==='string').slice(-40):[],
+            return {pending:parsed?.pending,items:Array.isArray(items)?items.filter(m=>typeof m?.text==='string').slice(-40).map(refreshBotCopy):[],
                 lang:['en','or'].includes(parsed?.lang)?parsed.lang:null};
         } catch {
-            return {items:[],lang:null};
+            return {items:[],lang:null,unavailable:true};
         }
     }
 
-    function saveHistory(items,lang) {
+    function saveHistory(items,lang,pending=null) {
         try {
-            sessionStorage.setItem(STORAGE_KEY, JSON.stringify({items:items.slice(-40),lang}));
+            sessionStorage.setItem(STORAGE_KEY, JSON.stringify({items:items.slice(-40),lang,pending}));
         } catch {
             // Ignore storage quota issues
         }
@@ -78,7 +147,7 @@
         window.__krushiShatiUIInitialized = true;
 
         let engine = null;
-        let {items:history,lang:selected} = loadHistory();
+        let {items:history,lang:selected,pending} = loadHistory();
         let generation = 0;
         let isOpen = false;
         let isMinimized = false;
@@ -218,11 +287,12 @@
             return avatar;
         }
 
-        function appendMessageNode(item) {
+        function appendMessageNode(item,scroll=true) {
             const wrapper = document.createElement('div');
             wrapper.lang = item.lang || lang();
             wrapper.className = `ks-msg ${item.role === 'user' ? 'ks-msg--user' : 'ks-msg--bot'}`;
 
+            if (item.menu) wrapper.classList.add('ks-menu-title');
             const row = document.createElement('div');
             row.className = 'ks-msg-row';
 
@@ -242,13 +312,18 @@
                 const link = document.createElement('a');
                 link.className = 'ks-msg-link';
                 link.href = action.link;
+                link.addEventListener('click',event=>{
+                    if (event.defaultPrevented || !selected || ended() || sendBtn.disabled) return;
+                    pending = action.link;
+                    saveHistory(history,selected,pending);
+                    closePanel();
+                });
                 if (action.link.endsWith('.pdf') || action.link.startsWith('https:')) {
                     link.target = '_blank';
                     link.rel = 'noopener noreferrer';
                 } else if (link.pathname === location.pathname && link.hash) {
                     link.addEventListener('click',event=>{
                         if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-                        closePanel();
                         if (link.hash === location.hash) {
                             event.preventDefault();
                             const target = {'#soil-test':'sh-book-btn','#analysis':'ca-analysis','#smart-picks':'ca-picks'}[link.hash];
@@ -261,25 +336,123 @@
             }
 
             messagesEl.append(wrapper);
-            if (isOpen && !isMinimized) messagesEl.scrollTop = Math.min(messagesEl.scrollHeight,wrapper.offsetTop-messagesEl.offsetTop);
+            if (scroll && isOpen && !isMinimized) messagesEl.scrollTop = Math.min(messagesEl.scrollHeight,wrapper.offsetTop-messagesEl.offsetTop);
         }
 
-        const api = window.KrushiShatiEngine;
         const launcher = document.querySelector('.fab-krushishati');
         launcher?.setAttribute('aria-controls',panel.id);
         const change = panel.querySelector('#ksChange');
         const choices = panel.querySelector('#ksLanguages');
         const lang = () => selected || getLang();
         let loading;
+        const ended = () => history.at(-1)?.ended === true;
+
+        function showMenu(id) {
+            if (!selected || ended() || sendBtn.disabled) return;
+            const menu = api.menu(id,selected);
+            if (!menu) return;
+            const last = history.at(-1);
+            if (last?.menu===id && messagesEl.querySelector('.ks-follow-up')) return;
+            const context = {...last?.context,topic:id==='main'?null:id,waiting:null};
+            engine?.restoreDesk(context);
+            if (last?.menu) {
+                history.pop();
+                messagesEl.querySelector('.ks-menu-title')?.remove();
+            }
+            const item = {role:'bot',lang:selected,text:menu.text,menu:id,choices:menu.choices,context};
+            history.push(item);
+            saveHistory(history,selected);
+            renderSuggestions([]);
+            appendMessageNode(item,false);
+            renderFollowUp();
+            const heading = messagesEl.querySelector('.ks-menu-title');
+            messagesEl.scrollTop = heading.offsetTop - messagesEl.offsetTop;
+            messagesEl.querySelector('.ks-follow-up button')?.focus({preventScroll:true});
+        }
+
+        function renderFollowUp() {
+            messagesEl.querySelector('.ks-follow-up')?.remove();
+            if (!selected) return;
+            const last = history.at(-1);
+            const t = flow[selected];
+            if (!ended() && !last?.followUp && !last?.choices) return;
+            const group = document.createElement('div');
+            group.className = 'ks-follow-up';
+            const button = (label,handler,parent=group)=>{
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = 'ks-chip';
+                chip.textContent = label;
+                chip.addEventListener('click',handler);
+                parent.append(chip);
+            };
+            if (ended()) {
+                group.classList.add('ks-complete');
+                const art = document.createElement('div');
+                art.className = 'ks-complete-art';
+                art.setAttribute('aria-hidden','true');
+                art.innerHTML = `<svg viewBox="0 0 160 84" fill="none">
+                    <path fill="#9dba67" d="M51 71Q14 78 6 42Q43 40 51 71M109 71Q146 78 154 42Q117 40 109 71"/>
+                    <path stroke="#416637" stroke-width="2" d="M16 50L52 72M144 50L108 72"/>
+                    <circle cx="80" cy="42" r="36" fill="#1f3623"/>
+                    <path stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M64 42L75 53L96 31"/>
+                </svg>`;
+                art.prepend(createBotAvatarNode());
+                group.append(art);
+                t.farewell.forEach((line,i)=>{
+                    const part=document.createElement(i===0?'strong':'p');
+                    part.textContent=line;
+                    group.append(part);
+                });
+                button(t.restart,()=>chooseAgain(true));
+                button(t.close,closePanel);
+            } else {
+                if (last.followUp) {
+                    const prompt = document.createElement('p');
+                    prompt.textContent = t[last.followUp] || t.general;
+                    group.append(prompt);
+                }
+                if (Array.isArray(last.choices) && last.choices.length) {
+                    const list=document.createElement('div');
+                    list.className=last.menu==='main'?'ks-options ks-topics':'ks-options';
+                    for (const [key,label] of last.choices) {
+                        button(label,()=>last.menu==='main'?showMenu(key):handleSubmit(label,key),list);
+                    }
+                    group.append(list);
+                }
+                if (last.menu && last.menu!=='main') button(t.backMenu,()=>showMenu('main'));
+                if (last.menu!=='main') button(t.ask,()=>showMenu('main'));
+                button(t.end,()=>{
+                    api.finishChat(history,selected,t.farewell.join(' '));
+                    saveHistory(history,selected);
+                    renderAllMessages();
+                    focusControl();
+                });
+            }
+            messagesEl.append(group);
+        }
+
+        // Consume a saved link once, only when the visitor opens the assistant again.
+        function resumeNavigation() {
+            if (!pending) return;
+            if (selected && !ended() && api.safeRoute(pending) && history.at(-1)?.role==='bot') {
+                history.at(-1).followUp = 'back';
+            }
+            pending = null;
+            saveHistory(history,selected);
+            if (messagesEl.childElementCount) renderFollowUp();
+        }
+
         function renderAllMessages() {
             messagesEl.replaceChildren();
             const t = UI_TEXT[lang()];
-            for (const msg of history) appendMessageNode(msg);
+            if (!ended()) for (const msg of history) appendMessageNode(msg,false);
             messagesEl.scrollTop = messagesEl.scrollHeight;
             choices.replaceChildren();
             choices.hidden = !!selected;
-            formEl.hidden = change.hidden = !selected;
-            inputEl.disabled = !selected;
+            formEl.hidden = change.hidden = !selected || ended();
+            inputEl.disabled = formEl.hidden;
+            sendBtn.disabled = formEl.hidden;
             if (!selected) {
                 const prompt = api.languagePrompt(getLang());
                 appendMessageNode({role:'bot',text:prompt.text});
@@ -293,7 +466,13 @@
                     button.addEventListener('click',()=>{
                         selected = code;
                         engine?.selectLanguage(code);
-                        history.push({role:'bot',text:UI_TEXT[code].welcome,quickReplies:UI_TEXT[code].suggestions,lang:code});
+                        const last=history.at(-1);
+                        if (last?.menu) {
+                            const menu=api.menu(last.menu,code);
+                            Object.assign(last,menu,{lang:code});
+                        } else {
+                            history.push({role:'bot',text:UI_TEXT[code].welcome,quickReplies:UI_TEXT[code].suggestions,lang:code,context:last?.context});
+                        }
                         saveHistory(history,selected);
                         syncLanguageUI();
                         renderAllMessages();
@@ -304,6 +483,8 @@
                 return;
             }
             renderSuggestions(history.at(-1)?.quickReplies || (history.length ? [] : t.suggestions));
+            renderFollowUp();
+            messagesEl.scrollTop = ended()?0:messagesEl.scrollHeight;
         }
 
         function syncViewButton() {
@@ -334,6 +515,14 @@
 
         }
 
+        function restoreContext() {
+            if (!engine) return;
+            engine.resetContext();
+            if (selected) engine.selectLanguage(selected);
+            for (const msg of history) if (msg.role==='user') engine.ask(msg.text);
+            engine.restoreDesk(history.at(-1)?.context);
+        }
+
         async function ensureEngine() {
             if (engine) return engine;
             const files = {
@@ -346,8 +535,7 @@
             loading ??= Promise.all(Object.entries(files).map(async ([key,file])=>
                 [key,await fetchJsonSafe('assets/data/'+file+'.json')])).then(entries=>{
                 engine = api.createEngine(Object.fromEntries(entries));
-                if (selected) engine.selectLanguage(selected);
-                for (const msg of history) if (msg.role==='user') engine.ask(msg.text);
+                restoreContext();
                 return engine;
             });
             return loading;
@@ -363,35 +551,53 @@
             return el;
         }
 
-        async function handleSubmit(rawText) {
+        async function handleSubmit(rawText,choice) {
             const text = (rawText || '').trim();
-            if (!text || !selected || sendBtn.disabled) return;
+            if (!text || !selected || ended() || sendBtn.disabled) return;
+            if (!choice && /^(main menu|menu|ask another question|topics|ସୂଚୀ|ମେନୁ|ମୁଖ୍ୟ ମେନୁ|menu dekhao)$/i.test(text)) {
+                inputEl.value='';
+                showMenu('main');
+                return;
+            }
+            messagesEl.querySelector('.ks-follow-up')?.remove();
             const token = generation;
             sendBtn.disabled = true;
             const userItem = {role:'user',text,lang:selected};
             appendMessageNode(userItem);
-            inputEl.value = '';
+            if (!choice) inputEl.value = '';
             renderSuggestions([]);
             const typing = showTypingIndicator();
             try {
                 const eng = await ensureEngine();
                 if (token!==generation) return;
-                const res = eng.ask(text, {lang:selected});
-                const bot = {role:'bot',text:res.text,actions:res.actions,quickReplies:res.quickReplies,lang:selected};
+                const res = eng.help(text,choice);
+                const bot = {role:'bot',text:res.text,context:res.context,choices:res.choices,followUp:followUpFor(res),actions:res.actions,quickReplies:res.quickReplies,lang:selected};
+                if (history.at(-1)?.menu) {
+                    history.pop();
+                    messagesEl.querySelector('.ks-menu-title')?.remove();
+                }
                 history.push(userItem,bot);
                 saveHistory(history,selected);
-                appendMessageNode(bot);
+                typing.remove();
+                appendMessageNode(bot,false);
+                const answer = messagesEl.lastElementChild;
+                if (choice && !mobile.matches) inputEl.focus({preventScroll:true});
                 renderSuggestions(bot.quickReplies);
+                renderFollowUp();
+                messagesEl.scrollTop = answer.offsetTop - messagesEl.offsetTop;
             } catch {
                 if (token===generation) appendMessageNode({role:'bot',text:selected==='or'?'ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।':'Please Try Again.'});
             } finally {
                 typing.remove();
-                if (token===generation) sendBtn.disabled = false;
+                if (token===generation) sendBtn.disabled = ended();
             }
         }
 
         function focusControl() {
-            (selected ? inputEl : choices.firstElementChild)?.focus({preventScroll:true});
+            const useOptions = ended() || (selected && history.at(-1)?.menu);
+            const control = useOptions ? messagesEl.querySelector('.ks-follow-up button') :
+                selected ? inputEl : choices.firstElementChild;
+            control?.focus({preventScroll:true});
         }
         function fitViewport() {
             const viewport = window.visualViewport;
@@ -431,8 +637,10 @@
             syncLanguageUI();
             launcher?.setAttribute('aria-expanded','true');
             fitViewport();
+            resumeNavigation();
             if (!messagesEl.childElementCount) renderAllMessages();
-            messagesEl.scrollTop = messagesEl.scrollHeight;
+            const title=messagesEl.querySelector('.ks-menu-title');
+            messagesEl.scrollTop = ended()?0:title && history.at(-1)?.menu?title.offsetTop-messagesEl.offsetTop:messagesEl.scrollHeight;
             focusControl();
         }
 
@@ -444,6 +652,21 @@
             launcher?.setAttribute('aria-expanded','false');
             document.querySelector('.fab-krushishati')?.focus();
         }
+
+        // A back/forward cache restore can bring back an older in-memory transcript.
+        window.addEventListener('pageshow',event=>{
+            if (!event.persisted) return;
+            const saved = loadHistory();
+            if (saved.unavailable) return;
+            generation++;
+            sendBtn.disabled = false;
+            history = saved.items;
+            selected = saved.lang;
+            pending = saved.pending;
+            restoreContext();
+            syncLanguageUI();
+            renderAllMessages();
+        });
 
         function togglePanel() {
             if (isMinimized) openPanel();
@@ -461,6 +684,7 @@
 
         function chooseAgain(clear) {
             generation++;
+            pending = null;
             sendBtn.disabled = false;
             if (clear) {
                 history = [];
@@ -484,7 +708,7 @@
             panel.classList.toggle('is-minimized', isMinimized);
             launcher?.setAttribute('aria-expanded',String(!isMinimized));
             if (!isMinimized) {
-                messagesEl.scrollTop = messagesEl.scrollHeight;
+                messagesEl.scrollTop = ended()?0:messagesEl.scrollHeight;
                 focusControl();
             }
             syncLanguageUI();

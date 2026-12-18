@@ -142,3 +142,130 @@ test('Month And Year Follow The District Comparison',()=>{
     e.ask('July rainfall for Koraput 2021');
     assert.match(e.ask('And Puri?').text,/Puri.*July 2021/);
 });
+
+for (const lang of ['en','or']) {
+    test('V3 Menu Coverage '+lang,()=>{
+        const main=api.menu('main',lang);
+        assert.equal(main.choices.length,8);
+        assert.equal(api.menu('unknown',lang),null);
+        for (const [topic] of main.choices) {
+            const menu=api.menu(topic,lang);
+            assert(menu.choices.length>=3);
+            for (const [id,label] of menu.choices) {
+                const e=create();
+                e.selectLanguage(lang);
+                e.restoreDesk({topic});
+                const res=e.help(label,id);
+                assert(res.text && !/undefined|NaN/.test(res.text),id);
+                assert.notEqual(res.type,'fallback',id);
+                if (res.type!=='clarify') assert([2,3].includes(res.choices.length),id);
+                assert.equal(res.context.topic,topic,id);
+                for(const a of res.actions||[]) assert(api.safeRoute(a.link));
+            }
+        }
+    });
+    test('V3 Typed Interruption And Soil Options '+lang,()=>{
+        const e=create();
+        e.selectLanguage(lang);
+        e.restoreDesk({topic:'weather'});
+        const r=e.help(lang==='or'?'ମାଟି ସ୍ୱାସ୍ଥ୍ୟ':'Tell Me About Soil Health');
+        assert.equal(r.context.topic,'soil');
+        assert.deepEqual(r.choices.map(a=>a[0]),['soil-fit','soil-improve','soil-testing']);
+        const next=e.help('Mati parikhya kemiti karibi?');
+        assert(next.actions.some(a=>a.link==='soil-health-tips.html#soil-test'));
+        assert.equal(e.help('Tumara office kouthi?').context.topic,'contact');
+    });
+    test('V3 Guided Yield Across Sessions '+lang,()=>{
+        const e=create();
+        e.selectLanguage(lang);
+        const info=e.help(lang==='or'?'ଧାନ':'I Want To Know About Paddy');
+        assert.equal(info.choices.length,5);
+        const r=e.help(info.choices[2][1],'estimate');
+        assert.equal(r.context.waiting,'estimate');
+        const district=e.help('Koraput');
+        assert.equal(district.choices.length,3);
+        const next=create();
+        next.selectLanguage(lang);
+        next.restoreDesk(JSON.parse(JSON.stringify(district.context)));
+        const season=next.help('Kharif','season:kharif');
+        assert.equal(season.type,'clarify');
+        const result=next.help(lang==='or'?'୨.୫':'2.5');
+        assert.equal(result.matchedId,'dataset-yield');
+        assert.equal(result.context.district,'koraput');
+        assert.equal(result.context.acres,2.5);
+        assert.equal(result.context.season,'kharif');
+        assert.equal(result.context.crop,'paddy');
+        assert(result.text.includes('kg/ha'));
+        if(lang==='en') assert(result.text.includes('4,897.71 kg'));
+        assert.equal(next.help('Expected Yield','estimate').type,'answer');
+        assert.equal(next.help('Cost','expense').matchedId,'dataset-cost');
+    });
+}
+test('V3 Roman Odia Crop And Input Switching',()=>{
+    const e=create();
+    e.selectLanguage('en');
+    assert.equal(e.help('Dhana bisayare').choices.length,5);
+    assert.equal(e.help('Expected Yield','estimate').type,'clarify');
+    assert.equal(e.help('Weather Updates').context.topic,'weather');
+    assert.equal(e.help('Contact Us').context.waiting,null);
+});
+test('V3 End Once And Restart',()=>{
+    const e=create(), history=[];
+    e.selectLanguage('or');
+    e.help('Koraput');
+    api.finishChat(history,'or','ନମସ୍କାର!');
+    api.finishChat(history,'or','ନମସ୍କାର!');
+    assert.equal(history.length,1);
+    assert(JSON.parse(JSON.stringify(history))[0].ended);
+    e.resetContext();
+    assert.equal(e.getLanguage(),null);
+    assert.equal(e.getContext().lastDistrict,null);
+    e.selectLanguage('en');
+    assert.equal(e.help('Expected Yield','estimate').choices.length,7);
+});
+
+test('V3 Session Storage Round Trip And Single Navigation Resume',()=>{
+    // Isolate the actual storage functions without a browser or a DOM.
+    const source=require('node:fs').readFileSync(require.resolve('./krushi-shati-ui.js'),'utf8');
+    const vm=require('node:vm');
+    const memory=new Map();
+    const env=vm.createContext({api,sessionStorage:{
+        getItem:key=>memory.get(key),setItem:(key,value)=>memory.set(key,value)
+    },messagesEl:{childElementCount:0}});
+    vm.runInContext(source.slice(source.indexOf('const STORAGE_KEY'),source.indexOf('async function fetchJsonSafe'))+
+        source.slice(source.indexOf('const ended ='),source.indexOf('function showMenu'))+
+        source.slice(source.indexOf('function resumeNavigation'),source.indexOf('function renderAllMessages')),env);
+    for(const lang of ['en','or']){
+        env.selected=lang;
+        const menu=api.menu('soil',lang);
+        env.saveHistory([{role:'bot',menu:'soil',...menu}],lang);
+        assert.equal(env.loadHistory().items[0].choices.length,5);
+        env.saveHistory([{role:'bot',text:'Help',context:{topic:'soil',district:'koraput'}}],lang,'soil-health-tips.html#soil-test');
+        const saved=env.loadHistory();
+        env.pending=saved.pending;
+        env.history=saved.items;
+        env.resumeNavigation();
+        env.resumeNavigation();
+        const restored=env.loadHistory();
+        assert.equal(restored.pending,null);
+        assert.equal(restored.lang,lang);
+        assert.equal(restored.items.length,1);
+        assert.equal(restored.items[0].followUp,'back');
+        assert.equal(restored.items[0].context.district,'koraput');
+        api.finishChat(env.history,lang,'Done');
+        env.saveHistory(env.history,lang);
+        assert.equal(env.loadHistory().items.at(-1).ended,true);
+        env.saveHistory([],null);
+        assert.equal(env.loadHistory().items.length,0);
+        assert.equal(env.loadHistory().lang,null);
+    }
+});
+test('V3 No Substitution For Unavailable Season Or Year',()=>{
+    const e=create();
+    e.selectLanguage('en');
+    e.help('Paddy');
+    e.help('Expected Yield','estimate');
+    e.help('Koraput');
+    assert.match(e.help('Rabi').text,/No Verified/);
+    assert.match(e.help('Koraput paddy productivity 2019').text,/No Verified/);
+});

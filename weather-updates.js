@@ -251,7 +251,7 @@
         return `<p class="wx-credit">${tr('Weather Data','ପାଣିପାଗ ତଥ୍ୟ')} · <a href="https://open-meteo.com/">Open-Meteo</a>
             · ${tr('Town Coordinates','ସହରର ସ୍ଥାନାଙ୍କ')} · <a href="https://www.geonames.org/${towns[id][2]}/">GeoNames</a>
             · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
-            · ${tr('Localised And Illustrated By Ama Krushi','ସ୍ଥାନୀୟ ଭାଷା ଓ ଚିତ୍ର ପ୍ରସ୍ତୁତି ଆମ କୃଷି')}</p>`;
+            · ${tr('Localised And Illustrated By Mo Krushi','ସ୍ଥାନୀୟ ଭାଷା ଓ ଚିତ୍ର ପ୍ରସ୍ତୁତି ମୋ କୃଷି')}</p>`;
     }
 
     const cache = new Map();

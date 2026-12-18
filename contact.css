@@ -451,82 +451,13 @@ html body .footer-brand-name::after {
   background: transparent !important;
 }
 
-/* ==========================================
-   CONTACT OFFICE CARD 3D ICON FLIP (SCOPED)
-========================================== */
-.contact-office-icon-flip {
+.contact-office-swiftrise-logo {
+    display: inline-block;
     width: 64px;
     height: 64px;
-    perspective: 700px;
-    display: inline-block;
-}
-
-.contact-office-icon-inner {
-    display: block;
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d;
-    transform: rotateY(var(--office-turn, 0deg));
-    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.contact-office-icon-face {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-}
-
-.contact-office-icon-face--front {
-    background: #e5d54c;
-    color: var(--ink);
-}
-
-.contact-office-icon-face--front svg {
-    width: 27px;
-    height: 27px;
-}
-
-.contact-office-icon-face--back {
+    object-fit: contain;
     background: #ffffff;
     border: 1.5px solid rgba(41, 125, 25, 0.22);
-    transform: rotateY(180deg);
+    border-radius: 50%;
     padding: 10px;
-}
-
-.contact-office-swiftrise-logo {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-}
-
-.contact-office-card:focus-within .contact-office-icon-flip:not(.is-logo-missing),
-.contact-office-icon-flip.is-pressed:not(.is-logo-missing) {
-    --office-turn: 180deg;
-    --office-show: 1;
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .contact-office-card:hover .contact-office-icon-flip:not(.is-logo-missing) {
-        --office-turn: 180deg;
-        --office-show: 1;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .contact-office-icon-inner {
-        transition: none;
-        transform: none;
-    }
-    .contact-office-icon-face--front { opacity: calc(1 - var(--office-show, 0)); }
-    .contact-office-icon-face--back {
-        transform: none;
-        opacity: var(--office-show, 0);
-    }
 }
